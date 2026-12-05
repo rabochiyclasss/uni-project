@@ -1,0 +1,85 @@
+/* ==========================================================================
+   Design Tokens — Statutory City of Karlovy Vary (P0 Foundation)
+   Aligned with the Figma Home wireframes (390 px / 1440 px); final brand
+   values will replace these greyscale defaults in P0-D.
+
+   WCAG 2.1 AA Contrast Ratios (all text/background pairs >= 4.5:1):
+   - --color-text (#1a1a1a) on --color-bg (#ffffff)              = 17.40:1
+   - --color-text (#1a1a1a) on --color-surface (#f5f5f5)         = 15.96:1
+   - --color-text (#1a1a1a) on --color-surface-alt (#e0e0e0)     = 13.18:1
+   - --color-text-muted (#595959) on --color-bg (#ffffff)        =  7.00:1
+   - --color-text-muted (#595959) on --color-surface (#f5f5f5)   =  6.42:1
+   - --color-text-muted (#595959) on --color-surface-alt (#e0e0e0) = 5.31:1
+   - --color-primary (#1a1a1a) on --color-bg (#ffffff)           = 17.40:1
+   - --color-primary (#1a1a1a) on --color-surface (#f5f5f5)      = 15.96:1
+   - --color-primary (#1a1a1a) on --color-surface-alt (#e0e0e0)  = 13.18:1
+   - --color-on-primary (#ffffff) on --color-primary (#1a1a1a)   = 17.40:1
+   - --color-footer-text (#f5f5f5) on --color-footer-bg (#1a1a1a) = 15.96:1
+   - --color-error (#b91c1c) on --color-bg (#ffffff)             =  6.47:1
+   - --color-error (#b91c1c) on --color-surface (#f5f5f5)        =  5.93:1
+   - --color-error (#b91c1c) on --color-surface-alt (#e0e0e0)    =  4.90:1
+   - --color-success (#166534) on --color-bg (#ffffff)           =  7.13:1
+   - --color-success (#166534) on --color-surface (#f5f5f5)      =  6.54:1
+   - --color-success (#166534) on --color-surface-alt (#e0e0e0)  =  5.40:1
+
+   Non-text UI / Focus Contrast (WCAG 2.1 SC 1.4.11 >= 3.0:1):
+   - --color-focus (#0066cc) on --color-bg (#ffffff)             =  5.57:1
+   - --color-focus (#0066cc) on --color-surface (#f5f5f5)        =  5.11:1
+   - --color-focus (#0066cc) on --color-surface-alt (#e0e0e0)    =  4.22:1
+   - --color-focus (#0066cc) on --color-footer-bg (#1a1a1a)      =  3.13:1
+   - --color-border (#737373) on --color-bg (#ffffff)            =  4.74:1
+   - --color-border (#737373) on --color-surface (#f5f5f5)       =  4.35:1
+   - --color-border (#737373) on --color-surface-alt (#e0e0e0)   =  3.59:1
+   ========================================================================== */
+
+:root {
+  /* Colours (Figma wireframe greyscale + accessible status/focus accents) */
+  --color-bg: #ffffff;
+  --color-surface: #f5f5f5;
+  --color-surface-alt: #e0e0e0;
+  --color-text: #1a1a1a;
+  --color-text-muted: #595959;
+  --color-border: #737373;
+  --color-primary: #1a1a1a;
+  --color-on-primary: #ffffff;
+  --color-footer-bg: #1a1a1a;
+  --color-footer-text: #f5f5f5;
+  --color-focus: #0066cc;
+  --color-error: #b91c1c;
+  --color-success: #166534;
+
+  /* Typography (system font stack, zero remote web fonts) */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-heading: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  /* Type scale in rem (matches Figma 390 px -> 1440 px, scales with A-/A/A+) */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: clamp(1.125rem, 1.05rem + 0.25vw, 1.25rem);
+  --fs-xl: clamp(1.25rem, 1.05rem + 0.8vw, 1.75rem);
+  --fs-2xl: clamp(1.5rem, 1.15rem + 1.5vw, 2.5rem);
+  --fs-3xl: clamp(1.875rem, 1.35rem + 2.2vw, 3rem);
+
+  /* Spacing scale in rem (matches Figma 4 / 8 / 12 / 16 / 24 / 32 / 48 / 64 px) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+
+  /* Border radii (matches Figma 4 px / 8 px) */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+
+  /* Layout & focus (Figma desktop 1440 px - 2 * 120 px = 1200 px) */
+  --container-max: 1200px;
+  --focus-ring: 0.1875rem solid var(--color-focus);
+}
+
+[data-contrast="high"] {
+  /* filled in P13 */
+}
