@@ -90,7 +90,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 
 | ID | Increment | Depends on | Stage | Status |
 |---|---|---|---|---|
-| P0 | Foundation: template, header, footer, data module | — | 0 | planned |
+| P0 | Foundation: template, header, footer, data module | — | 0 | in progress |
 | P0-D | Visual design & tokens | wireframes | 0 | planned |
 | P0-C | Mock data & images | §3.4 | 0 | planned |
 | P1 | Home | P2, P5, P7 (cards) | 3 | planned |
@@ -110,7 +110,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 
 ---
 
-### P0: Foundation — status: planned
+### P0: Foundation — status: done
 - **Depends on:** — · **Blocks:** everything
 - **User story:** As a team member, I want a shared page template, styles and data module so that all 12 pages look and behave the same and load data the same way.
 - **Acceptance criteria:**
@@ -254,6 +254,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** `accessibility.html` opens, **then** an accessibility statement (WCAG 2.2 AA target, known limitations, contact) is shown.
 
 ### P14: Release quality — status: planned
+- src/dev/ is removed before the ZIP is created
 - **Done by:** whole team, split into SEO + performance, validators + browsers, accessibility
 - **User story:** As the evaluator, I want proof that every page meets the quality requirements so that I can verify every claim.
 - **Acceptance criteria:**
@@ -268,3 +269,9 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 
 - 2026-11-18 — [design] — Tourist-oriented site; residents' municipal content dropped — target users from the card sort; hard to obtain real data.
 - 2026-12-05 - [decisions] - `https://karlovyvary-guide.example` mock
+- 2026-12-05 — [P0] — Temporary greyscale tokens based on the wireframes; token names are fixed, P0-D only changes values — lets page work start before the final design is ready.
+- 2026-12-05 — [P0] — API base URL resolved from config.js location (import.meta.url) — data paths work from every page and sub-folder; next semester replaced by the real backend URL.
+- 2026-12-05 — [P0] — Developer test page src/dev/api-test.html (noindex) to verify loading, error and empty states before real data exists — removed in P14.
+- 2026-12-05 — [P0] — All 11 pages created as stubs from the template (unique title, description, canonical, one h1) — no 404s from the navigation; every increment fills only <main> of its page.
+- 2026-12-05 — [P0] — search.html is noindex and will not be listed in sitemap.xml — search result pages should not be indexed.
+- 2026-12-05 — [process] — No mandatory pull-request review (DoD A25 removed) — not enough time left in the semester.

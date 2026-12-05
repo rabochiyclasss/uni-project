@@ -1,0 +1,22 @@
+{
+  "items": [
+    {
+      "id": "mill-colonnade",
+      "name": "Mill Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Neo-Renaissance stone colonnade housing five mineral springs along the Teplá River."
+    },
+    {
+      "id": "diana-tower",
+      "name": "Diana Observation Tower",
+      "category": "viewpoints",
+      "shortText": "Hilltop lookout tower reached by funicular railway with panoramic spa-valley views."
+    },
+    {
+      "id": "karlovy-vary-museum",
+      "name": "Karlovy Vary Museum",
+      "category": "museums",
+      "shortText": "Regional museum documenting balneology, local porcelain, and spa architecture."
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+/* ==========================================================================
+   Layout Primitives — Mobile-First Container, Grid, Stack & Cluster
+   Uses Flexbox and CSS Grid only; breakpoints strictly 768px and 1280px.
+   ========================================================================== */
+
+/* Centered page container with responsive horizontal padding */
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+/* Vertical page section rhythm */
+.section {
+  padding-top: var(--space-6);
+  padding-bottom: var(--space-6);
+}
+
+/* Auto-fit responsive grid: min(100%, ...) prevents overflow at 320px / 125% text */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--grid-min, 16rem)), 1fr));
+  gap: var(--space-4);
+}
+
+/* Prevent long content inside grid items from forcing horizontal overflow */
+.grid > * {
+  min-width: 0;
+}
+
+/* Vertical flex stack with consistent gap */
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-4));
+}
+
+.stack--sm {
+  --stack-gap: var(--space-2);
+}
+
+.stack--lg {
+  --stack-gap: var(--space-6);
+}
+
+/* Horizontal wrapping flex cluster (chips, button groups, nav bars) */
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-3));
+}
+
+.cluster--between {
+  justify-content: space-between;
+}
+
+/* Tablet breakpoint */
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--space-5);
+    padding-right: var(--space-5);
+  }
+
+  .section {
+    padding-top: var(--space-7);
+    padding-bottom: var(--space-7);
+  }
+
+  .grid {
+    gap: var(--space-5);
+  }
+}
+
+/* Desktop breakpoint */
+@media (min-width: 1280px) {
+  .container {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+
+  .section {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  .grid {
+    gap: var(--space-6);
+  }
+}
