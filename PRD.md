@@ -1,0 +1,274 @@
+# PRD: Regional Web Presentation — Statutory City of Karlovy Vary
+
+> Student project created for teaching purposes only (CZU Prague, PEF — Internet Technologies, Client Side).
+> Source of truth for structure and behaviour: project documentation `KarlovyVary_Project.pdf` (card sorting, sitemap, user flows A–E, use cases UC-1–UC-3, wireframes) and the Figma file: https://www.figma.com/design/NELB5P7TRBQGJ4gP6TyxJR/web-design
+> Status values: `planned` → `in progress` → `done`. Each increment = one task = one GitHub issue = one AI-assisted task logged in `AI-LOG.md`.
+
+## 1. Goal
+A modern, accessible and responsive front-end that supports tourism in Karlovy Vary (UNESCO Great Spa Towns of Europe). Instead of a static brochure, it connects visitors with real-world actions: getting directions to sights and springs (Google Maps), checking connections (IDOS), saving events to their own calendar (.ics) and contacting the Tourist info centre. The front-end is built this semester; data is loaded through one data module, so a real backend and third-party APIs can replace the mock data next semester.
+
+## 2. Users
+- **Visitor** (primary actor in UC-1–UC-3): anyone planning or making a trip to Karlovy Vary — anonymous, no registration. Mostly on a phone during the visit, on a desktop while planning.
+- Out of target: residents and municipal/city-hall services.
+
+## 3. Technical scope
+
+### 3.1 Stack and justification
+| Choice | Justification |
+|---|---|
+| **HTML5 + CSS3 + Vanilla JavaScript (ES modules), no build step** | No framework JS shipped → easiest path to Lighthouse Performance ≥ 90 on every page (G2, G4); every author can explain every line (A6); no `node_modules` in the ZIP. |
+| **No third-party UI libraries** | Nothing external to audit for accessibility (B4). Components (accordion, disclosure menu, filter chips, bottom sheet) follow the ARIA Authoring Practices Guide. |
+| **Header, utility bar and footer as static HTML in every page** | Present in the HTML response → no layout shift (CLS ≤ 0.1) and crawlable navigation. Only the P0 owner changes them, then propagates to all pages in one PR. |
+| **One data module `js/api.js` + one config `js/config.js`** | All endpoints in one file; switching to a real backend means editing `config.js` only (H1, H3). |
+| **Detail pages as templates with `?id=`** (`sight.html`, `article.html`, `event.html`) | Content comes from JSON (H1); JS sets a unique `document.title`, meta description and canonical for each item (I1–I2). Next semester the backend can render them server-side. |
+| **City map = own static SVG base map + pins positioned from lat/lng** | No map library or external tiles → no third-party JS, full keyboard/screen-reader control, fast LCP. Turn-by-turn routing is handed over to Google Maps via its public URL scheme (no API key). A map provider can be plugged in next semester through `config.js`. |
+| **Local HTTP server: `python3 -m http.server 8000` in `src/`** | `fetch()` does not work over `file://`, and testing via `file://` is not allowed (G1). Python is preinstalled on macOS/Linux; Windows: `py -m http.server 8000`. |
+| **Form submit in mock mode (`USE_MOCK` in `config.js`)** | A static server cannot accept POST. In mock mode `api.post()` logs the JSON body and returns a simulated success or error (`MOCK_FAIL`); next semester `USE_MOCK = false` sends a real `POST` (H4). |
+
+The stack must not change without updating this section and logging the decision in Section 7 (B3).
+
+### 3.2 Browsers and layout
+Current Chrome, Firefox, Safari, Edge (J1). Mobile-first; breakpoints `min-width: 768px` (tablet) and `min-width: 1280px` (desktop), designed at 390 / 768 / 1440 px in Figma; no horizontal scroll from 320 px (D1–D2); Flexbox + CSS Grid (D3).
+
+### 3.3 Folder structure
+```
+README.md  PRD.md  DoD.md  AI-LOG.md  EVALUATION.md
+design/    DESIGN.md  ASSETS.md  source/
+evidence/  lighthouse/  validators/  a11y/  screenshots/
+src/
+  index.html  sights.html  sight.html  map.html  events.html  event.html
+  news.html   article.html getting-here.html  info-centre.html
+  search.html accessibility.html  robots.txt  sitemap.xml
+  css/  tokens.css  base.css  layout.css  components/*.css  pages/*.css
+  js/   config.js  api.js  ui-states.js  components/*.js  pages/*.js
+  data/ sights.json  places.json  news.json  events.json  info-points.json
+  assets/ img/  icons/  map/  logo.svg  favicon.svg
+```
+
+**Ownership (prevents merge conflicts):** `tokens.css`, `base.css`, `layout.css`, `config.js`, `api.js`, `ui-states.js`, header/utility bar/footer markup → owner of P0. Others change them only via a PR reviewed by that owner. Shared components are owned by the increment that creates them: `accordion` (P0), `sight-card` (P2), `news-card` (P5), `event-item` (P7). Each page has its own `pages/<page>.js` and `.css`.
+
+### 3.4 Mock data contracts (the future backend returns the same shape)
+Every file is `{ "items": [ ... ] }`.
+
+| File | One item |
+|---|---|
+| `sights.json` | `{ id, name, category ("colonnades-springs" \| "museums" \| "viewpoints"), shortText, image, imageAlt, lat, lng, entry, openingHours, springsCount, accessibility, sections: { history, springs, howToGetThere, tips, bestTime, accessibility }, nearby: [id] }` |
+| `places.json` (map POIs) | `{ id, name, category ("colonnades-springs" \| "parking" \| "viewpoints" \| "tourist-info" \| "museums"), shortText, openingHours, lat, lng, sightId \| null }` |
+| `news.json` | `{ id, title, date (ISO), category ("city" \| "festivals" \| "culture" \| "travel-tips" \| "spa-wellness"), excerpt, body: [paragraph], image, imageAlt, featured (bool) }` |
+| `events.json` | `{ id, title, start (ISO), end (ISO), venue, lat, lng, category ("concerts" \| "festivals" \| "exhibitions" \| "spa"), description, image, imageAlt }` |
+| `info-points.json` | `{ id, name, isMain (bool), address, phone, email, lat, lng, hours: [{ day, open, close } \| { day, closed: true }] }` |
+| `POST contact` | request `{ name, email, topic, message }` → response `{ ok: true, id }` or `{ ok: false, error }` |
+
+## 4. Out of scope
+- Registration, login, user accounts
+- Real backend, database, live third-party API calls (next semester)
+- Online payments and ticket sales
+- Municipal / city-hall content for residents
+- Multiple languages (English only, `lang="en"`)
+
+## 5. Pages (from the sitemap)
+★ = fully wireframed (desktop 1440, tablet 768, mobile 390). The other pages are derived from the wireframed templates; their owner adds mobile + desktop frames to Figma **before** coding them (C1).
+
+| # | Page | File | Sitemap branch | Required element (B1) |
+|---|---|---|---|---|
+| 1 | Home ★ | `index.html` | Home | authors listed (J2) |
+| 2 | Sights list | `sights.html` | Sights | list loaded from data |
+| 3 | Sight detail ★ | `sight.html?id=` | Sights | accordion |
+| 4 | City map ★ | `map.html` | City map | interactive map, filters |
+| 5 | Event calendar | `events.html` | Events | date filter |
+| 6 | Event detail | `event.html?id=` | Events | .ics download |
+| 7 | Getting here | `getting-here.html` | Plan your trip | IDOS hand-off |
+| 8 | Tourist info centre ★ | `info-centre.html` | Plan your trip | **form with validation** |
+| 9 | News list ★ | `news.html` | News | chips, search, pagination |
+| 10 | Article | `article.html?id=` | News | — |
+| 11 | Search results | `search.html?q=` | Header & footer | — |
+| 12 | Accessibility | `accessibility.html` | Header & footer | text size + high contrast |
+
+Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (canonical, sitemap): `https://karlovyvary-guide.example` — **TODO: confirm**.
+
+## 6. Increments
+
+| ID | Increment | Depends on | Stage | Status |
+|---|---|---|---|---|
+| P0 | Foundation: template, header, footer, data module | — | 0 | planned |
+| P0-D | Visual design & tokens | wireframes | 0 | planned |
+| P0-C | Mock data & images | §3.4 | 0 | planned |
+| P1 | Home | P2, P5, P7 (cards) | 3 | planned |
+| P2 | Sights list (`sight-card`) | P0, P0-C | 1 | planned |
+| P3 | Sight detail | P2 | 1 | planned |
+| P4 | City map | P0, P0-C | 1–2 | planned |
+| P5 | News list (`news-card`) | P0, P0-C | 1 | planned |
+| P6 | Article | P5 | 1 | planned |
+| P7 | Event calendar (`event-item`) | P0, P0-C | 2 | planned |
+| P8 | Event detail + .ics | P7 | 2 | planned |
+| P9 | Tourist info centre | P0, P0-C | 2 | planned |
+| P10 | Contact form (on info centre page) | P9 | 2 | planned |
+| P11 | Getting here | P0 | 3 | planned |
+| P12 | Site search + results page | P2, P5, P7 | 3 | planned |
+| P13 | Accessibility page, text size, high contrast | P0 | 2 | planned |
+| P14 | Release quality (SEO, performance, a11y, validation) | P1–P13 | 4 | planned |
+
+---
+
+### P0: Foundation — status: planned
+- **Depends on:** — · **Blocks:** everything
+- **User story:** As a team member, I want a shared page template, styles and data module so that all 12 pages look and behave the same and load data the same way.
+- **Acceptance criteria:**
+  - **When** a developer runs `python3 -m http.server 8000` in `src/` and opens `http://localhost:8000`, **then** the page shows the utility bar (Tourist info centre · Getting here · Event calendar), the header (logo, main nav Sights / City map / Events / News, search, "Plan your trip" CTA), the note "Student project — for teaching purposes only", the footer, and no console errors.
+  - **When** the viewport is below 768 px and the user activates the menu button, **then** the main navigation opens, `aria-expanded` becomes `true`, and Esc closes it and returns focus to the button.
+  - **When** the viewport is below 768 px, **then** the footer sections are an accordion (Sights, City map, Events, Plan your trip, News); on desktop they are open columns as in the wireframe.
+  - **When** a keyboard user presses Tab once after load, **then** a visible "Skip to main content" link receives focus.
+  - **When** a page calls `api.get('sights')`, **then** the URL is taken from `config.js`, `ui-states.js` shows a loading state, and on failure an error message with a "Try again" button.
+
+### P0-D: Visual design & tokens — status: planned
+- **Depends on:** wireframes · **Blocks:** styling of all pages
+- **User story:** As a developer, I want final colours, typography and component styles so that I can turn the black-and-white wireframes into the final look without guessing.
+- **Acceptance criteria:**
+  - **When** the Figma file is opened, **then** the 5 wireframed pages have a final visual design for mobile, tablet and desktop (C1), and a component sheet shows buttons (primary/secondary), chips, cards, form fields (default/focus/error), focus ring and the footer.
+  - **When** a developer opens `design/DESIGN.md`, **then** it lists every allowed text/background pair with its contrast ratio (all ≥ 4.5:1, WebAIM Contrast Checker), also for the high-contrast mode, and describes buttons, forms, focus states and the visual tone.
+  - **When** a developer opens `src/css/tokens.css`, **then** it contains exactly the colours, type scale and spacing from `DESIGN.md` as CSS custom properties.
+  - **When** the site loads, **then** logo and favicon are SVG, with source files in `design/source/`.
+
+### P0-C: Mock data & images — status: planned
+- **Depends on:** §3.4 · **Blocks:** all data-driven pages
+- **User story:** As a developer, I want realistic content and optimized images so that pages can be built and measured with real-looking data.
+- **Acceptance criteria:**
+  - **When** each file in `src/data/` is checked with `python3 -m json.tool <file>`, **then** it is valid JSON matching §3.4, with at least 8 sights, 20 map places (≥ 3 per category), 14 news (≥ 2 per category, 1 featured), 10 events over at least 3 months, and the main info centre + 2 other info points.
+  - **When** an image is added to `src/assets/img/`, **then** it exists as WebP in widths 480, 960 and 1440 px, its original is in `design/source/`, and its origin and licence are in `design/ASSETS.md`.
+  - **When** a text is taken from a third-party source (e.g. karlovyvary.cz), **then** it is rewritten in our own words and the source is cited in `ASSETS.md` (Copyright Act 121/2000 Coll., ČSN ISO 690).
+
+### P1: Home — status: planned
+- **Depends on:** P2 `sight-card`, P5 `news-card`, P7 `event-item`
+- **User story:** As a visitor, I want a home page that shows the city's highlights so that I can start exploring in one click.
+- **Acceptance criteria:**
+  - **When** the home page loads, **then** it shows the hero (heading, text, "Explore sights" and "Open city map" buttons, search field), 8 sight cards, the 3 newest news, the next 4 events, the "Plan your trip" section, key numbers and the footer — as in the wireframe.
+  - **When** the user submits the hero search, **then** `search.html?q=<term>` opens.
+  - **When** one of the data files fails, **then** only that section shows an error; the rest of the page works.
+  - **When** the user scrolls to the "Authors" section, **then** the names of all team members who collaborated on the project are listed (J2).
+
+### P2: Sights list — status: planned
+- **Depends on:** P0, P0-C · **Creates:** `sight-card`
+- **User story:** As a visitor, I want to browse all sights by type so that I can choose what to visit (flow A).
+- **Acceptance criteria:**
+  - **When** the page loads, **then** sight cards from `sights.json` are shown, each with image, name, short text and a "Learn more" link to `sight.html?id=<id>`.
+  - **When** the user selects a category (All, Colonnades & springs, Museums, Viewpoints), **then** only matching sights are shown and the result count is announced (`aria-live="polite"`).
+  - **When** `sights.json` returns no items, **then** "No sights to show" is displayed.
+
+### P3: Sight detail — status: planned
+- **Depends on:** P2
+- **User story:** As a visitor, I want the key facts about a sight and a route to it so that I can go there (flow A, UC-1 7a).
+- **Acceptance criteria:**
+  - **When** `sight.html?id=<id>` opens, **then** breadcrumbs, name, image and the key facts (Entry, Opening hours, Springs, Accessibility) are shown, and `document.title` and meta description contain the sight's name.
+  - **When** the user activates a section heading (History, Springs, How to get there, Tips for visitors, Best time to visit, Accessibility), **then** the panel expands/collapses with `aria-expanded` updated (accordion from P0).
+  - **When** the user selects "Get directions", **then** Google Maps opens in a new tab with the sight as destination (`https://www.google.com/maps/dir/?api=1&destination=<lat>,<lng>`), and the link says it opens an external site.
+  - **When** the user selects "Show on city map", **then** `map.html?place=<id>` opens with that place selected.
+  - **When** the `id` does not exist, **then** a "Sight not found" message with a link back to the Sights list is shown.
+
+### P4: City map — status: planned
+- **Depends on:** P0, P0-C
+- **User story:** As a visitor, I want to find springs, parking and viewpoints on a map and get directions so that I can reach them (flow B, UC-1).
+- **Acceptance criteria:**
+  - **When** the page loads, **then** pins from `places.json` are shown on the base map, the category filters show counts, and the results list shows all places with distance.
+  - **When** the user changes category filters or types in "Search places…", **then** pins and results update together; **when** nothing matches, **then** "No places found" with a "Reset filters" button is shown (UC-1 4a).
+  - **When** the user activates a pin (click, or Tab + Enter) or a result, **then** the place card opens (category, name, description, opening hours, "Get directions", "Details"); on mobile it is a bottom sheet that closes with Esc and returns focus.
+  - **When** the user selects "Get directions", **then** Google Maps opens with the place as destination; **when** "Details" is selected and the place has a `sightId`, **then** the Sight detail opens.
+  - **When** the user selects the locate-me control and allows geolocation, **then** distances are recalculated from the user's position; if permission is denied, a message is shown and distances are measured from the city centre (UC-1 2a).
+  - **When** the user leaves and comes back (or opens `map.html?place=<id>`), **then** the selected filters are restored and the place is selected (UC-1 postcondition).
+  - **When** a mobile user selects "List", **then** the results list is shown instead of the map, and "Map" switches back.
+
+### P5: News list — status: planned
+- **Depends on:** P0, P0-C · **Creates:** `news-card`
+- **User story:** As a visitor, I want to browse and filter city news so that I find what is relevant to my trip (flow D, UC-3 A).
+- **Acceptance criteria:**
+  - **When** the page loads, **then** the featured article and news cards (newest first) are shown, 6 per page.
+  - **When** the user selects a category chip (All, City, Festivals, Culture, Travel tips, Spa & wellness), **then** only matching articles are shown, the chip has `aria-pressed="true"`, and the count "Showing X of Y articles" is announced.
+  - **When** the user types in the search field and submits, **then** articles whose title or excerpt contain the term are listed (UC-3 3a).
+  - **When** there are more results than one page, **then** desktop shows numbered pagination and mobile a "Load more" button (UC-3 5a).
+  - **When** no article matches, **then** "No articles found" is shown.
+
+### P6: Article — status: planned
+- **Depends on:** P5
+- **User story:** As a visitor, I want to read the full article so that I get all details (flow D).
+- **Acceptance criteria:**
+  - **When** `article.html?id=<id>` opens, **then** breadcrumbs, title, date, category, image and body are shown, and `document.title` contains the article title.
+  - **When** the article is shown, **then** up to 3 related articles of the same category appear below it.
+  - **When** the `id` does not exist, **then** "Article not found" with a link back to News is shown.
+
+### P7: Event calendar — status: planned
+- **Depends on:** P0, P0-C · **Creates:** `event-item`
+- **User story:** As a visitor, I want to see events during my stay so that I can plan my evenings (flow E, UC-3 B).
+- **Acceptance criteria:**
+  - **When** the page loads, **then** upcoming events are listed by date (date badge, title, venue) and past events are hidden.
+  - **When** the user sets a "from" and "to" date (native `<input type="date">`) or picks a category, **then** only events in that range/category are shown.
+  - **When** the range contains no events, **then** "No events in the selected dates" with a "Clear filter" button is shown.
+  - **When** "to" is earlier than "from", **then** an inline error is shown and the list is not filtered.
+
+### P8: Event detail + add to calendar — status: planned
+- **Depends on:** P7
+- **User story:** As a visitor, I want to save an event to my phone calendar so that I don't forget it (flow E, UC-3 steps 8–10).
+- **Acceptance criteria:**
+  - **When** `event.html?id=<id>` opens, **then** date and time, venue, description, image and a static location map with "Get directions" are shown.
+  - **When** the user selects "Add event to my calendar", **then** a valid iCalendar file (RFC 5545) `<event-id>.ics` is generated in the browser and downloaded, and it imports correctly into Google Calendar and Apple Calendar.
+  - **When** the download fails, **then** an error message is shown and the page stays open so the user can try again (UC-3 9a).
+
+### P9: Tourist info centre — status: planned
+- **Depends on:** P0, P0-C
+- **User story:** As a visitor, I want the address, opening hours and contacts of the info centre so that I can get help (UC-2 steps 5–8).
+- **Acceptance criteria:**
+  - **When** the page loads, **then** the main centre's address, phone, e-mail and an opening-hours table (one row per day, "Closed" where applicable) from `info-points.json` are shown, plus a location map and the list of other info points (accordion on mobile).
+  - **When** the user selects "Call", "Send e-mail" or "Get directions", **then** a `tel:` link, a `mailto:` link or Google Maps with the centre as destination opens.
+  - **When** the user selects "Show all on map", **then** `map.html` opens with the Tourist information filter on (UC-2 7a).
+  - **When** today's day is in the table, **then** that row is highlighted and labelled "Today".
+
+### P10: Contact form — status: planned
+- **Depends on:** P9
+- **User story:** As a visitor, I want to send a question to the info centre from the website so that I get help before my trip.
+- **Note:** not in the wireframes — owner adds it to the Figma Tourist info centre frames first (C1). This is the form required by B1/H4.
+- **Acceptance criteria:**
+  - **When** the user submits with an empty name, an invalid e-mail, no topic selected, or a message shorter than 20 characters, **then** nothing is sent, an inline error appears at each invalid field (linked with `aria-describedby`, `aria-invalid="true"`), and focus moves to the first invalid field.
+  - **When** a valid form is submitted, **then** the button shows "Sending…" and is disabled, the data goes as JSON through `api.post('contact', data)`, and on success a confirmation message is announced and the form is reset.
+  - **When** the mock endpoint returns an error (`MOCK_FAIL = true`), **then** an error message is shown and the entered data stays in the form.
+
+### P11: Getting here — status: planned
+- **Depends on:** P0
+- **User story:** As a visitor, I want to know how to get to Karlovy Vary by train, bus or car so that I can plan my journey (flow C, UC-2 steps 1–4).
+- **Acceptance criteria:**
+  - **When** the user opens "Plan your trip" in the header, **then** `getting-here.html` shows Train, Bus and Car sections with static information.
+  - **When** the user selects "Train and bus timetables", **then** IDOS (https://idos.cz) opens in a new tab and the link says it opens an external site.
+  - **When** IDOS is unavailable, **then** the static information on the page still covers all three options (UC-2 4a).
+
+### P12: Site search — status: planned
+- **Depends on:** P2, P5, P7 (cards)
+- **User story:** As a visitor, I want to search the whole site so that I find a sight, article or event quickly.
+- **Acceptance criteria:**
+  - **When** the user submits a term in the header or hero search, **then** `search.html?q=<term>` lists matching sights, news and events in three groups with counts, using the shared cards.
+  - **When** the term is shorter than 2 characters, **then** an inline message asks for at least 2 characters and no search runs.
+  - **When** nothing matches, **then** "No results for '<term>'" with links to Sights, City map and News is shown.
+
+### P13: Accessibility page, text size and high contrast — status: planned
+- **Depends on:** P0
+- **User story:** As a visitor with low vision, I want to enlarge text and switch to high contrast so that I can read the site comfortably.
+- **Acceptance criteria:**
+  - **When** the user activates A− / A / A+ in the utility bar, **then** the base font size changes (90 % / 100 % / 125 %) without horizontal scroll or overlapping text, and the choice is kept across pages (`localStorage`).
+  - **When** the user toggles "High contrast", **then** the high-contrast token set from `DESIGN.md` is applied, the toggle has `aria-pressed`, and the setting is kept across pages.
+  - **When** `accessibility.html` opens, **then** an accessibility statement (WCAG 2.2 AA target, known limitations, contact) is shown.
+
+### P14: Release quality — status: planned
+- **Done by:** whole team, split into SEO + performance, validators + browsers, accessibility
+- **User story:** As the evaluator, I want proof that every page meets the quality requirements so that I can verify every claim.
+- **Acceptance criteria:**
+  - **When** Lighthouse (mobile preset, default throttling) is run on each page served from `localhost`, **then** Performance ≥ 90, LCP ≤ 2.5 s, CLS ≤ 0.1, TBT ≤ 200 ms, and the report is in `evidence/lighthouse/`.
+  - **When** all HTML and CSS files are checked in the W3C Nu HTML Checker and W3C CSS Validator, **then** there are 0 errors (screenshots in `evidence/validators/`).
+  - **When** each page is tested with axe DevTools, keyboard only, and VoiceOver or NVDA (menu, accordions, filters, map, bottom sheet, form), **then** there are 0 errors and the notes are in `evidence/a11y/`.
+  - **When** `sitemap.xml`, `robots.txt` and the JSON-LD (City, TouristAttraction, Event, NewsArticle, TouristInformationCenter) are checked with validator.schema.org, **then** there are no errors.
+  - **When** the site is opened in current Chrome, Firefox, Safari and Edge, **then** all pages work (screenshots in `evidence/screenshots/`).
+
+## 7. Decisions and changes
+_Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
+
+- 2026-11-18 — [design] — Tourist-oriented site; residents' municipal content dropped — target users from the card sort; hard to obtain real data.
+- 2026-12-01 — [setup] — Vanilla HTML/CSS/JS without build step — see §3.1.
+- 2026-12-01 — [setup] — City map without a map library (own SVG base map, pins from lat/lng; routing via Google Maps URL) — no third-party JS, full accessibility control, performance. Revisit next semester (map API behind `config.js`).
+- 2026-12-01 — [setup] — Contact form added to the Tourist info centre page — the wireframes had no form with validation, which B1 and H4 require.
+- 2026-12-01 — [setup] — 7 sitemap pages that were not wireframed are designed by the owner of each increment from the wireframed templates before coding — keeps the design work parallel.
+- 2026-12-01 — [setup] — Header CTA "Plan your trip" links to Getting here — the sitemap has no separate overview page.
