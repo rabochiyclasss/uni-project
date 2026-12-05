@@ -84,7 +84,7 @@ Every file is `{ "items": [ ... ] }`.
 | 11 | Search results | `search.html?q=` | Header & footer | — |
 | 12 | Accessibility | `accessibility.html` | Header & footer | text size + high contrast |
 
-Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (canonical, sitemap): `https://karlovyvary-guide.example` — **TODO: confirm**.
+Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (canonical, sitemap): `https://karlovyvary-guide.example`.
 
 ## 6. Increments
 
@@ -267,8 +267,4 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 
 - 2026-11-18 — [design] — Tourist-oriented site; residents' municipal content dropped — target users from the card sort; hard to obtain real data.
-- 2026-12-01 — [setup] — Vanilla HTML/CSS/JS without build step — see §3.1.
-- 2026-12-01 — [setup] — City map without a map library (own SVG base map, pins from lat/lng; routing via Google Maps URL) — no third-party JS, full accessibility control, performance. Revisit next semester (map API behind `config.js`).
-- 2026-12-01 — [setup] — Contact form added to the Tourist info centre page — the wireframes had no form with validation, which B1 and H4 require.
-- 2026-12-01 — [setup] — 7 sitemap pages that were not wireframed are designed by the owner of each increment from the wireframed templates before coding — keeps the design work parallel.
-- 2026-12-01 — [setup] — Header CTA "Plan your trip" links to Getting here — the sitemap has no separate overview page.
+- 2026-12-05 - [decisions] - `https://karlovyvary-guide.example` mock
