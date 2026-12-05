@@ -75,6 +75,19 @@ mobile-first, plain HTML5/CSS3/vanilla JS (ES modules), no libraries. (shortened
 are attached. Task: increment P0, step "data layer". Plain ES modules, no libraries,
 every function ≤ 40 lines with a short comment.
 
+5. Context: src/index.html (the page template) and PRD.md Section 5 are attached.
+Task: increment P0, step "page stubs". Create 11 pages in src/ by copying index.html
+exactly — same <head> structure, skip link, utility bar, header, footer and scripts.
+Change ONLY the following per page:
+- <title> and <meta name="description"> (unique, from the table below)
+- <link rel="canonical"> and og:url → https://karlovyvary-guide.example/<file>
+- og:title and og:description (same as title and description)
+- aria-current="page" on the matching main-nav link (Sights, City map, Events, News);
+  remove it from Home; for pages not in the main nav, no aria-current
+- <main id="main"> contains only <h1> and the comment <!-- content in Pxx -->
+
+output - 11 htmls
+
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 
