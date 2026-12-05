@@ -64,6 +64,11 @@ at 320 px. Add short comments explaining each section. After the code, explain i
 
 output - 3 css files
 
+3. Context: PRD.md, DoD.md, src/css/tokens.css, base.css, layout.css and screenshots of the
+Home header and footer (desktop 1440, tablet 768, mobile 390) are attached.
+Task: increment P0, step "page template". Use only the existing tokens (var(--…)),
+mobile-first, plain HTML5/CSS3/vanilla JS (ES modules), no libraries. (shortened)
+
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 

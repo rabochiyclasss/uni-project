@@ -1,0 +1,324 @@
+/* ==========================================================================
+   Site Header — Utility Bar, Main Navigation, Search Disclosure & CTA
+   Mobile-first; breakpoints strictly 768px and 1280px; tokens only.
+   ========================================================================== */
+
+.site-header {
+  background-color: var(--color-bg);
+}
+
+/* Utility bar (teaching note visible everywhere; links shown from 768px) */
+.utility-bar {
+  background-color: var(--color-surface);
+  border-bottom: 0.0625rem solid var(--color-surface-alt);
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+}
+
+.utility-bar__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.utility-bar__links {
+  display: none;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.utility-bar__links li {
+  display: inline-flex;
+  align-items: center;
+}
+
+.utility-bar__links li + li::before {
+  content: "·";
+  margin-right: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.utility-bar__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text-muted);
+  text-decoration: none;
+}
+
+.utility-bar__links a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+.utility-bar__note {
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.utility-bar__controls {
+  display: none;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* Main header bar */
+.header-main {
+  background-color: var(--color-bg);
+  border-bottom: 0.0625rem solid var(--color-surface-alt);
+}
+
+.header-main__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+/* Brand logo (shared with footer via modifier class) */
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 2.75rem;
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: var(--fs-base);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-logo__mark {
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  fill: var(--color-surface-alt);
+  stroke: var(--color-text);
+}
+
+/* Mobile & tablet icon buttons (44x44 px minimum touch target) */
+.header-toggles {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--space-2);
+  border: 0.0625rem solid var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.icon-btn:hover {
+  background-color: var(--color-surface);
+}
+
+/* Collapsible mobile navigation panel */
+.header-nav-panel {
+  display: none;
+  order: 4;
+  flex-basis: 100%;
+  border-top: 0.0625rem solid var(--color-surface-alt);
+  padding-top: var(--space-2);
+}
+
+.header-nav-panel.is-open {
+  display: block;
+}
+
+.site-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.site-nav__link:hover {
+  background-color: var(--color-surface);
+  text-decoration: underline;
+}
+
+.site-nav__link[aria-current="page"] {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* Search form (disclosed on mobile/tablet; always visible inline from 1280px) */
+.header-search {
+  display: none;
+  order: 3;
+  flex-basis: 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  border-top: 0.0625rem solid var(--color-surface-alt);
+  padding-top: var(--space-3);
+}
+
+.header-search.is-open {
+  display: flex;
+}
+
+.header-search__input {
+  flex: 1 1 10rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.header-search__submit {
+  min-height: 2.75rem;
+  min-width: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+/* Primary CTA button ("Plan your trip") */
+.header-cta {
+  display: none;
+  order: 5;
+  flex-basis: 100%;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: var(--space-3) var(--space-5);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.header-cta:hover {
+  text-decoration: underline;
+}
+
+.header-main.is-nav-open .header-cta {
+  display: inline-flex;
+}
+
+/* Tablet breakpoint (768px): show utility links, inline main nav & CTA */
+@media (min-width: 768px) {
+  .utility-bar__links {
+    display: flex;
+  }
+
+  .utility-bar__controls {
+    display: flex;
+    min-width: 8rem;
+  }
+
+  .site-logo {
+    font-size: var(--fs-lg);
+  }
+
+  .site-logo__mark {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .header-menu-toggle {
+    display: none;
+  }
+
+  .header-nav-panel {
+    display: block;
+    order: 0;
+    flex-basis: auto;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .header-cta {
+    display: inline-flex;
+    order: 0;
+    flex-basis: auto;
+  }
+
+  .header-search {
+    order: 6;
+  }
+}
+
+/* Desktop breakpoint (1280px): inline search form, hide toggle buttons */
+@media (min-width: 1280px) {
+  .header-main__inner {
+    padding-top: var(--space-4);
+    padding-bottom: var(--space-4);
+    gap: var(--space-5);
+  }
+
+  .site-logo__mark {
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  .site-nav__list {
+    gap: var(--space-4);
+  }
+
+  .header-toggles {
+    display: none;
+  }
+
+  .header-search {
+    display: flex;
+    order: 0;
+    flex-basis: auto;
+    flex-wrap: nowrap;
+    border-top: 0;
+    padding-top: 0;
+  }
+
+  .header-search__input {
+    width: 14rem;
+    flex: 0 1 14rem;
+  }
+}
