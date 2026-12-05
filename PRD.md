@@ -254,6 +254,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** `accessibility.html` opens, **then** an accessibility statement (WCAG 2.2 AA target, known limitations, contact) is shown.
 
 ### P14: Release quality — status: planned
+- src/dev/ is removed before the ZIP is created
 - **Done by:** whole team, split into SEO + performance, validators + browsers, accessibility
 - **User story:** As the evaluator, I want proof that every page meets the quality requirements so that I can verify every claim.
 - **Acceptance criteria:**
@@ -269,3 +270,5 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-11-18 — [design] — Tourist-oriented site; residents' municipal content dropped — target users from the card sort; hard to obtain real data.
 - 2026-12-05 - [decisions] - `https://karlovyvary-guide.example` mock
 - 2026-12-05 — [P0] — Temporary greyscale tokens based on the wireframes; token names are fixed, P0-D only changes values — lets page work start before the final design is ready.
+- 2026-12-05 — [P0] — API base URL resolved from config.js location (import.meta.url) — data paths work from every page and sub-folder; next semester replaced by the real backend URL.
+- 2026-12-05 — [P0] — Developer test page src/dev/api-test.html (noindex) to verify loading, error and empty states before real data exists — removed in P14.

@@ -63,11 +63,17 @@ at 320 px. Add short comments explaining each section. After the code, explain i
 5–8 bullet points what each file does, so I can explain it at the project defence.
 
 output - 3 css files
+---
 
 3. Context: PRD.md, DoD.md, src/css/tokens.css, base.css, layout.css and screenshots of the
 Home header and footer (desktop 1440, tablet 768, mobile 390) are attached.
 Task: increment P0, step "page template". Use only the existing tokens (var(--…)),
 mobile-first, plain HTML5/CSS3/vanilla JS (ES modules), no libraries. (shortened)
+---
+
+4. Context: PRD.md (Sections 3.1, 3.4, increments P0 and P10), DoD.md and src/js/main.js
+are attached. Task: increment P0, step "data layer". Plain ES modules, no libraries,
+every function ≤ 40 lines with a short comment.
 
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."

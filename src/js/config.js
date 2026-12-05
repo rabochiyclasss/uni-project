@@ -1,0 +1,27 @@
+/* ==========================================================================
+   API Configuration — Single source of truth for all data endpoints (H3)
+
+   HOW TO SWITCH TO A REAL BACKEND (next semester):
+   1. Replace API_BASE_URL with the backend origin, e.g.:
+      export const API_BASE_URL = 'https://api.karlovyvary-guide.example/';
+   2. Update any relative paths in ENDPOINTS to match backend REST routes
+      (e.g. sights: 'api/sights', news: 'api/news').
+   3. Set USE_MOCK = false so api.post() sends real HTTP POST requests.
+   ========================================================================== */
+
+// Resolves to the site root from any page or subfolder (e.g. src/dev/).
+export const API_BASE_URL = new URL('../', import.meta.url).href;
+
+export const ENDPOINTS = {
+  sights: 'data/sights.json',
+  places: 'data/places.json',
+  news: 'data/news.json',
+  events: 'data/events.json',
+  infoPoints: 'data/info-points.json',
+  contact: 'api/contact',
+};
+
+export const USE_MOCK = true;
+export const MOCK_FAIL = false;
+export const MOCK_DELAY_MS = 600;
+export const REQUEST_TIMEOUT_MS = 8000;
