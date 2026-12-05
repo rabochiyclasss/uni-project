@@ -1,0 +1,9 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+# dependencies (never in the ZIP)
+node_modules/
+# local notes
+*.local.md
