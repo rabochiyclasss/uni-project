@@ -8,7 +8,11 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 ## 1. Acceptance criteria
 | ID | Criterion (short) | Status | Evidence |
 |---|---|---|---|
-| P0-AC1 | | | |
+| P0-AC1 | Local server: header, utility bar, teaching note, footer, no console errors | met | [screenshot](evidence/screenshots/p0-ac1-desktop.png) |
+| P0-AC2 | Mobile menu: aria-expanded, Esc closes and returns focus | met | [screenshot](evidence/screenshots/p0-ac2-menu-open.png) |
+| P0-AC3 | Footer is an accordion below 768 px, columns on desktop | met | [mobile](evidence/screenshots/p0-ac3-footer-mobile.png) |
+| P0-AC4 | Skip link visible on first Tab | met | [screenshot](evidence/screenshots/p0-ac4-skip-link.png) |
+| P0-AC5 | api.get uses config.js; loading and error + Try again states | met | [screenshot](evidence/screenshots/p0-ac5-states.png), `src/js/config.js` |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |

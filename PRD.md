@@ -110,7 +110,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 
 ---
 
-### P0: Foundation — status: in progress
+### P0: Foundation — status: done
 - **Depends on:** — · **Blocks:** everything
 - **User story:** As a team member, I want a shared page template, styles and data module so that all 12 pages look and behave the same and load data the same way.
 - **Acceptance criteria:**
