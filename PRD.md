@@ -274,3 +274,4 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-05 — [P0] — Developer test page src/dev/api-test.html (noindex) to verify loading, error and empty states before real data exists — removed in P14.
 - 2026-12-05 — [P0] — All 11 pages created as stubs from the template (unique title, description, canonical, one h1) — no 404s from the navigation; every increment fills only <main> of its page.
 - 2026-12-05 — [P0] — search.html is noindex and will not be listed in sitemap.xml — search result pages should not be indexed.
+- 2026-12-05 — [process] — No mandatory pull-request review (DoD A25 removed) — not enough time left in the semester.

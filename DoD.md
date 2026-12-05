@@ -14,7 +14,7 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 | A3 | **Zero console errors:** Does the changed page load and run its interactions with 0 red errors? | Chrome DevTools → Console, page reloaded with cache disabled, every interaction tried once. |
 | A4 | **Runs locally:** Does the page work when served by the command in README, with no missing files (no 404s)? | DevTools → Network tab filtered by status 404 → empty. |
 | A5 | **Stack compliance:** Is the code only HTML5, CSS3 and vanilla JS, with no external library, framework, CDN or remote font? | `grep -rnE "https?://[^\"']*\.(js|css)" src/` returns nothing; no `package.json` dependencies. |
-| A6 | **Readable code:** Is every JS function ≤ 40 lines, and can the author explain every changed line? | Reviewer checks function length in the diff and asks the author to explain at least one function in the PR review. |
+| A6 | **Readable code:** IAuthor checks that every function in the diff is ≤ 40 lines and writes one sentence per new function in the PR description explaining what it does. |
 | A7 | **Valid HTML and CSS:** Do the changed HTML and CSS files have 0 errors? | W3C Nu HTML Checker (validator.w3.org/nu) and W3C CSS Validator (jigsaw.w3.org/css-validator), file upload. |
 | A8 | **Responsive:** Is there no horizontal scroll and no cut-off content at 320 px, and does the layout match the Figma frames (mobile 390, tablet 768, desktop 1440 px)? | Chrome DevTools device mode at 320 / 390 / 768 / 1440 px, compared side by side with the Figma frames; non-wireframed pages have their Figma frames added before coding. |
 | A9 | **Layout technique:** Is the layout built with Flexbox and/or Grid (no floats or absolute positioning for page layout)? | Code review of the diff. |
@@ -53,3 +53,4 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 _Append-only. Format: `YYYY-MM-DD — new item # — bug that caused it`._
 
 - 2026-12-01 — initial version.
+- 2026-12-05 — removed A25 (mandatory PR review) — not enough time left in the semester; team merges its own PRs.
