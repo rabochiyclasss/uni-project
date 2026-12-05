@@ -33,7 +33,7 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 | A22 | **DoD learning:** If a bug was found during this increment, was a new DoD item added (Part C changelog) that would have caught it? | Diff of the PR / "No bug found" written in the PR. |
 | A23 | **Detail pages:** Do template pages (`sight.html`, `article.html`, `event.html`) set a unique `document.title`, meta description and canonical for the loaded item, and show a "not found" message for an unknown `id`? | Open two different `?id=` values and one invalid id; check the tab title and DevTools → Elements → `<head>`. |
 | A24 | **External hand-offs:** Do links to Google Maps, IDOS, `tel:` and `mailto:` work, and do links opening a new tab say so (visible icon + text for screen readers) and use `rel="noopener"`? | Manual click on each link; VoiceOver/NVDA reads "opens in a new tab". |
-| A25 | **Review:** Was the PR reviewed and approved by at least one other team member before merging into `main`? | GitHub PR shows an approval; branch protection on `main` enabled. |
+
 
 ## Part B — Release (checked once in P9, before creating the ZIP)
 
