@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- title, description and canonical are set by JS from ?id= in P6 -->
+  <title>Article — Karlovy Vary</title>
+  <meta name="description" content="City news article from Karlovy Vary.">
+  <link rel="canonical" href="https://karlovyvary-guide.example/article.html">
+
+  <!-- Open Graph metadata -->
+  <meta property="og:title" content="Article — Karlovy Vary">
+  <meta property="og:description" content="City news article from Karlovy Vary.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://karlovyvary-guide.example/article.html">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+
+  <!-- Base stylesheets in contract order -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components/header.css">
+  <link rel="stylesheet" href="css/components/footer.css">
+
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <!-- Utility bar: teaching note visible on all viewports; links visible from 768px -->
+    <div class="utility-bar">
+      <div class="container utility-bar__inner">
+        <ul class="utility-bar__links">
+          <li><a href="info-centre.html">Tourist info centre</a></li>
+          <li><a href="getting-here.html">Getting here</a></li>
+          <li><a href="events.html">Event calendar</a></li>
+        </ul>
+
+        <p class="utility-bar__note">Student project — for teaching purposes only</p>
+
+        <div class="utility-bar__controls">
+          <!-- Text-size (A− / A / A+) and High contrast controls will be added in P13 -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Main navigation bar -->
+    <div class="header-main">
+      <div class="container header-main__inner">
+        <!-- On subpages, move aria-current="page" to the matching link inside <nav> -->
+        <a class="site-logo" href="index.html">
+          <svg class="site-logo__mark" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+            <circle cx="20" cy="20" r="18.5" stroke-width="1.5"></circle>
+          </svg>
+          <span class="site-logo__text">Karlovy Vary</span>
+        </a>
+
+        <!-- Primary navigation (collapsible below 768px) -->
+        <div id="main-nav-panel" class="header-nav-panel">
+          <nav class="site-nav" aria-label="Main">
+            <ul class="site-nav__list">
+              <!-- Add aria-current="page" to the active link on each subpage -->
+              <li><a class="site-nav__link" href="sights.html">Sights</a></li>
+              <li><a class="site-nav__link" href="map.html">City map</a></li>
+              <li><a class="site-nav__link" href="events.html">Events</a></li>
+              <li><a class="site-nav__link" href="news.html">News</a></li>
+            </ul>
+          </nav>
+        </div>
+
+        <!-- Mobile/tablet disclosure buttons (hidden on wider viewports via CSS) -->
+        <div class="header-toggles">
+          <button
+            type="button"
+            id="search-toggle"
+            class="icon-btn header-search-toggle"
+            aria-expanded="false"
+            aria-controls="header-search"
+            aria-label="Toggle site search"
+          >
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+
+          <button
+            type="button"
+            id="menu-toggle"
+            class="icon-btn header-menu-toggle"
+            aria-expanded="false"
+            aria-controls="main-nav-panel"
+            aria-label="Toggle main menu"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Site search (inline on desktop >= 1280px; disclosed by button below 1280px) -->
+        <form
+          id="header-search"
+          class="header-search"
+          role="search"
+          action="search.html"
+          method="get"
+        >
+          <label class="visually-hidden" for="header-search-input">Search this site</label>
+          <input
+            id="header-search-input"
+            class="header-search__input"
+            type="search"
+            name="q"
+            placeholder="Search sights, news, events…"
+            autocomplete="off"
+          >
+          <button class="header-search__submit" type="submit">Search</button>
+        </form>
+
+        <a class="header-cta" href="getting-here.html">Plan your trip</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="container section">
+      <h1>Article</h1>
+      <!-- content in P6 -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-columns">
+        <!-- Brand & contact placeholders -->
+        <div class="footer-brand stack">
+          <a class="site-logo site-logo--footer" href="index.html">
+            <svg class="site-logo__mark site-logo__mark--footer" width="36" height="36" viewBox="0 0 40 40" aria-hidden="true">
+              <circle cx="20" cy="20" r="18.5" stroke-width="1.5"></circle>
+            </svg>
+            <span class="site-logo__text">Karlovy Vary</span>
+          </a>
+
+          <address class="footer-address">
+            <p>Spa Street 12, 360 01 Karlovy Vary</p>
+            <p><a href="tel:+420000000000">+420 000 000 000</a></p>
+            <p><a href="mailto:info@karlovyvary-guide.example">info@karlovyvary-guide.example</a></p>
+          </address>
+        </div>
+
+        <!-- Footer link columns: collapsible <details> below 768px, open columns from 768px -->
+        <details class="footer-group">
+          <summary class="footer-group__summary">Sights</summary>
+          <ul class="footer-group__list">
+            <li><a href="sights.html?category=colonnades-springs">Colonnades &amp; springs</a></li>
+            <li><a href="sights.html?category=museums">Museums</a></li>
+            <li><a href="sights.html?category=viewpoints">Viewpoints</a></li>
+            <li><a href="map.html">City map</a></li>
+          </ul>
+        </details>
+
+        <details class="footer-group">
+          <summary class="footer-group__summary">Plan your trip</summary>
+          <ul class="footer-group__list">
+            <li><a href="getting-here.html">Getting here</a></li>
+            <li>
+              <a href="https://idos.cz" target="_blank" rel="noopener">
+                Train and bus timetables
+                <span aria-hidden="true"> ↗</span>
+                <span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
+            </li>
+            <li><a href="info-centre.html">Tourist info centre</a></li>
+          </ul>
+        </details>
+
+        <details class="footer-group">
+          <summary class="footer-group__summary">Events &amp; News</summary>
+          <ul class="footer-group__list">
+            <li><a href="events.html">Event calendar</a></li>
+            <li><a href="events.html?category=concerts">Concerts &amp; festivals</a></li>
+            <li><a href="news.html?category=city">City news</a></li>
+            <li><a href="news.html?category=travel-tips">Travel tips</a></li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Statutory City of Karlovy Vary</p>
+        <a href="accessibility.html">Accessibility</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
