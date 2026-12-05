@@ -90,7 +90,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 
 | ID | Increment | Depends on | Stage | Status |
 |---|---|---|---|---|
-| P0 | Foundation: template, header, footer, data module | — | 0 | planned |
+| P0 | Foundation: template, header, footer, data module | — | 0 | in progress |
 | P0-D | Visual design & tokens | wireframes | 0 | planned |
 | P0-C | Mock data & images | §3.4 | 0 | planned |
 | P1 | Home | P2, P5, P7 (cards) | 3 | planned |
@@ -110,7 +110,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 
 ---
 
-### P0: Foundation — status: planned
+### P0: Foundation — status: in progress
 - **Depends on:** — · **Blocks:** everything
 - **User story:** As a team member, I want a shared page template, styles and data module so that all 12 pages look and behave the same and load data the same way.
 - **Acceptance criteria:**
@@ -268,3 +268,4 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 
 - 2026-11-18 — [design] — Tourist-oriented site; residents' municipal content dropped — target users from the card sort; hard to obtain real data.
 - 2026-12-05 - [decisions] - `https://karlovyvary-guide.example` mock
+- 2026-12-05 — [P0] — Temporary greyscale tokens based on the wireframes; token names are fixed, P0-D only changes values — lets page work start before the final design is ready.

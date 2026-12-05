@@ -12,7 +12,7 @@ Only key prompts are logged (the one that generated the main code, prompts that 
 
 ### P0: Foundation
 **Tools:**
-1. Claude
+1. Claude, Gemini
 
 **Key prompts**
 1. prompt - "Read the attached PRD.md. For every increment in Section 6 (P0, P0-D, P0-C, P1 … P14)
@@ -26,6 +26,43 @@ Copy the acceptance criteria word for word, do not invent new ones.
 Output each issue as a separate block so I can paste it into GitHub."
 
 output - created set of issues
+---
+
+2. Context: PRD.md (Section 3 — stack, folder structure, ownership) and DoD.md are attached,
+plus the Home wireframes (desktop 1440 px, mobile 390 px).
+Task: increment P0 (Foundation), step "base CSS". Create three files in src/css/:
+
+a. tokens.css — CSS custom properties on :root only. These names are a contract for the
+   whole team; the final design (increment P0-D) will only change the values later:
+   --color-bg, --color-surface, --color-surface-alt, --color-text, --color-text-muted,
+   --color-border, --color-primary, --color-on-primary, --color-footer-bg,
+   --color-footer-text, --color-focus, --color-error, --color-success;
+   --font-body (system font stack, no web fonts), --font-heading;
+   type scale --fs-xs … --fs-3xl in rem (use clamp() for headings);
+   spacing --space-1 … --space-8 in rem; --radius-sm, --radius-md;
+   --container-max: 1200px; --focus-ring.
+   Values for now: greyscale like the wireframes (black primary button, light grey
+   sections, near-black footer). Every text/background pair must have contrast ≥ 4.5:1 —
+   list the pairs and their ratios in a comment at the top of the file.
+   Also add an empty block [data-contrast="high"] { } with a comment "filled in P13".
+
+b. base.css — modern minimal reset; body uses tokens; headings h1–h4; links;
+   :focus-visible with a clearly visible ring (--focus-ring); .skip-link (hidden until
+   focused, then visible top-left); .visually-hidden; images max-width: 100%;
+   @media (prefers-reduced-motion: reduce) that disables animations and transitions.
+
+c. layout.css — mobile-first: .container (max-width var(--container-max), side padding),
+   .grid with auto-fit columns, .stack and .cluster helpers using gap; breakpoints only
+   @media (min-width: 768px) and @media (min-width: 1280px). Flexbox and Grid only,
+   no floats.
+
+Rules: plain CSS3, no frameworks, no @import of remote files; colours ONLY via var(--…)
+outside tokens.css; all sizes in rem (the base font size will be changed by the A−/A/A+
+control later, so nothing may break when html font-size is 125 %); no horizontal scroll
+at 320 px. Add short comments explaining each section. After the code, explain in
+5–8 bullet points what each file does, so I can explain it at the project defence.
+
+output - 3 css files
 
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
