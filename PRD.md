@@ -93,7 +93,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 |---|---|---|---|---|
 | P0 | Foundation: template, header, footer, data module | — | 0 | done |
 | P0-D | Visual design & tokens | wireframes | 0 | done |
-| P0-C | Mock data & images | §3.4 | 0 | in progress |
+| P0-C | Mock data & images | §3.4 | 0 | done |
 | P1 | Home | P2, P5, P7 (cards) | 3 | planned |
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | planned |
 | P3 | Sight detail | P2 | 1 | planned |
@@ -130,7 +130,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** a developer opens `src/css/tokens.css`, **then** it contains exactly the colours, type scale and spacing from `DESIGN.md` as CSS custom properties.
   - **When** the site loads, **then** logo and favicon are SVG, with source files in `design/source/`.
 
-### P0-C: Mock data & images — status: in progress
+### P0-C: Mock data & images — status: done
 - **Depends on:** §3.4 · **Blocks:** all data-driven pages
 - **User story:** As a developer, I want realistic content and optimized images so that pages can be built and measured with real-looking data.
 - **Acceptance criteria:**
