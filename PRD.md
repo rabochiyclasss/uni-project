@@ -285,3 +285,5 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-06 — [P0-C] — "image" in JSON is a base path without width/extension (e.g. assets/img/mill-colonnade); components build srcset from -480/-960/-1440.webp — one field, three sizes.
 - 2026-12-06 — [P0-C] — One pool of 12 photos reused across sights, news and events — 32 separate photos would take too long to source and license.
 - 2026-12-06 — [P0-C] — scripts/check-data.py validates all JSON files against Section 3.4 and the P0-C counts — repeatable proof for EVALUATION and a check for future data changes.
+- 2026-12-06 — [P0-C] — All photos center-cropped to 3:2 and exported as WebP 480/960/1440 (quality 75, no metadata) — same aspect ratio everywhere, fixed width/height attributes, no layout shift.
+- 2026-12-06 — [P0-C] — Photos from Wikimedia Commons / Unsplash with free licences, authors credited in design/ASSETS.md — no own photos of Karlovy Vary; AI images not used for real places, so that the site does not show places that do not exist.

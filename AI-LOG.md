@@ -172,6 +172,19 @@ in src/data/ against PRD.md Section 3.4 and the P0-C criteria:
 Print one line per check ("OK …" / "FAIL …") and a final summary; exit code 1 on any
 FAIL. Every function ≤ 40 lines.
 
+3. Write scripts/make-images.py (Python 3 + Pillow). For every image in
+design/source/photos/ (jpg, jpeg, png):
+- center-crop to aspect ratio 3:2;
+- create three WebP files in src/assets/img/: <name>-480.webp (480×320),
+  <name>-960.webp (960×640), <name>-1440.webp (1440×960), never upscale — if the
+  source is smaller than 1440 px wide, print a warning;
+- quality 75, method 6, strip all metadata (EXIF/GPS);
+- <name> = source file name without extension.
+Print one line per output file with its size in KB and a final summary (number of
+files, total KB). Exit with code 1 if a source is smaller than 1440 px.
+Every function ≤ 40 lines. Add a comment at the top: development tool, not part of
+the website; requires Pillow (pip install Pillow).
+
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 ---

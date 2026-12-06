@@ -92,6 +92,10 @@ See [PRD.md — Section 3.1](PRD.md#31-stack-and-justification) for the full sta
         └── pages/            # Page-specific scripts
 ```
 
+### Development scripts (not needed to run the website)
+- `scripts/check-data.py` — checks all JSON files in `src/data/` (Python 3, no dependencies).
+- `scripts/make-images.py` — creates WebP images from `design/source/photos/` (Python 3 + Pillow: `pip install Pillow`).
+
 ## Documentation
 
 - [PRD.md](PRD.md) — goals, users, technical scope, mock data contracts, and increment plan
