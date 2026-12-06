@@ -1,0 +1,15 @@
+WebP files:       36 (expected 36)
+OK becher-museum in ASSETS.md
+OK concert-hall in ASSETS.md
+OK deer-jump in ASSETS.md
+OK diana-lookout in ASSETS.md
+OK forest-trail in ASSETS.md
+OK hot-spring in ASSETS.md
+OK market-colonnade in ASSETS.md
+OK mill-colonnade in ASSETS.md
+OK moser-glass in ASSETS.md
+OK old-town in ASSETS.md
+OK park-colonnade in ASSETS.md
+OK spa-hotel in ASSETS.md
+Empty cells in ASSETS.md:
+none

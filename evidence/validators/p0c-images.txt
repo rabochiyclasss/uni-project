@@ -36,3 +36,39 @@ src/assets/img/spa-hotel-960.webp (960x640) — 131.6 KB
 src/assets/img/spa-hotel-1440.webp (1440x960) — 280.2 KB
 
 Summary: 36 files written, 4211.7 KB total
+clean src/assets/img/becher-museum-1440.webp
+clean src/assets/img/becher-museum-480.webp
+clean src/assets/img/becher-museum-960.webp
+clean src/assets/img/concert-hall-1440.webp
+clean src/assets/img/concert-hall-480.webp
+clean src/assets/img/concert-hall-960.webp
+clean src/assets/img/deer-jump-1440.webp
+clean src/assets/img/deer-jump-480.webp
+clean src/assets/img/deer-jump-960.webp
+clean src/assets/img/diana-lookout-1440.webp
+clean src/assets/img/diana-lookout-480.webp
+clean src/assets/img/diana-lookout-960.webp
+clean src/assets/img/forest-trail-1440.webp
+clean src/assets/img/forest-trail-480.webp
+clean src/assets/img/forest-trail-960.webp
+clean src/assets/img/hot-spring-1440.webp
+clean src/assets/img/hot-spring-480.webp
+clean src/assets/img/hot-spring-960.webp
+clean src/assets/img/market-colonnade-1440.webp
+clean src/assets/img/market-colonnade-480.webp
+clean src/assets/img/market-colonnade-960.webp
+clean src/assets/img/mill-colonnade-1440.webp
+clean src/assets/img/mill-colonnade-480.webp
+clean src/assets/img/mill-colonnade-960.webp
+clean src/assets/img/moser-glass-1440.webp
+clean src/assets/img/moser-glass-480.webp
+clean src/assets/img/moser-glass-960.webp
+clean src/assets/img/old-town-1440.webp
+clean src/assets/img/old-town-480.webp
+clean src/assets/img/old-town-960.webp
+clean src/assets/img/park-colonnade-1440.webp
+clean src/assets/img/park-colonnade-480.webp
+clean src/assets/img/park-colonnade-960.webp
+clean src/assets/img/spa-hotel-1440.webp
+clean src/assets/img/spa-hotel-480.webp
+clean src/assets/img/spa-hotel-960.webp
