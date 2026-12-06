@@ -1,52 +1,71 @@
 /* ==========================================================================
-   Design Tokens — Statutory City of Karlovy Vary (P0 Foundation)
-   Aligned with the Figma Home wireframes (390 px / 1440 px); final brand
-   values will replace these greyscale defaults in P0-D.
+   Design Tokens — Statutory City of Karlovy Vary (P0-D Final Tokens)
+   Token names are a fixed contract used by all pages; only values change.
 
-   WCAG 2.1 AA Contrast Ratios (all text/background pairs >= 4.5:1):
-   - --color-text (#1a1a1a) on --color-bg (#ffffff)              = 17.40:1
-   - --color-text (#1a1a1a) on --color-surface (#f5f5f5)         = 15.96:1
-   - --color-text (#1a1a1a) on --color-surface-alt (#e0e0e0)     = 13.18:1
-   - --color-text-muted (#595959) on --color-bg (#ffffff)        =  7.00:1
-   - --color-text-muted (#595959) on --color-surface (#f5f5f5)   =  6.42:1
-   - --color-text-muted (#595959) on --color-surface-alt (#e0e0e0) = 5.31:1
-   - --color-primary (#1a1a1a) on --color-bg (#ffffff)           = 17.40:1
-   - --color-primary (#1a1a1a) on --color-surface (#f5f5f5)      = 15.96:1
-   - --color-primary (#1a1a1a) on --color-surface-alt (#e0e0e0)  = 13.18:1
-   - --color-on-primary (#ffffff) on --color-primary (#1a1a1a)   = 17.40:1
-   - --color-footer-text (#f5f5f5) on --color-footer-bg (#1a1a1a) = 15.96:1
-   - --color-error (#b91c1c) on --color-bg (#ffffff)             =  6.47:1
-   - --color-error (#b91c1c) on --color-surface (#f5f5f5)        =  5.93:1
-   - --color-error (#b91c1c) on --color-surface-alt (#e0e0e0)    =  4.90:1
-   - --color-success (#166534) on --color-bg (#ffffff)           =  7.13:1
-   - --color-success (#166534) on --color-surface (#f5f5f5)      =  6.54:1
-   - --color-success (#166534) on --color-surface-alt (#e0e0e0)  =  5.40:1
+   Default Theme — WCAG 2.1 AA Text Contrast (all pairs >= 4.5:1):
+   - --color-text (#1b2a2f) on --color-bg (#ffffff)               = 14.80:1
+   - --color-text (#1b2a2f) on --color-surface (#f4f7f6)          = 13.73:1
+   - --color-text (#1b2a2f) on --color-surface-alt (#e3ebe9)      = 12.21:1
+   - --color-text-muted (#4f5f63) on --color-bg (#ffffff)         =  6.67:1
+   - --color-text-muted (#4f5f63) on --color-surface (#f4f7f6)    =  6.19:1
+   - --color-text-muted (#4f5f63) on --color-surface-alt (#e3ebe9)=  5.50:1
+   - --color-primary (#0e5a5c) on --color-bg (#ffffff)            =  7.97:1
+   - --color-primary (#0e5a5c) on --color-surface (#f4f7f6)       =  7.39:1
+   - --color-primary (#0e5a5c) on --color-surface-alt (#e3ebe9)   =  6.57:1
+   - --color-on-primary (#ffffff) on --color-primary (#0e5a5c)    =  7.97:1
+   - --color-footer-text (#eef4f3) on --color-footer-bg (#12302f) = 12.67:1
+   - --color-error (#b42318) on --color-bg (#ffffff)              =  6.57:1
+   - --color-error (#b42318) on --color-surface (#f4f7f6)         =  6.10:1
+   - --color-error (#b42318) on --color-surface-alt (#e3ebe9)     =  5.42:1
+   - --color-success (#146c43) on --color-bg (#ffffff)            =  6.45:1
+   - --color-success (#146c43) on --color-surface (#f4f7f6)       =  5.98:1
+   - --color-success (#146c43) on --color-surface-alt (#e3ebe9)   =  5.32:1
 
-   Non-text UI / Focus Contrast (WCAG 2.1 SC 1.4.11 >= 3.0:1):
-   - --color-focus (#0066cc) on --color-bg (#ffffff)             =  5.57:1
-   - --color-focus (#0066cc) on --color-surface (#f5f5f5)        =  5.11:1
-   - --color-focus (#0066cc) on --color-surface-alt (#e0e0e0)    =  4.22:1
-   - --color-focus (#0066cc) on --color-footer-bg (#1a1a1a)      =  3.13:1
-   - --color-border (#737373) on --color-bg (#ffffff)            =  4.74:1
-   - --color-border (#737373) on --color-surface (#f5f5f5)       =  4.35:1
-   - --color-border (#737373) on --color-surface-alt (#e0e0e0)   =  3.59:1
+   Default Theme — Non-text UI / Focus Contrast (WCAG 2.1 SC 1.4.11 >= 3.0:1):
+   - --color-focus (#d9480f) on --color-bg (#ffffff)              =  4.30:1
+   - --color-focus (#d9480f) on --color-surface (#f4f7f6)         =  3.99:1
+   - --color-focus (#d9480f) on --color-surface-alt (#e3ebe9)     =  3.55:1
+   - --color-focus (#d9480f) on --color-footer-bg (#12302f)       =  3.28:1
+   - --color-border (#6b7b7e) on --color-bg (#ffffff)             =  4.41:1
+   - --color-border (#6b7b7e) on --color-surface (#f4f7f6)        =  4.09:1
+   - --color-border (#6b7b7e) on --color-surface-alt (#e3ebe9)    =  3.64:1
+   Note: --focus-ring uses outline-offset >= 2px in base.css to separate
+   --color-focus (#d9480f) from --color-primary (#0e5a5c).
+
+   High-Contrast Theme ([data-contrast="high"]) — WCAG 2.1 AAA / AA Ratios:
+   - --color-text (#ffffff) on --color-bg / --color-surface (#000000) = 21.00:1
+   - --color-text (#ffffff) on --color-surface-alt (#1a1a1a)          = 17.40:1
+   - --color-text-muted (#e0e0e0) on --color-bg / --color-surface     = 15.91:1
+   - --color-text-muted (#e0e0e0) on --color-surface-alt (#1a1a1a)    = 13.18:1
+   - --color-primary (#ffff00) on --color-bg / --color-surface        = 19.56:1
+   - --color-primary (#ffff00) on --color-surface-alt (#1a1a1a)       = 16.21:1
+   - --color-on-primary (#000000) on --color-primary (#ffff00)        = 19.56:1
+   - --color-footer-text (#ffffff) on --color-footer-bg (#000000)     = 21.00:1
+   - --color-error (#ff8080) on --color-bg / --color-surface          =  8.65:1
+   - --color-error (#ff8080) on --color-surface-alt (#1a1a1a)         =  7.17:1
+   - --color-success (#7cfc9a) on --color-bg / --color-surface        = 16.25:1
+   - --color-success (#7cfc9a) on --color-surface-alt (#1a1a1a)       = 13.47:1
+   - --color-focus (#00ffff) on --color-bg / --color-footer-bg        = 16.75:1
+   - --color-focus (#00ffff) on --color-surface-alt (#1a1a1a)         = 13.88:1
+   - --color-border (#ffffff) on --color-bg / --color-surface         = 21.00:1
+   - --color-border (#ffffff) on --color-surface-alt (#1a1a1a)        = 17.40:1
    ========================================================================== */
 
 :root {
-  /* Colours (Figma wireframe greyscale + accessible status/focus accents) */
+  /* Colours (Karlovy Vary final spa-teal palette) */
   --color-bg: #ffffff;
-  --color-surface: #f5f5f5;
-  --color-surface-alt: #e0e0e0;
-  --color-text: #1a1a1a;
-  --color-text-muted: #595959;
-  --color-border: #737373;
-  --color-primary: #1a1a1a;
+  --color-surface: #f4f7f6;
+  --color-surface-alt: #e3ebe9;
+  --color-text: #1b2a2f;
+  --color-text-muted: #4f5f63;
+  --color-border: #6b7b7e;
+  --color-primary: #0e5a5c;
   --color-on-primary: #ffffff;
-  --color-footer-bg: #1a1a1a;
-  --color-footer-text: #f5f5f5;
-  --color-focus: #0066cc;
-  --color-error: #b91c1c;
-  --color-success: #166534;
+  --color-footer-bg: #12302f;
+  --color-footer-text: #eef4f3;
+  --color-focus: #d9480f;
+  --color-error: #b42318;
+  --color-success: #146c43;
 
   /* Typography (system font stack, zero remote web fonts) */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -81,5 +100,18 @@
 }
 
 [data-contrast="high"] {
-  /* filled in P13 */
+  --color-bg: #000000;
+  --color-surface: #000000;
+  --color-surface-alt: #1a1a1a;
+  --color-text: #ffffff;
+  --color-text-muted: #e0e0e0;
+  --color-border: #ffffff;
+  --color-primary: #ffff00;
+  --color-on-primary: #000000;
+  --color-footer-bg: #000000;
+  --color-footer-text: #ffffff;
+  --color-focus: #00ffff;
+  --color-error: #ff8080;
+  --color-success: #7cfc9a;
+  --focus-ring: 0.1875rem solid var(--color-focus);
 }

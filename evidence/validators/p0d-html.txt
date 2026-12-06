@@ -1,0 +1,12 @@
+=== src/accessibility.html
+=== src/article.html
+=== src/event.html
+=== src/events.html
+=== src/getting-here.html
+=== src/index.html
+=== src/info-centre.html
+=== src/map.html
+=== src/news.html
+=== src/search.html
+=== src/sight.html
+=== src/sights.html

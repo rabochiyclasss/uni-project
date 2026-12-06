@@ -13,6 +13,10 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P0-AC3 | Footer is an accordion below 768 px, columns on desktop | met | [mobile](evidence/screenshots/p0-ac3-footer-mobile.png) |
 | P0-AC4 | Skip link visible on first Tab | met | [screenshot](evidence/screenshots/p0-ac4-skip-link.png) |
 | P0-AC5 | api.get uses config.js; loading and error + Try again states | met | [screenshot](evidence/screenshots/p0-ac5-states.png), `src/js/config.js` |
+| P0D-AC1 | Final design in Figma: 5 pages × 3 sizes + components sheet | met | [Figma, page "Final design"](https://www.figma.com/design/NELB5P7TRBQGJ4gP6TyxJR/web-design?node-id=4041-1271&p=f&t=vnTmKiybS3aGyXqQ-0) — open the page "Final design" and the frame "Components — Final design" |
+| P0D-AC2 | DESIGN.md: colour pairs with contrast, buttons, forms, focus, tone | met | [design/DESIGN.md](design/DESIGN.md) — ratios can be re-checked at webaim.org/resources/contrastchecker |
+| P0D-AC3 | tokens.css matches DESIGN.md | met | [evidence/validators/p0d-tokens-vs-design-diff.txt](evidence/validators/p0d-tokens-vs-design-diff.txt) — empty diff = all colours match |
+| P0D-AC4 | Logo and favicon as SVG, sources in design/source/ | met | [src/assets/logo.svg](src/assets/logo.svg), [src/assets/icons/favicon.svg](src/assets/icons/favicon.svg), `design/source/` — open index.html: logo in header and footer, favicon in the tab |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |

@@ -91,4 +91,46 @@ output - 11 htmls
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 
+
+## P0-D: Visual design & tokens
+**Tools:**
+1. Claude, Gemini
+
+**Key prompts**
+1. Context: src/css/tokens.css, src/css/base.css and design/DESIGN.md are attached.
+Task: increment P0-D, step "final tokens". Change ONLY the values in tokens.css,
+never the token names (they are a contract used by all pages).
+
+New colour values:
+--color-bg #ffffff; --color-surface #f4f7f6; --color-surface-alt #e3ebe9;
+--color-text #1b2a2f; --color-text-muted #4f5f63; --color-border #6b7b7e;
+--color-primary #0e5a5c; --color-on-primary #ffffff; --color-footer-bg #12302f;
+--color-footer-text #eef4f3; --color-focus #d9480f; --color-error #b42318;
+--color-success #146c43.
+
+2. Task: increment P0-D, step "logo". Create two SVG files:
+   a. src/assets/logo.svg — a simple round emblem (fits a 40×40 circle like the
+      wireframe): a stylised spring / water drop with three wavy lines, flat, two
+      colours #0e5a5c and #ffffff, no text, no gradients, no external fonts,
+      viewBox="0 0 40 40", with <title>Karlovy Vary</title>.
+   b. src/assets/icons/favicon.svg — the same emblem simplified for 16×16 / 32×32.
+   Optimise the SVG (no editor metadata, minimal paths).
+
+3. Context: the draft design/DESIGN.md and the final src/css/tokens.css are attached.
+   Task: increment P0-D, step "DESIGN.md". Update the draft:
+   - remove the "temporary" status note; status: final (P0-D);
+   - sections 2–4: new colour values and recalculated contrast ratios (WCAG formula);
+   every text pair ≥ 4.5:1, every non-text pair ≥ 3:1; list which pairs are not allowed;
+   - add section "High-contrast mode" with the [data-contrast="high"] values and ratios;
+   - section 5: add the rule "focus ring always uses outline-offset ≥ 2px so it sits on
+   the page background, not on the button";
+   - section 6 visual tone: calm spa-town feeling — mineral-water teal as the main
+   colour, warm orange only for focus, lots of white space, photos carry the atmosphere.
+   Keep the token contract section unchanged.
+
+4. Recolour the wireframes in Figma with colour variables matching tokens.css, add the logo and a components sheet
+
+**Changed or rejected by hand:**
+- <what was changed and why> / "Output accepted after review, no manual changes."
+Logo in Figma replaced with our own logo.svg from the repository; the separate inverse emblem was removed — the white ring keeps the logo visible on the footer(for step 4)
 ---

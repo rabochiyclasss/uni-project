@@ -1,4 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="32" height="32">
-  <circle cx="16" cy="16" r="14" fill="#e0e0e0" stroke="#1a1a1a" stroke-width="2"/>
-  <text x="16" y="21" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#1a1a1a">KV</text>
+  <title>Karlovy Vary</title>
+  <circle cx="16" cy="16" r="16" fill="#0e5a5c"/>
+  <path d="M16 4.5c-2.5 3.9-4.5 6.8-4.5 9.5a4.5 4.5 0 0 0 9 0c0-2.7-2-5.6-4.5-9.5Z" fill="#ffffff"/>
+  <path d="M7 22.5q4.5-2.5 9 0t9 0M10 27q3-2 6 0t6 0" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
 </svg>
