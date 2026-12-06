@@ -1,0 +1,214 @@
+{
+  "items": [
+    {
+      "id": "winter-lighting-along-colonnades",
+      "title": "Warm Evening Lighting Returns Across the Spa Colonnades",
+      "date": "2026-12-04",
+      "category": "city",
+      "excerpt": "Low-glare architectural lamps now illuminate the Mill, Market, and Park colonnades every afternoon from dusk until midnight.",
+      "body": [
+        "Visitors strolling along the Teplá River this December can enjoy newly tuned architectural lighting across three historic colonnades. The warm-toned fixtures highlight sandstone capitals, carved wooden gables, and cast-iron arches without casting harsh glare onto the water.",
+        "City engineers installed energy-saving LED units programmed to switch on automatically at sunset and dim gently after 22:00. The upgrade lowers winter electricity demand while keeping the pedestrian promenade comfortable and legible for evening walks.",
+        "Walking maps showing the illuminated riverside loop are available free of charge at the Tourist info centre on T. G. Masaryka Street. The route is completely step-free and takes about thirty minutes at a relaxed pace."
+      ],
+      "image": "assets/img/mill-colonnade",
+      "imageAlt": "Stone columns of the Mill Colonnade glowing warmly along the riverside promenade at dusk",
+      "featured": true
+    },
+    {
+      "id": "winter-timetable-diana-funicular",
+      "title": "Updated Winter Schedule for the Diana Funicular",
+      "date": "2026-11-28",
+      "category": "travel-tips",
+      "excerpt": "Carriages depart every fifteen minutes throughout winter, with shorter morning intervals on weekends for hillside hikers.",
+      "body": [
+        "The historic cable railway linking the spa valley with Friendship Hill has switched to its winter operating timetable. Departures run daily from 09:00 to 17:00, giving day visitors ample daylight to reach the Diana Lookout Tower.",
+        "On Saturdays and Sundays, staff monitor queues at the lower Mariánská station and dispatch additional shuttle runs whenever platforms fill up. Standard city-transit passes remain valid on the funicular alongside single return tickets.",
+        "Travellers planning to walk back down to the promenade via Deer Jump should check trail conditions at the upper station desk. Frozen gravel sections are sanded each morning, yet sturdy winter footwear is strongly recommended."
+      ],
+      "image": "assets/img/diana-lookout",
+      "imageAlt": "Brick observation tower of Diana rising above evergreen forest slopes under a pale winter sky",
+      "featured": false
+    },
+    {
+      "id": "chamber-music-sundays-announced",
+      "title": "New Cycle of Sunday Chamber Concerts Announced for 2027",
+      "date": "2026-11-22",
+      "category": "culture",
+      "excerpt": "Local string ensembles and guest soloists will perform ten Sunday afternoon concerts across historic halls starting in January.",
+      "body": [
+        "Cultural organisers in Karlovy Vary have unveiled a fresh series of Sunday afternoon chamber recitals running from January through April 2027. Programmes pair well-known Central European string quartets with contemporary Czech wind compositions.",
+        "Each recital lasts roughly seventy minutes with no intermission, making it easy for weekend guests to pair live music with an afternoon walk along the springs. Printed programme notes will be offered in both Czech and English at the door.",
+        "Ticket reservations open online and at the Tourist info centre three weeks before each concert date. Discounted student and senior seats are allocated for every performance in the series."
+      ],
+      "image": "assets/img/concert-hall",
+      "imageAlt": "Sunlit historic concert hall with wooden seating, gilded balconies, and music stands arranged on stage",
+      "featured": false
+    },
+    {
+      "id": "thermal-drinking-cure-etiquette",
+      "title": "First-Time Visitor Guide to Tasting the Mineral Springs",
+      "date": "2026-11-16",
+      "category": "spa-wellness",
+      "excerpt": "How to choose a porcelain spa cup, pick a comfortable water temperature, and pace your promenade tasting walk.",
+      "body": [
+        "Sampling Karlovy Vary's warm mineral water straight from the colonnade fountains is a ritual that dates back centuries. Because spring temperatures range from 29 °C at the Snake Spring to 72 °C at the Hot Spring, beginners usually enjoy starting with the cooler taps first.",
+        "Traditional flat porcelain cups with a built-in spout are designed to cool the water slightly as you sip while protecting tooth enamel from mineral deposits. Souvenir stalls along the promenade sell simple cups in many sizes so you do not need single-use plastic.",
+        "Local balneologists advise taking small sips while walking slowly rather than drinking large amounts quickly. If you have a chronic medical condition or plan a longer drinking cure, consult a spa physician before drinking regularly from the hottest springs."
+      ],
+      "image": "assets/img/hot-spring",
+      "imageAlt": "Steaming column of thermal water rising inside the glazed pavilion of the Hot Spring Colonnade",
+      "featured": false
+    },
+    {
+      "id": "winter-lantern-festival-preview",
+      "title": "Lantern Walk and Craft Stalls Planned for Early February",
+      "date": "2026-11-10",
+      "category": "festivals",
+      "excerpt": "A weekend gathering in Dvořák Park will celebrate regional handicrafts, acoustic music, and hand-painted paper lanterns.",
+      "body": [
+        "Karlovy Vary's community events calendar will welcome a new mid-winter Lantern Weekend in February 2027. Wooden stalls along the pathways of Dvořák Park will showcase regional ceramicists, glassmakers, and bakers preparing warm spa wafers.",
+        "Families can join free afternoon lantern-making workshops beneath the shelter of the Park Colonnade before an evening acoustic parade along the river. Organisers have designed the route without loud fireworks so wildlife in the surrounding hills remains undisturbed.",
+        "Admission to the park stalls and live folk sets is completely free. Full timetable details are now published in the site's Event calendar so visitors can save individual sessions to their phone."
+      ],
+      "image": "assets/img/park-colonnade",
+      "imageAlt": "Ornate cast-iron arches of the Park Colonnade overlooking winter paths in Dvořák Park",
+      "featured": false
+    },
+    {
+      "id": "bohemian-glass-retrospective-opens",
+      "title": "Autumn Exhibition Highlights Six Decades of Studio Glass",
+      "date": "2026-11-03",
+      "category": "culture",
+      "excerpt": "Curators in Dvory have gathered rare colour-study vessels, sketches, and engraving tools from post-war Bohemian workshops.",
+      "body": [
+        "A temporary retrospective titled Light Through Mineral Colour opened this month at the Moser Glass Museum gallery. The display brings together forty-five archival vases and bowls alongside hand-drawn proportion charts from the 1950s through the 2010s.",
+        "Curators focused on how master cutters balance sharp geometric facets with subtle smoky-green, amber, and amethyst tints. Touch-friendly glass blocks at the gallery entrance let visitors feel the weight difference between uncut blanks and finished crystal.",
+        "English captions accompany every vitrine, and guided curator walk-throughs are scheduled on selected Saturday mornings. The exhibition stays open through late spring 2027."
+      ],
+      "image": "assets/img/moser-glass",
+      "imageAlt": "Coloured Bohemian crystal vessels catching focused spotlights inside a dark museum showcase",
+      "featured": false
+    },
+    {
+      "id": "new-wayfinding-signs-forest-trails",
+      "title": "Refreshed Trail Markers Installed Along the Spa Woodland Loops",
+      "date": "2026-10-27",
+      "category": "city",
+      "excerpt": "Over forty weathered signposts linking Deer Jump, Diana, and Charles IV Lookout have been replaced with high-contrast boards.",
+      "body": [
+        "Forestry crews completed a month-long refresh of trail signage across the wooded ridges south and west of the spa centre. Each wooden post now displays clear distances in kilometres, estimated walking times, and step-free alternative routes.",
+        "Three colour-coded loops of two, four, and seven kilometres make it easier for casual visitors to pick a walk suited to their pace. QR codes on the trailheads link directly to elevation profiles and nearest bus stops.",
+        "The Spa Forests department asks walkers to stay on marked paths during damp autumn weather so hillside soil does not erode. Benches and rain shelters along the ridge were also repainted ahead of winter."
+      ],
+      "image": "assets/img/forest-trail",
+      "imageAlt": "Winding gravel woodland footpath bordered by beech trees and crisp autumn leaves above Karlovy Vary",
+      "featured": false
+    },
+    {
+      "id": "getting-around-without-a-car",
+      "title": "How to Explore Karlovy Vary Comfortably Without a Car",
+      "date": "2026-10-19",
+      "category": "travel-tips",
+      "excerpt": "From intercity buses at Tržnice to frequent valley shuttles, public transit covers almost every sight in minutes.",
+      "body": [
+        "Because the historic spa core is largely pedestrianised, leaving your car at home or in a perimeter Park & Ride lot saves both time and parking fees. Intercity buses from Prague arrive right next to the Tržnice local transit hub, where city lines fan out in every direction.",
+        "Bus line 2 connects the commercial centre with Lázně III, Divadelní náměstí, and the southern spa quarter every ten to fifteen minutes on weekdays. Contactless bank cards work directly at the validator inside every modern low-floor bus.",
+        "Day-trippers heading to the Moser Glass Museum in Dvory can ride line 1 from Tržnice in roughly twelve minutes. Up-to-date nationwide departures are always searchable via IDOS from our Getting here page."
+      ],
+      "image": "assets/img/old-town",
+      "imageAlt": "Pastel-painted historic facades and pedestrian riverside street curving through the centre of Karlovy Vary",
+      "featured": false
+    },
+    {
+      "id": "autumn-wellness-open-days",
+      "title": "Historic Spa Houses Host Afternoon Wellness Open-House Tours",
+      "date": "2026-10-12",
+      "category": "spa-wellness",
+      "excerpt": "Curious visitors can step inside restored treatment halls to learn how thermal baths, peat wraps, and inhalation rooms work.",
+      "body": [
+        "Several classic spa houses along the promenade opened their historic lobbies and hydrotherapy wings this October for short educational tours. Guides explained how mineral water is cooled, stored, and piped from deep valley boreholes into individual soaking tubs.",
+        "Guests who are visiting Karlovy Vary only for a weekend often assume spa treatments require a multi-week medical stay. Staff demonstrated shorter single-afternoon wellness packages ranging from carbon-dioxide dry baths to guided breathing walks in the surrounding woods.",
+        "Following strong visitor interest, similar open-house afternoons will return during the Spring Spa Opening weekend in March 2027. Advance sign-up is recommended because groups are capped at fifteen people."
+      ],
+      "image": "assets/img/spa-hotel",
+      "imageAlt": "Grand cream-coloured spa hotel facade with arched windows overlooking manicured gardens and the valley",
+      "featured": false
+    },
+    {
+      "id": "harvest-tasting-weekend-recap",
+      "title": "Regional Bakers and Roasters Gather for Autumn Colonnade Market",
+      "date": "2026-10-05",
+      "category": "festivals",
+      "excerpt": "More than twenty small producers from the Karlovy Vary Region filled Market Square with warm pastries, honey, and herbal teas.",
+      "body": [
+        "Crisp October sunshine drew steady crowds to Tržiště square for the two-day Autumn Colonnade Market. Local bakeries pressed fresh hazelnut and cinnamon spa wafers to order beside stalls offering Ore Mountain blossom honey and roasted coffee.",
+        "Small workshops invited visitors to learn how traditional wafer irons are engraved and seasoned. Live brass and acoustic guitar duos played short sets on the steps near the wooden Market Colonnade.",
+        "Organisers reported zero single-use cups thanks to a refundable ceramic mug system shared across all beverage stalls. A spring edition focusing on seasonal herbs and crafts is scheduled for April 2027."
+      ],
+      "image": "assets/img/market-colonnade",
+      "imageAlt": "Carved white timber facade of the Market Colonnade facing a sunlit cobbled square",
+      "featured": false
+    },
+    {
+      "id": "herbal-botany-display-becher",
+      "title": "New Botanical Cabinet Explores Alpine and Meadow Spices",
+      "date": "2026-09-28",
+      "category": "culture",
+      "excerpt": "A sensory display at the Jan Becher Museum lets guests smell dried roots, barks, and citrus peels used in historic apothecaries.",
+      "body": [
+        "The Jan Becher Museum has added an interactive botanical table to its permanent exhibition on T. G. Masaryka Street. Twenty sealed glass domes allow visitors to sample the aromas of cloves, cinnamon bark, cardamom, orange peel, and regional meadow herbs.",
+        "While the exact proportions of the famous liqueur remain a closely guarded secret, the display puts nineteenth-century pharmacy craft into wider European context. Historical herbarium sheets show how dried botanicals arrived in Bohemia along trade routes from Trieste and Hamburg.",
+        "The new station includes tactile labels and large-print descriptions so guests with low vision can explore the aromas comfortably alongside standard guided tours."
+      ],
+      "image": "assets/img/becher-museum",
+      "imageAlt": "Warmly lit brick cellar display of historic glass bottles and wooden barrels in the Jan Becher Museum",
+      "featured": false
+    },
+    {
+      "id": "step-free-valley-walk-guide",
+      "title": "Mapping the Easiest Step-Free Route Through the Spa Centre",
+      "date": "2026-09-21",
+      "category": "travel-tips",
+      "excerpt": "A three-kilometre riverside route connects four colonnades, accessible restrooms, and the Diana Funicular without steep climbs.",
+      "body": [
+        "Although Karlovy Vary sits inside a steep wooded valley, its central promenade along the Teplá River is remarkably flat. Visitors using wheelchairs, mobility scooters, or strollers can travel smoothly from Dvořák Park all the way past the Market and Hot Spring colonnades.",
+        "Our interactive City map highlights step-free entrances and nearby perimeter parking garages, helping travellers avoid the cobbled hillside shortcuts leading up toward the Castle Tower. Public accessible restrooms are open daily near Lázně III and inside the Hot Spring Colonnade.",
+        "For elevated valley views without climbing forest stairs, board the Diana Funicular behind Grandhotel Pupp; both the cable car and the observation-tower lift accommodate wheelchairs."
+      ],
+      "image": "assets/img/old-town",
+      "imageAlt": "Level stone riverside walkway lined with historic spa buildings along the calm Teplá River",
+      "featured": false
+    },
+    {
+      "id": "tepla-footbridges-restoration-complete",
+      "title": "Three Footbridges Over the Teplá River Reopen After Restoration",
+      "date": "2026-09-14",
+      "category": "city",
+      "excerpt": "Repainted cast-iron railings, fresh non-slip granite slabs, and improved drainage now welcome pedestrians across the valley.",
+      "body": [
+        "Pedestrian access between both banks of the Teplá River is fully restored following summer maintenance on three central footbridges. Craftspeople stripped weathered paint layers from the nineteenth-century ironwork and finished the railings in heritage dark mineral green.",
+        "New lightly textured granite paving improves footing during rainy days and winter frosts while preserving the historic appearance of the promenade. Subtle recessed lighting along the bridge kerbs adds visibility after dark.",
+        "All walking routes between the Mill Colonnade, Market Colonnade, and St. Mary Magdalene Church are once again open without detours."
+      ],
+      "image": "assets/img/deer-jump",
+      "imageAlt": "View from the Deer Jump granite outcrop down over terracotta roofs and bridges spanning the Teplá valley",
+      "featured": false
+    },
+    {
+      "id": "spring-choir-and-film-days-teaser",
+      "title": "Community Spring Culture Days Open Call for Regional Ensembles",
+      "date": "2026-09-08",
+      "category": "festivals",
+      "excerpt": "Amateur choirs, student filmmakers, and theatre groups from West Bohemia are invited to apply for the April 2027 weekend showcase.",
+      "body": [
+        "Local cultural venues have launched an open call for the Spring Culture Days planned for mid-April 2027. The three-day showcase spotlights youth choirs, short documentary screenings, and small stage performances across Karlovy Vary.",
+        "Rather than concentrating on one large venue, organisers are spreading free daytime performances between colonnade gazebos, museum courtyards, and the municipal concert hall. The goal is to give spring visitors an approachable glimpse into regional creative life.",
+        "The full lineup of selected groups will be published in February 2027, with key highlights already marked in the Event calendar."
+      ],
+      "image": "assets/img/concert-hall",
+      "imageAlt": "Ornamental interior of a Karlovy Vary concert hall prepared for an evening ensemble performance",
+      "featured": false
+    }
+  ]
+}

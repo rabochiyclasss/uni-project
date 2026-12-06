@@ -17,6 +17,9 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P0D-AC2 | DESIGN.md: colour pairs with contrast, buttons, forms, focus, tone | met | [design/DESIGN.md](design/DESIGN.md) — ratios can be re-checked at webaim.org/resources/contrastchecker |
 | P0D-AC3 | tokens.css matches DESIGN.md | met | [evidence/validators/p0d-tokens-vs-design-diff.txt](evidence/validators/p0d-tokens-vs-design-diff.txt) — empty diff = all colours match |
 | P0D-AC4 | Logo and favicon as SVG, sources in design/source/ | met | [src/assets/logo.svg](src/assets/logo.svg), [src/assets/icons/favicon.svg](src/assets/icons/favicon.svg), `design/source/` — open index.html: logo in header and footer, favicon in the tab |
+| P0C-AC1 | Valid JSON matching §3.4 with required amounts (8 sights, 20 places, 14 news, 10 events, 3 info points) | met | [evidence/validators/p0c-data-check.txt](evidence/validators/p0c-data-check.txt) — run `python3 scripts/check-data.py`, all lines OK |
+| P0C-AC2 | Images as WebP 480/960/1440 px, originals in design/source/, origin and licence in ASSETS.md | met | [evidence/validators/p0c-assets-check.txt](evidence/validators/p0c-assets-check.txt), [evidence/validators/p0c-images.txt](evidence/validators/p0c-images.txt), [design/ASSETS.md](design/ASSETS.md) |
+| P0C-AC3 | Third-party texts rewritten, sources cited in ASSETS.md | met | [design/ASSETS.md](design/ASSETS.md), section "Texts and data sources" — texts in src/data/*.json are own words |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |

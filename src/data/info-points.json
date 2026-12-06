@@ -1,0 +1,61 @@
+{
+  "items": [
+    {
+      "id": "main-tourist-info-centre",
+      "name": "Tourist Info Centre — T. G. Masaryka",
+      "isMain": true,
+      "address": "T. G. Masaryka 53, 360 01 Karlovy Vary",
+      "phone": "+420 000 000 000",
+      "email": "info@example.com",
+      "lat": 50.23112,
+      "lng": 12.87415,
+      "hours": [
+        { "day": "Monday", "open": "09:00", "close": "17:00" },
+        { "day": "Tuesday", "open": "09:00", "close": "17:00" },
+        { "day": "Wednesday", "open": "09:00", "close": "17:00" },
+        { "day": "Thursday", "open": "09:00", "close": "17:00" },
+        { "day": "Friday", "open": "09:00", "close": "17:00" },
+        { "day": "Saturday", "open": "09:00", "close": "15:00" },
+        { "day": "Sunday", "closed": true }
+      ]
+    },
+    {
+      "id": "spa-promenade-info-point",
+      "name": "Spa Promenade Info Point — Hot Spring Plaza",
+      "isMain": false,
+      "address": "Divadelní náměstí 2, 360 01 Karlovy Vary",
+      "phone": "+420 000 000 000",
+      "email": "info@example.com",
+      "lat": 50.22312,
+      "lng": 12.88425,
+      "hours": [
+        { "day": "Monday", "open": "09:00", "close": "17:00" },
+        { "day": "Tuesday", "open": "09:00", "close": "17:00" },
+        { "day": "Wednesday", "open": "09:00", "close": "17:00" },
+        { "day": "Thursday", "open": "09:00", "close": "17:00" },
+        { "day": "Friday", "open": "09:00", "close": "17:00" },
+        { "day": "Saturday", "open": "09:00", "close": "17:00" },
+        { "day": "Sunday", "open": "10:00", "close": "16:00" }
+      ]
+    },
+    {
+      "id": "lower-station-info-point",
+      "name": "Rail & Bus Arrivals Info Point",
+      "isMain": false,
+      "address": "Západní 2, 360 01 Karlovy Vary",
+      "phone": "+420 000 000 000",
+      "email": "info@example.com",
+      "lat": 50.23052,
+      "lng": 12.86394,
+      "hours": [
+        { "day": "Monday", "open": "08:30", "close": "16:30" },
+        { "day": "Tuesday", "open": "08:30", "close": "16:30" },
+        { "day": "Wednesday", "open": "08:30", "close": "16:30" },
+        { "day": "Thursday", "open": "08:30", "close": "16:30" },
+        { "day": "Friday", "open": "08:30", "close": "16:30" },
+        { "day": "Saturday", "closed": true },
+        { "day": "Sunday", "closed": true }
+      ]
+    }
+  ]
+}

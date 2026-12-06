@@ -133,4 +133,58 @@ New colour values:
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 Logo in Figma replaced with our own logo.svg from the repository; the separate inverse emblem was removed — the white ring keeps the logo visible on the footer(for step 4)
+
+
+## P0-C: Mock data & images
+**Tools:**
+1. Claude, Gemini
+
+**Key prompts**
+1. Context: PRD.md (Section 3.4 data contracts, Section 5, increments P0-C and P2–P9) and
+src/js/config.js are attached. Task: increment P0-C — mock data for the whole site.
+Create in src/data/ five files, each an object { "items": [ ... ] }, matching Section
+3.4 EXACTLY (same field names and types), with the amounts from the P0-C criteria:
+
+- sights.json — 8 real sights of Karlovy Vary: at least 3 colonnades-springs
+  (e.g. Mill, Market, Hot Spring and Park Colonnade), 2 museums (e.g. Jan Becher
+  Museum, Moser Glass Museum), 2 viewpoints (e.g. Diana Lookout Tower, Deer Jump);
+  all "sections" fields filled with 2–4 sentences; "nearby" = 2–3 ids of other sights.
+Images — use ONLY these 12 base names and reuse them across files
+(news and events pick the photo that fits best):
+assets/img/mill-colonnade, assets/img/market-colonnade, assets/img/hot-spring,
+assets/img/park-colonnade, assets/img/diana-lookout, assets/img/deer-jump,
+assets/img/becher-museum, assets/img/moser-glass, assets/img/old-town,
+assets/img/concert-hall, assets/img/spa-hotel, assets/img/forest-trail.
+"image" is the base path WITHOUT width and extension; "imageAlt" describes what
+the photo shows (no "image of …").
+
+2. Write scripts/check-data.py (Python 3, standard library only) that checks every file
+in src/data/ against PRD.md Section 3.4 and the P0-C criteria:
+- valid JSON with a top-level "items" list;
+- every item has exactly the required fields with the right types (str, number,
+  bool, list, object), ids unique per file, lat/lng inside Karlovy Vary
+  (lat 50.18–50.26, lng 12.80–12.95), dates valid ISO;
+- minimum counts: 8 sights, 20 places with ≥ 3 per category, 14 news with ≥ 2 per
+  category and exactly 1 featured, 10 events in ≥ 3 different months and all in the
+  future, info points: exactly 1 isMain + ≥ 2 others;
+- every "image" is one of the 12 allowed base names; every "sightId" / "nearby" id
+  exists in sights.json.
+Print one line per check ("OK …" / "FAIL …") and a final summary; exit code 1 on any
+FAIL. Every function ≤ 40 lines.
+
+3. Write scripts/make-images.py (Python 3 + Pillow). For every image in
+design/source/photos/ (jpg, jpeg, png):
+- center-crop to aspect ratio 3:2;
+- create three WebP files in src/assets/img/: <name>-480.webp (480×320),
+  <name>-960.webp (960×640), <name>-1440.webp (1440×960), never upscale — if the
+  source is smaller than 1440 px wide, print a warning;
+- quality 75, method 6, strip all metadata (EXIF/GPS);
+- <name> = source file name without extension.
+Print one line per output file with its size in KB and a final summary (number of
+files, total KB). Exit with code 1 if a source is smaller than 1440 px.
+Every function ≤ 40 lines. Add a comment at the top: development tool, not part of
+the website; requires Pillow (pip install Pillow).
+
+**Changed or rejected by hand:**
+- <what was changed and why> / "Output accepted after review, no manual changes."
 ---

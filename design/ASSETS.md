@@ -1,4 +1,34 @@
+# ASSETS — origin and licence of every asset
+
+## Logo and icons
 | File | Origin | Licence |
 |---|---|---|
 | src/assets/logo.svg | own work, generated with Gemini (P0-D) | own work |
 | src/assets/icons/favicon.svg | own work, generated with Gemini (P0-D) | own work |
+
+## Photos
+Originals in `design/source/photos/`. Website versions in `src/assets/img/<name>-480|960|1440.webp`
+were created with `scripts/make-images.py`: cropped to 3:2, resized, converted to WebP, metadata removed.
+For CC BY-SA photos our modified versions are shared under the same licence.
+
+| Name | Source (URL) | Author | Licence |
+|---|---|---|---|
+| mill-colonnade | https://commons.wikimedia.org/wiki/File:Karlovy_Vary_Mlynsk%C3%A1_Kolonada_Neoclassicism_I.jpg | Txllxt TxllxT | CC BY-SA 4.0, via Wikimedia Commons |
+| market-colonnade | https://commons.wikimedia.org/wiki/File:Colonnade_in_Karlovy_Vary.jpg | Olga1969 | CC BY 4.0, via Wikimedia Commons |
+| hot-spring | https://commons.wikimedia.org/wiki/File:Karlovy_Vary_V%C5%99%C3%ADdeln%C3%AD_kolon%C3%A1da_duben_2019_(2).jpg | Lubor Ferenc | CC BY-SA 4.0, via Wikimedia Commons |
+| park-colonnade | https://commons.wikimedia.org/wiki/File:%D0%9A%D0%B0%D1%80%D0%BB%D0%BE%D0%B2%D1%96_%D0%92%D0%B0%D1%80%D0%B8._%D0%9F%D0%B0%D1%80%D0%BA%D0%BE%D0%B2%D0%B0_%D0%BA%D0%BE%D0%BB%D0%BE%D0%BD%D0%B0%D0%B4%D0%B0.jpg | СЕРП75ДНІПРО, CC BY-SA 4.0 | via Wikimedia Commons |
+| diana-lookout | https://commons.wikimedia.org/wiki/File:Hotel_Imperial_08.jpg | Dobroš | CC BY-SA 4.0, via Wikimedia Commons |
+| deer-jump | https://commons.wikimedia.org/wiki/File:Petersh%C3%B6he_Karlsbad_(42900314145).jpg | Rolf Dietrich Brecher from Germany | CC BY 2.0, via Wikimedia Commons |
+| becher-museum | https://commons.wikimedia.org/wiki/File:Jan_Becher_Muzeum.jpg | Karlovarská Becherovka | CC BY-SA 3.0, via Wikimedia Commons |
+| moser-glass | https://commons.wikimedia.org/wiki/File:Karlovy_Vary,_Moser,_28.jpg | Honza Groh (Jagro) | CC BY-SA 3.0, via Wikimedia Commons |
+| old-town | https://commons.wikimedia.org/wiki/File:Karlovy_Vary_%C5%99eka_Tepl%C3%A1_%C4%8Dervenec_2026.jpg | Lubor Ferenc | CC BY 4.0, via Wikimedia Commons |
+| concert-hall | https://commons.wikimedia.org/wiki/File:Karlsbad,_Theater_IMG_6454.JPG | Hedwig Storch | CC BY-SA 3.0, via Wikimedia Commons |
+| spa-hotel | https://commons.wikimedia.org/wiki/File:Karlovy_Vary_Grandhotel_Pupp_prosinec_2019_(1).jpg | Lubor Ferenc | CC BY-SA 4.0, via Wikimedia Commons |
+| forest-trail | https://commons.wikimedia.org/wiki/File:Karlovy_Vary_p%C5%99%C3%ADst%C5%99e%C5%A1ek_U_Libosadu_(04).jpg | Zorka Sojka | CC BY-SA 4.0, via Wikimedia Commons |
+
+## Texts and data sources
+- All texts in `src/data/*.json` were written in our own words with the help of AI (see AI-LOG.md, P0-C); no text was copied from other websites.
+- Facts about sights (names, locations) were checked against the official website of the city: STATUTÁRNÍ MĚSTO KARLOVY VARY. Oficiální stránky města Karlovy Vary [online]. Available from: https://www.karlovyvary.cz [cit. 2026-12-06].
+- Coordinates were checked on Google Maps.
+- News and events are invented sample content for teaching purposes.
+- Contacts of the info points: placeholders (+420 000 000 000, info@example.com).

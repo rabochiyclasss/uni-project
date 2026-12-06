@@ -1,0 +1,42 @@
+OK sights.json: valid JSON with top-level 'items' list
+OK sights.json: exact fields and types
+OK sights.json: unique kebab-case ids (8 items)
+OK sights.json: lat/lng inside Karlovy Vary
+OK sights.json: allowed image base names
+OK sights.json: minimum 8 sights (found 8)
+OK sights.json: valid categories
+OK sights.json: all 6 section texts filled
+OK sights.json: all nearby ids exist in sights.json
+OK places.json: valid JSON with top-level 'items' list
+OK places.json: exact fields and types
+OK places.json: unique kebab-case ids (20 items)
+OK places.json: lat/lng inside Karlovy Vary
+OK places.json: minimum 20 places (found 20)
+OK places.json: >= 3 per category ({'colonnades-springs': 5, 'museums': 4, 'viewpoints': 4, 'parking': 4, 'tourist-info': 3})
+OK places.json: all non-null sightId values exist in sights.json
+OK news.json: valid JSON with top-level 'items' list
+OK news.json: exact fields and types
+OK news.json: unique kebab-case ids (14 items)
+OK news.json: allowed image base names
+OK news.json: minimum 14 articles (found 14)
+OK news.json: >= 2 per category ({'city': 3, 'travel-tips': 3, 'culture': 3, 'spa-wellness': 2, 'festivals': 3})
+OK news.json: exactly 1 featured article (found 1)
+OK news.json: valid ISO dates and non-empty body paragraphs
+OK events.json: valid JSON with top-level 'items' list
+OK events.json: exact fields and types
+OK events.json: unique kebab-case ids (10 items)
+OK events.json: lat/lng inside Karlovy Vary
+OK events.json: allowed image base names
+OK events.json: minimum 10 events (found 10)
+OK events.json: valid categories
+OK events.json: valid ISO start/end with end > start
+OK events.json: all events are in the future
+OK events.json: >= 3 distinct months (found 4)
+OK info-points.json: valid JSON with top-level 'items' list
+OK info-points.json: exact fields and types
+OK info-points.json: unique kebab-case ids (3 items)
+OK info-points.json: lat/lng inside Karlovy Vary
+OK info-points.json: 1 isMain + >= 2 others (found 1 main, 2 others)
+OK info-points.json: valid 7-day hours (open/close or closed: true)
+
+Summary: 40 passed, 0 failed (40 total)
