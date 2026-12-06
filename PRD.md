@@ -275,3 +275,4 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-05 — [P0] — All 11 pages created as stubs from the template (unique title, description, canonical, one h1) — no 404s from the navigation; every increment fills only <main> of its page.
 - 2026-12-05 — [P0] — search.html is noindex and will not be listed in sitemap.xml — search result pages should not be indexed.
 - 2026-12-05 — [process] — No mandatory pull-request review (DoD A25 removed) — not enough time left in the semester.
+- 2026-12-06 — [design] — The 7 pages without wireframes (Sights list, Event calendar, Event detail, Getting here, Article, Search results, Accessibility) are built from the existing wireframed components without new Figma frames.
