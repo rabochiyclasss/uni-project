@@ -58,6 +58,7 @@ Every file is `{ "items": [ ... ] }`.
 | `events.json` | `{ id, title, start (ISO), end (ISO), venue, lat, lng, category ("concerts" \| "festivals" \| "exhibitions" \| "spa"), description, image, imageAlt }` |
 | `info-points.json` | `{ id, name, isMain (bool), address, phone, email, lat, lng, hours: [{ day, open, close } \| { day, closed: true }] }` |
 | `POST contact` | request `{ name, email, topic, message }` → response `{ ok: true, id }` or `{ ok: false, error }` |
+"image" is a base path without width and extension (e.g. "assets/img/mill-colonnade"); pages build srcset from "-480.webp", "-960.webp", "-1440.webp".
 
 ## 4. Out of scope
 - Registration, login, user accounts
@@ -92,7 +93,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 |---|---|---|---|---|
 | P0 | Foundation: template, header, footer, data module | — | 0 | done |
 | P0-D | Visual design & tokens | wireframes | 0 | done |
-| P0-C | Mock data & images | §3.4 | 0 | planned |
+| P0-C | Mock data & images | §3.4 | 0 | in progress |
 | P1 | Home | P2, P5, P7 (cards) | 3 | planned |
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | planned |
 | P3 | Sight detail | P2 | 1 | planned |
@@ -129,7 +130,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** a developer opens `src/css/tokens.css`, **then** it contains exactly the colours, type scale and spacing from `DESIGN.md` as CSS custom properties.
   - **When** the site loads, **then** logo and favicon are SVG, with source files in `design/source/`.
 
-### P0-C: Mock data & images — status: planned
+### P0-C: Mock data & images — status: in progress
 - **Depends on:** §3.4 · **Blocks:** all data-driven pages
 - **User story:** As a developer, I want realistic content and optimized images so that pages can be built and measured with real-looking data.
 - **Acceptance criteria:**
@@ -281,3 +282,6 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-06 — [P0-D] — Final design in Figma created by recolouring the existing wireframes with colour variables (page "Final design") — no time for new visual design; variable names match tokens.css.
 - 2026-12-06 — [P0-D] — Figma colour variables have one mode only (plan limit); the high-contrast set is documented in DESIGN.md and tokens.css, not in Figma.
 - 2026-12-06 — [P0-D] — Logo emblem is SVG (same file in code and Figma), the name "Karlovy Vary" stays HTML text — accessible and sharp at any size.
+- 2026-12-06 — [P0-C] — "image" in JSON is a base path without width/extension (e.g. assets/img/mill-colonnade); components build srcset from -480/-960/-1440.webp — one field, three sizes.
+- 2026-12-06 — [P0-C] — One pool of 12 photos reused across sights, news and events — 32 separate photos would take too long to source and license.
+- 2026-12-06 — [P0-C] — scripts/check-data.py validates all JSON files against Section 3.4 and the P0-C counts — repeatable proof for EVALUATION and a check for future data changes.

@@ -133,4 +133,45 @@ New colour values:
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 Logo in Figma replaced with our own logo.svg from the repository; the separate inverse emblem was removed — the white ring keeps the logo visible on the footer(for step 4)
+
+
+## P0-C: Mock data & images
+**Tools:**
+1. Claude, Gemini
+
+**Key prompts**
+1. Context: PRD.md (Section 3.4 data contracts, Section 5, increments P0-C and P2–P9) and
+src/js/config.js are attached. Task: increment P0-C — mock data for the whole site.
+Create in src/data/ five files, each an object { "items": [ ... ] }, matching Section
+3.4 EXACTLY (same field names and types), with the amounts from the P0-C criteria:
+
+- sights.json — 8 real sights of Karlovy Vary: at least 3 colonnades-springs
+  (e.g. Mill, Market, Hot Spring and Park Colonnade), 2 museums (e.g. Jan Becher
+  Museum, Moser Glass Museum), 2 viewpoints (e.g. Diana Lookout Tower, Deer Jump);
+  all "sections" fields filled with 2–4 sentences; "nearby" = 2–3 ids of other sights.
+Images — use ONLY these 12 base names and reuse them across files
+(news and events pick the photo that fits best):
+assets/img/mill-colonnade, assets/img/market-colonnade, assets/img/hot-spring,
+assets/img/park-colonnade, assets/img/diana-lookout, assets/img/deer-jump,
+assets/img/becher-museum, assets/img/moser-glass, assets/img/old-town,
+assets/img/concert-hall, assets/img/spa-hotel, assets/img/forest-trail.
+"image" is the base path WITHOUT width and extension; "imageAlt" describes what
+the photo shows (no "image of …").
+
+2. Write scripts/check-data.py (Python 3, standard library only) that checks every file
+in src/data/ against PRD.md Section 3.4 and the P0-C criteria:
+- valid JSON with a top-level "items" list;
+- every item has exactly the required fields with the right types (str, number,
+  bool, list, object), ids unique per file, lat/lng inside Karlovy Vary
+  (lat 50.18–50.26, lng 12.80–12.95), dates valid ISO;
+- minimum counts: 8 sights, 20 places with ≥ 3 per category, 14 news with ≥ 2 per
+  category and exactly 1 featured, 10 events in ≥ 3 different months and all in the
+  future, info points: exactly 1 isMain + ≥ 2 others;
+- every "image" is one of the 12 allowed base names; every "sightId" / "nearby" id
+  exists in sights.json.
+Print one line per check ("OK …" / "FAIL …") and a final summary; exit code 1 on any
+FAIL. Every function ≤ 40 lines.
+
+**Changed or rejected by hand:**
+- <what was changed and why> / "Output accepted after review, no manual changes."
 ---

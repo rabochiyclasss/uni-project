@@ -1,0 +1,204 @@
+{
+  "items": [
+    {
+      "id": "mill-colonnade",
+      "name": "Mill Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Neo-Renaissance stone colonnade housing five thermal mineral springs along the Teplá River.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.22548,
+      "lng": 12.88205,
+      "sightId": "mill-colonnade"
+    },
+    {
+      "id": "market-colonnade",
+      "name": "Market Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Carved white wooden colonnade on Tržiště square sheltering three historic mineral springs.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.22334,
+      "lng": 12.88326,
+      "sightId": "market-colonnade"
+    },
+    {
+      "id": "hot-spring-colonnade",
+      "name": "Hot Spring Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Glazed thermal hall featuring the 12-metre Vřídlo geyser and five cooled drinking taps.",
+      "openingHours": "Daily 06:00–19:00",
+      "lat": 50.22284,
+      "lng": 12.88396,
+      "sightId": "hot-spring-colonnade"
+    },
+    {
+      "id": "park-colonnade",
+      "name": "Park Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Cast-iron nineteenth-century veranda beside Dvořák Park with the cool, sparkling Snake Spring.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.22792,
+      "lng": 12.88108,
+      "sightId": "park-colonnade"
+    },
+    {
+      "id": "castle-colonnade-spring",
+      "name": "Upper Castle Spring Pavilion",
+      "category": "colonnades-springs",
+      "shortText": "Art Nouveau stone terrace above Market Square offering access to the Upper Castle Spring.",
+      "openingHours": "Daily 06:00–20:00",
+      "lat": 50.22382,
+      "lng": 12.88248,
+      "sightId": null
+    },
+    {
+      "id": "jan-becher-museum",
+      "name": "Jan Becher Museum",
+      "category": "museums",
+      "shortText": "Historic herbal-liqueur factory museum with vaulted aging cellars and guided tastings.",
+      "openingHours": "Tue–Sun 09:00–17:00",
+      "lat": 50.23045,
+      "lng": 12.87128,
+      "sightId": "jan-becher-museum"
+    },
+    {
+      "id": "moser-glass-museum",
+      "name": "Moser Glass Museum",
+      "category": "museums",
+      "shortText": "Bohemian crystal exhibition and live glassblowing gallery in the Dvory district.",
+      "openingHours": "Mon–Sat 09:00–17:00",
+      "lat": 50.22491,
+      "lng": 12.83842,
+      "sightId": "moser-glass-museum"
+    },
+    {
+      "id": "karlovy-vary-museum",
+      "name": "Karlovy Vary Regional Museum",
+      "category": "museums",
+      "shortText": "Permanent displays on local balneology, geology, spa porcelain, and regional history.",
+      "openingHours": "Wed–Sun 09:00–17:00",
+      "lat": 50.22116,
+      "lng": 12.88492,
+      "sightId": null
+    },
+    {
+      "id": "art-gallery-karlovy-vary",
+      "name": "Karlovy Vary Art Gallery",
+      "category": "museums",
+      "shortText": "Riverside gallery on Goethova stezka presenting twentieth-century Czech painting and sculpture.",
+      "openingHours": "Tue–Sun 10:00–17:00",
+      "lat": 50.21486,
+      "lng": 12.88344,
+      "sightId": null
+    },
+    {
+      "id": "diana-lookout-tower",
+      "name": "Diana Lookout Tower",
+      "category": "viewpoints",
+      "shortText": "Hilltop brick observation tower with lift access and sweeping views across the spa hills.",
+      "openingHours": "Daily 09:00–17:00",
+      "lat": 50.21912,
+      "lng": 12.87241,
+      "sightId": "diana-lookout-tower"
+    },
+    {
+      "id": "deer-jump-lookout",
+      "name": "Deer Jump Lookout",
+      "category": "viewpoints",
+      "shortText": "Granite outcrop with the iconic bronze chamois statue overlooking the colonnade valley.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.22258,
+      "lng": 12.87882,
+      "sightId": "deer-jump-lookout"
+    },
+    {
+      "id": "goethe-lookout",
+      "name": "Goethe Lookout",
+      "category": "viewpoints",
+      "shortText": "Neo-Gothic brick observation tower on Eternal Life Hill with panoramic Ore Mountain views.",
+      "openingHours": "Tue–Sun 10:00–17:00",
+      "lat": 50.22146,
+      "lng": 12.90244,
+      "sightId": null
+    },
+    {
+      "id": "charles-iv-viewpoint",
+      "name": "Charles IV Lookout",
+      "category": "viewpoints",
+      "shortText": "Pseudo-Gothic stone tower nestled in southern spa woods above the Teplá River bend.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.21562,
+      "lng": 12.88015,
+      "sightId": null
+    },
+    {
+      "id": "parking-libusina",
+      "name": "Libušina Parking Garage",
+      "category": "parking",
+      "shortText": "Multi-storey public garage close to the southern edge of the pedestrian spa centre.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.22024,
+      "lng": 12.88672,
+      "sightId": null
+    },
+    {
+      "id": "parking-trznice",
+      "name": "Tržnice Central Car Park",
+      "category": "parking",
+      "shortText": "Large public parking area beside the central city-bus hub and shopping district.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.23142,
+      "lng": 12.86895,
+      "sightId": null
+    },
+    {
+      "id": "parking-hotel-thermal",
+      "name": "Thermal Public Garages",
+      "category": "parking",
+      "shortText": "Covered visitor parking within five minutes on foot of Dvořák Park and the Park Colonnade.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.22918,
+      "lng": 12.88256,
+      "sightId": null
+    },
+    {
+      "id": "parking-dolni-nadrazi",
+      "name": "Lower Station Park & Ride",
+      "category": "parking",
+      "shortText": "Affordable day parking next to the intercity bus terminal with direct local bus links.",
+      "openingHours": "Daily 00:00–24:00",
+      "lat": 50.23084,
+      "lng": 12.86248,
+      "sightId": null
+    },
+    {
+      "id": "infocentre-masaryka",
+      "name": "Tourist Info Centre — T. G. Masaryka",
+      "category": "tourist-info",
+      "shortText": "Main visitor information centre offering city maps, event advice, and regional transport tips.",
+      "openingHours": "Mon–Fri 09:00–17:00, Sat 09:00–15:00",
+      "lat": 50.23112,
+      "lng": 12.87415,
+      "sightId": null
+    },
+    {
+      "id": "infocentre-hot-spring",
+      "name": "Spa Promenade Info Point",
+      "category": "tourist-info",
+      "shortText": "Central seasonal desk beside the Hot Spring plaza providing maps and guided-walk schedules.",
+      "openingHours": "Mon–Sat 09:00–17:00, Sun 10:00–16:00",
+      "lat": 50.22312,
+      "lng": 12.88425,
+      "sightId": null
+    },
+    {
+      "id": "infocentre-upper-station",
+      "name": "Rail & Bus Arrivals Info Point",
+      "category": "tourist-info",
+      "shortText": "Compact arrival kiosk near the Lower Station transit hub helping incoming day-trippers.",
+      "openingHours": "Mon–Fri 08:30–16:30",
+      "lat": 50.23052,
+      "lng": 12.86394,
+      "sightId": null
+    }
+  ]
+}

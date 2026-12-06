@@ -1,0 +1,220 @@
+{
+  "items": [
+    {
+      "id": "mill-colonnade",
+      "name": "Mill Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Neo-Renaissance stone colonnade along the Teplá River housing five warm mineral springs.",
+      "image": "assets/img/mill-colonnade",
+      "imageAlt": "Long stone facade of the Mill Colonnade with Corinthian columns overlooking the riverside promenade",
+      "lat": 50.22548,
+      "lng": 12.88205,
+      "entry": "Free",
+      "openingHours": "Daily 00:00–24:00 (open year-round)",
+      "springsCount": 5,
+      "accessibility": "Step-free promenade entrance with level stone paving throughout the main hall",
+      "sections": {
+        "history": "Designed by Czech architect Josef Zítek and completed in 1881, the Mill Colonnade is the largest colonnade in Karlovy Vary. Twelve sandstone sculptures along the attic parapet represent the months of the year. Today it remains the architectural centerpiece of the historic spa promenade.",
+        "springs": "Five mineral springs emerge inside the colonnade, ranging in temperature from roughly 53 °C to 65 °C. Visitors can taste the Mill, Rusalka, Prince Wenceslas, Libuše, and Rock springs using a traditional porcelain spa cup. Each spring carries slightly different carbon dioxide levels while sharing the same deep geological source.",
+        "howToGetThere": "Walk south along the pedestrian spa zone from the Theatre Square or Hotel Thermal along the left bank of the Teplá River. Local bus line 2 stops at Lázně III about four minutes away on foot. Motorists should leave their cars in one of the perimeter car parks, as the spa zone is closed to regular traffic.",
+        "tips": "Bring a ceramic spa cup from one of the promenade stalls rather than using disposable plastic cups, as the water is very hot. Take your time strolling between the fountains and notice the engraved plaques showing each spring's temperature. In summer, free orchestra concerts occasionally take place near the northern terrace.",
+        "bestTime": "Early morning between 07:00 and 09:00 offers calm light across the river and quiet tasting fountains. Late evening is equally atmospheric when warm architectural lighting highlights the row of 124 columns.",
+        "accessibility": "The entire main corridor is level and accessible for wheelchairs and strollers from the riverside promenade. Public restrooms with a step-free cabin are located a short distance away near Lázně III. Seating benches are placed at regular intervals along the colonnade."
+      },
+      "nearby": [
+        "market-colonnade",
+        "park-colonnade",
+        "deer-jump-lookout"
+      ]
+    },
+    {
+      "id": "market-colonnade",
+      "name": "Market Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Intricately carved white wooden colonnade built in Swiss chalet style above three springs.",
+      "image": "assets/img/market-colonnade",
+      "imageAlt": "White carved wooden arches and lacy gables of the Market Colonnade along a cobbled square",
+      "lat": 50.22334,
+      "lng": 12.88326,
+      "entry": "Free",
+      "openingHours": "Daily 00:00–24:00 (open year-round)",
+      "springsCount": 3,
+      "accessibility": "Level entrance from Tržiště square with smooth paving inside the covered walkway",
+      "sections": {
+        "history": "Erected in 1883 by Viennese architects Ferdinand Fellner and Hermann Helmer, the Market Colonnade was originally intended as a temporary shelter. Residents and visitors grew so fond of its delicate Swiss-style fretwork that the wooden structure was carefully restored and kept permanently. It stands on the historic site of the town's original medieval town hall.",
+        "springs": "Three springs flow beneath its carved timber roof: the Charles IV Spring, the Lower Castle Spring, and the Market Spring. A bronze relief above the Charles IV fountain illustrates the legend of how the emperor discovered the healing waters during a royal hunt. Temperatures hover around 60 °C to 64 °C, making slow sipping essential.",
+        "howToGetThere": "The colonnade sits directly on Tržiště (Market Square), a three-minute walk uphill along the Teplá River from the Mill Colonnade. It is also less than two minutes on foot from the Hot Spring Colonnade across the river bridge. The area is strictly pedestrianised and easy to follow via spa-zone signposts.",
+        "tips": "Look up inside the pavilion to admire the painted timber detailing and the bronze relief plaque behind the Charles IV Spring. Adjacent terraced cafés make this an ideal stop for coffee and a warm local spa wafer. Pair your visit with the nearby Castle Tower overlooking the square.",
+        "bestTime": "Mid-morning light illuminates the white carved woodwork nicely for photography. On rainy afternoons the covered roof offers a charming shelter right in the center of the spa valley.",
+        "accessibility": "Approaching from the riverside side of Tržiště provides a flat, step-free route into the colonnade. Note that the side street climbing toward the Castle Tower becomes steep and cobbled. Wheelchair users can comfortably reach all three spring basins on the main floor."
+      },
+      "nearby": [
+        "hot-spring-colonnade",
+        "mill-colonnade",
+        "deer-jump-lookout"
+      ]
+    },
+    {
+      "id": "hot-spring-colonnade",
+      "name": "Hot Spring Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Modern glass pavilion housing Karlovy Vary's most powerful thermal geyser shooting 12 metres high.",
+      "image": "assets/img/hot-spring",
+      "imageAlt": "Column of steaming thermal water rising inside the glazed hall of the Hot Spring Colonnade",
+      "lat": 50.22284,
+      "lng": 12.88396,
+      "entry": "Free (underground tour ticketed separately)",
+      "openingHours": "Daily 06:00–19:00",
+      "springsCount": 1,
+      "accessibility": "Step-free entrance from Divadelní náměstí with wide automatic doors and level interior floors",
+      "sections": {
+        "history": "The Hot Spring (Vřídlo) has been the heart of Karlovy Vary's spa tradition since the fourteenth century. Several historic iron and stone pavilions previously stood above the borehole before the current modernist colonnade opened in 1975. Beneath the hall, a network of underground chambers shows how mineral sinter coats stone and souvenirs.",
+        "springs": "Vřídlo is the hottest and highest-yielding mineral spring in the Czech Republic, discharging around 2,000 litres per minute at 72 °C. Its dramatic geyser rises up to 12 metres inside a dedicated steaming chamber. Five drinking taps in the adjacent hall serve cooled versions of the same water at 72 °C, 50 °C, and 30 °C.",
+        "howToGetThere": "Cross the footbridge from Market Colonnade toward St. Mary Magdalene Church and you will arrive directly at the colonnade plaza. Bus line 2 stops at Divadelní náměstí roughly three minutes away on foot. Clear directional signs lead here from every part of the spa centre.",
+        "tips": "Start with the 30 °C or 50 °C drinking tap if you are tasting Karlovy Vary thermal water for the first time. Step onto the plaza outside to view the Baroque church of St. Mary Magdalene rising directly behind the pavilion. Check inside the foyer for departure times of the guided underground spring-system tour.",
+        "bestTime": "Cool autumn and winter mornings make the steam clouds rising around the geyser especially vivid. Visiting before 10:00 avoids tour-group peaks in the tasting hall.",
+        "accessibility": "The main drinking hall and geyser viewing gallery are completely step-free and spacious for wheelchair movement. Accessible toilets are available inside the colonnade complex. Note that the separate underground excursion involves stairs and damp floors and is not wheelchair accessible."
+      },
+      "nearby": [
+        "market-colonnade",
+        "mill-colonnade",
+        "diana-lookout-tower"
+      ]
+    },
+    {
+      "id": "park-colonnade",
+      "name": "Park Colonnade",
+      "category": "colonnades-springs",
+      "shortText": "Ornate cast-iron veranda bordering Dvořák Park with the milder, refreshing Snake Spring.",
+      "image": "assets/img/park-colonnade",
+      "imageAlt": "Dark cast-iron arches and two decorative domes of the Park Colonnade framed by green park trees",
+      "lat": 50.22792,
+      "lng": 12.88108,
+      "entry": "Free",
+      "openingHours": "Daily 00:00–24:00 (open year-round)",
+      "springsCount": 1,
+      "accessibility": "Flat paved approach from Dvořák Park and Zahradní Street with no steps to the spring",
+      "sections": {
+        "history": "Built in 1880–1881 by Fellner and Helmer as part of the former Blanenský Pavilion complex, the Park Colonnade is the surviving cast-iron promenade wing. Its slender columns, filigree arches, and twin bronze-toned cupolas showcase nineteenth-century industrial craftsmanship. Careful conservation has preserved its dark green and cream colour accents.",
+        "springs": "At the southern end of the colonnade flows the Snake Spring (Hadí pramen), emerging from the mouth of a decorative bronze serpent. At around 29 °C it is noticeably cooler and contains fewer dissolved minerals than the hotter valley springs, making it popular with first-time visitors. Its gentle carbonation gives it a crisp, sparkling taste.",
+        "howToGetThere": "Walk five minutes north from the Mill Colonnade along the river toward Hotel Thermal, passing through the shaded paths of Dvořák Park. Bus lines 1 and 2 stop at Lázně III just across the park lawns. It sits naturally at the northern gateway to the historic spa quarter.",
+        "tips": "Combine a cup from the Snake Spring with a slow walk among the old plane trees and flowerbeds of Dvořák Park. Look closely at the cast-iron medallions and scrollwork along the upper eaves. The nearby military spa building forms a scenic backdrop for photos.",
+        "bestTime": "Spring blossom season in April and May and golden foliage in October show Dvořák Park at its finest. Early afternoons offer dappled shade beneath the iron arches.",
+        "accessibility": "Wide, smooth asphalt paths connect Dvořák Park directly to the colonnade floor without steps or steep gradients. The Snake Spring basin sits at a comfortable height for seated visitors. Benches line both the covered walkway and the surrounding park."
+      },
+      "nearby": [
+        "mill-colonnade",
+        "jan-becher-museum",
+        "market-colonnade"
+      ]
+    },
+    {
+      "id": "jan-becher-museum",
+      "name": "Jan Becher Museum",
+      "category": "museums",
+      "shortText": "Historic cellar museum recounting two centuries of Karlovy Vary's famous herbal liqueur.",
+      "image": "assets/img/becher-museum",
+      "imageAlt": "Brick exhibition hall displaying vintage green glass bottles and oak casks inside the Jan Becher Museum",
+      "lat": 50.23045,
+      "lng": 12.87128,
+      "entry": "Paid admission (standard, reduced, and family tickets)",
+      "openingHours": "Tue–Sun 09:00–17:00, Mon closed",
+      "springsCount": 0,
+      "accessibility": "Lift access to exhibition galleries; historic cellar section has uneven stone flooring",
+      "sections": {
+        "history": "Housed in the original nineteenth-century factory building on T. G. Masaryka Street, the museum traces the story of pharmacist Josef Vitus Becher and his son Jan. Exhibits display historical labels, hand-blown flat bottles, delivery carts, and archival documents spanning more than 200 years. Visitors learn how the herbal recipe became known informally as the city's thirteenth spring.",
+        "springs": "While no natural mineral spring rises inside the museum, Karlovy Vary water was historically integral to the production process. Displays explain how local spa culture encouraged herbal elixirs aimed at supporting digestion after rich meals. The tasting bar at the end of the tour focuses on herbal liqueurs rather than thermal water.",
+        "howToGetThere": "The museum stands on the pedestrian section of T. G. Masaryka Street, roughly ten minutes on foot from Tržnice bus terminal and fifteen minutes from the Mill Colonnade. Bus lines 1, 2, and 6 stop at Bečovská or Tržnice nearby. Paid public parking is available at the Tržnice multi-storey car park.",
+        "tips": "Join a guided tour for access to the historic oak-barrel aging cellars and the short introductory film. Visitors aged 18 and over can include a guided tasting of several herbal variants; non-alcoholic alternatives are available for younger guests. Allow about 60 to 75 minutes for the full visit.",
+        "bestTime": "Weekday mornings right after 09:00 are quietest and make it easy to join the next English-language tour. It is also an ideal indoor stop during wet or chilly weather.",
+        "accessibility": "The ground-floor reception, shop, and main interactive exhibition rooms are reachable step-free via a passenger lift. Some sections of the older vaulted cellar have minor thresholds and slightly uneven paving, so staff are happy to assist on request."
+      },
+      "nearby": [
+        "park-colonnade",
+        "moser-glass-museum",
+        "mill-colonnade"
+      ]
+    },
+    {
+      "id": "moser-glass-museum",
+      "name": "Moser Glass Museum",
+      "category": "museums",
+      "shortText": "Glassworks museum and live hot-shop gallery showcasing Bohemian lead-free crystal craftsmanship.",
+      "image": "assets/img/moser-glass",
+      "imageAlt": "Faceted jewel-toned Bohemian crystal vases and goblets illuminated inside a dark museum showcase",
+      "lat": 50.22491,
+      "lng": 12.83842,
+      "entry": "Paid admission (museum and glassworks tour tickets)",
+      "openingHours": "Mon–Sat 09:00–17:00, Sun closed",
+      "springsCount": 0,
+      "accessibility": "Fully step-free museum exhibition, glassworks viewing bridge, café, and accessible restrooms",
+      "sections": {
+        "history": "Founded in 1857 by engraver Ludwig Moser, the glassworks in the Dvory district earned international acclaim for vibrant, lead-free crystal. The museum exhibits over 2,000 historic pieces ranging from delicate Art Nouveau vases to tableware commissioned for royal courts and embassies. Archival sketches and engraving tools highlight generations of master artisans.",
+        "springs": "There are no mineral springs on the glassworks grounds, as the factory sits in the western Dvory quarter outside the thermal valley. However, the museum gallery includes historic decorative spa cups crafted in coloured crystal during Karlovy Vary's golden era. Visitors interested in both crafts can easily combine this trip with the colonnades.",
+        "howToGetThere": "Take local bus line 1 or 22 from Tržnice terminal to the Dvory / Moser stop, a ride of about twelve minutes. Free visitor parking is provided directly in front of the glassworks complex for drivers arriving via the D6 expressway. Cyclists can reach Dvory along the Ohře River cycling path.",
+        "tips": "Book a combined museum and glassworks tour so you can watch master glassblowers shaping molten crystal straight from the furnace. Note that the hot shop usually operates Monday through Friday until early afternoon, so plan accordingly if you want to see live blowing. Audio guides are offered in English and several other languages.",
+        "bestTime": "Weekday mornings between 09:30 and 13:00 give the best chance to observe the glassworks floor in full production. Saturday visits offer a peaceful look through the museum galleries and showroom.",
+        "accessibility": "The entire visitor centre, exhibition halls, and elevated viewing corridor overlooking the furnaces are wheelchair accessible via lifts and ramps. Seating is available throughout the gallery and in the on-site café. Designated accessible parking spaces sit close to the main entrance."
+      },
+      "nearby": [
+        "jan-becher-museum",
+        "diana-lookout-tower",
+        "park-colonnade"
+      ]
+    },
+    {
+      "id": "diana-lookout-tower",
+      "name": "Diana Lookout Tower",
+      "category": "viewpoints",
+      "shortText": "Hilltop brick observation tower above the spa valley, easily reached by historic funicular railway.",
+      "image": "assets/img/diana-lookout",
+      "imageAlt": "Tall brick observation tower rising above dense spruce treetops overlooking the forested hills of Karlovy Vary",
+      "lat": 50.21912,
+      "lng": 12.87241,
+      "entry": "Tower free (funicular ticket paid separately)",
+      "openingHours": "Daily 09:00–17:00 (May–Sep until 18:00)",
+      "springsCount": 0,
+      "accessibility": "Funicular and tower lift provide step-free access to the observation gallery",
+      "sections": {
+        "history": "Opened in 1914 atop Friendship Hill (Výšina přátelství) at 562 metres above sea level, the Diana Lookout Tower was built together with its cable railway to give spa guests effortless access to mountain air. The 40-metre brick and timber tower has offered uninterrupted panoramas for over a century. Surrounding woodland trails were laid out specifically for therapeutic spa walks.",
+        "springs": "No thermal springs emerge on the granite ridge, though the forested hill directly shelters the valley below where the springs rise. Walking down from Diana leads past small cold woodland wells and gazebos built for nineteenth-century promenaders. Many visitors descend on foot straight back toward the spa colonnades.",
+        "howToGetThere": "Board the Diana Funicular from its lower station on Mariánská lane, just behind Grandhotel Pupp; the ride takes about three minutes and departs every 15 minutes. Energetic walkers can climb the marked forest paths from the spa centre in roughly 30 to 40 minutes. Public bus line 2 stops at Lázně I near the lower station.",
+        "tips": "Check visibility before boarding, as clear days reveal views reaching up to 70 kilometres toward the Ore Mountains. Take the funicular up and walk back down along the gentle woodland trail via the Deer Jump pavilion for a rewarding loop. A garden restaurant and small butterfly house sit right beside the tower.",
+        "bestTime": "Late afternoon sunlight warms the colourful facades in the valley below and casts long shadows across the hills. Weekday mornings are quieter on the funicular and at the viewing gallery.",
+        "accessibility": "Both the funicular carriages and an electric elevator inside the tower accommodate wheelchairs and strollers. The upper viewing gallery has level flooring and protective railings at a comfortable viewing height. Forest return trails include steeper gravel grades, so returning by funicular is recommended for step-free visits."
+      },
+      "nearby": [
+        "deer-jump-lookout",
+        "hot-spring-colonnade",
+        "market-colonnade"
+      ]
+    },
+    {
+      "id": "deer-jump-lookout",
+      "name": "Deer Jump Lookout",
+      "category": "viewpoints",
+      "shortText": "Rocky promontory crowned by a bronze chamois statue with classic views over the spa centre.",
+      "image": "assets/img/deer-jump",
+      "imageAlt": "Bronze chamois statue perched on a granite rock outcrop above red-roofed spa buildings in the valley",
+      "lat": 50.22258,
+      "lng": 12.87882,
+      "entry": "Free",
+      "openingHours": "Daily 00:00–24:00 (open year-round)",
+      "springsCount": 0,
+      "accessibility": "Steep stepped woodland approach; not wheelchair accessible",
+      "sections": {
+        "history": "Known locally as Jelení skok, this granite cliff is linked to the founding legend in which Emperor Charles IV's hunting hounds chased a stag into the steaming valley below. The wooden Mayer Gloriette pavilion was added in 1804, followed by the iconic bronze chamois sculpture in 1851. The statue remains one of the most photographed emblems of Karlovy Vary.",
+        "springs": "There are no springs on the cliff itself, yet the overlook faces straight down onto the bend of the Teplá River where the Mill and Market colonnades stand. From the terrace you can clearly trace how the historic spa buildings follow the narrow canyon floor. Information boards recount the legend of the springs' discovery.",
+        "howToGetThere": "Reach the lookout on foot in about 15 minutes via the marked yellow trail climbing behind the Market Colonnade or from the mid-station of the Diana Funicular. Stepping off at the Jelení skok funicular mid-station cuts out most of the uphill climb. Wear comfortable shoes with good grip, especially after rain.",
+        "tips": "Stop both at the white wooden Mayer Gloriette pavilion and on the lower rock ledge where the bronze chamois stands for two different camera angles. Combine the stop with a ride up to Diana Lookout Tower, then walk downhill through the forest back to the spa promenade. Bring water in summer, as the hillside climb is brisk.",
+        "bestTime": "Morning light illuminates the terracotta roofs and pastel facades on the opposite slope without harsh glare. Autumn foliage frames the bronze chamois in rich amber and gold.",
+        "accessibility": "Access involves narrow woodland steps, stone stairs, and uneven natural rock surfaces, making it unsuitable for wheelchairs or strollers. Visitors seeking a step-free valley panorama should use the Diana Funicular and tower lift instead."
+      },
+      "nearby": [
+        "diana-lookout-tower",
+        "market-colonnade",
+        "mill-colonnade"
+      ]
+    }
+  ]
+}
