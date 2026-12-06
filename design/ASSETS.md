@@ -1,4 +1,4 @@
 | File | Origin | Licence |
 |---|---|---|
-| src/assets/icons/favicon.svg | own work, temporary (generated with Claude, P0) | own work |
-| logo (inline SVG in header) | own work, temporary (generated with Claude, P0) | own work |
+| src/assets/logo.svg | own work, generated with Gemini (P0-D) | own work |
+| src/assets/icons/favicon.svg | own work, generated with Gemini (P0-D) | own work |

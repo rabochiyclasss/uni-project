@@ -101,10 +101,10 @@ svg {
   max-width: 100%;
 }
 
-/* Keyboard focus indicator */
+/* Keyboard focus indicator (offset >= 2px even at A- 90% font size) */
 :focus-visible {
   outline: var(--focus-ring);
-  outline-offset: 0.125rem;
+  outline-offset: 0.1875rem;
 }
 
 /* Skip link: hidden visually until keyboard focus, then visible top-left */

@@ -108,5 +108,5 @@ All data requests go through `src/js/api.js` and read their target URLs from a s
 
 ## Links
 
-- Figma: (https://www.figma.com/design/NELB5P7TRBQGJ4gP6TyxJR/web-design)
+- Figma:(https://www.figma.com/design/NELB5P7TRBQGJ4gP6TyxJR/web-design?node-id=4041-1271&p=f&t=vnTmKiybS3aGyXqQ-0) (wireframes on the page "Wireframes", final visual design on the page "Final design")
 - Git repository: (https://github.com/rabochiyclasss/uni-project)

@@ -90,8 +90,8 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 
 | ID | Increment | Depends on | Stage | Status |
 |---|---|---|---|---|
-| P0 | Foundation: template, header, footer, data module | — | 0 | in progress |
-| P0-D | Visual design & tokens | wireframes | 0 | planned |
+| P0 | Foundation: template, header, footer, data module | — | 0 | done |
+| P0-D | Visual design & tokens | wireframes | 0 | done |
 | P0-C | Mock data & images | §3.4 | 0 | planned |
 | P1 | Home | P2, P5, P7 (cards) | 3 | planned |
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | planned |
@@ -120,7 +120,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** a keyboard user presses Tab once after load, **then** a visible "Skip to main content" link receives focus.
   - **When** a page calls `api.get('sights')`, **then** the URL is taken from `config.js`, `ui-states.js` shows a loading state, and on failure an error message with a "Try again" button.
 
-### P0-D: Visual design & tokens — status: planned
+### P0-D: Visual design & tokens — status: done
 - **Depends on:** wireframes · **Blocks:** styling of all pages
 - **User story:** As a developer, I want final colours, typography and component styles so that I can turn the black-and-white wireframes into the final look without guessing.
 - **Acceptance criteria:**
@@ -276,3 +276,8 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-05 — [P0] — search.html is noindex and will not be listed in sitemap.xml — search result pages should not be indexed.
 - 2026-12-05 — [process] — No mandatory pull-request review (DoD A25 removed) — not enough time left in the semester.
 - 2026-12-06 — [design] — The 7 pages without wireframes (Sights list, Event calendar, Event detail, Getting here, Article, Search results, Accessibility) are built from the existing wireframed components without new Figma frames.
+- 2026-12-06 — [P0-D] — Final palette: mineral-water teal (#0e5a5c) as primary, warm orange (#d9480f) only for focus — calm spa-town tone; all text pairs ≥ 4.5:1, non-text ≥ 3:1.
+- 2026-12-06 — [P0-D] — Focus ring always uses outline-offset 2px — the focus colour has low contrast against the primary colour, so the ring must sit on the page background.
+- 2026-12-06 — [P0-D] — Final design in Figma created by recolouring the existing wireframes with colour variables (page "Final design") — no time for new visual design; variable names match tokens.css.
+- 2026-12-06 — [P0-D] — Figma colour variables have one mode only (plan limit); the high-contrast set is documented in DESIGN.md and tokens.css, not in Figma.
+- 2026-12-06 — [P0-D] — Logo emblem is SVG (same file in code and Figma), the name "Karlovy Vary" stays HTML text — accessible and sharp at any size.
