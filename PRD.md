@@ -67,7 +67,7 @@ Every file is `{ "items": [ ... ] }`.
 - Multiple languages (English only, `lang="en"`)
 
 ## 5. Pages (from the sitemap)
-★ = fully wireframed (desktop 1440, tablet 768, mobile 390). The other pages are derived from the wireframed templates; their owner adds mobile + desktop frames to Figma **before** coding them (C1).
+★ = fully wireframed (desktop 1440, tablet 768, mobile 390). The other 7 pages have no Figma frames; they are built from the components of the wireframed pages (see Section 7, 2026-12-06).
 
 | # | Page | File | Sitemap branch | Required element (B1) |
 |---|---|---|---|---|
@@ -223,7 +223,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 ### P10: Contact form — status: planned
 - **Depends on:** P9
 - **User story:** As a visitor, I want to send a question to the info centre from the website so that I get help before my trip.
-- **Note:** not in the wireframes — owner adds it to the Figma Tourist info centre frames first (C1). This is the form required by B1/H4.
+- - **Note:** not in the wireframes — built from the form styles in `design/DESIGN.md` (Section 7, 2026-12-06). This is the form required by B1/H4.
 - **Acceptance criteria:**
   - **When** the user submits with an empty name, an invalid e-mail, no topic selected, or a message shorter than 20 characters, **then** nothing is sent, an inline error appears at each invalid field (linked with `aria-describedby`, `aria-invalid="true"`), and focus moves to the first invalid field.
   - **When** a valid form is submitted, **then** the button shows "Sending…" and is disabled, the data goes as JSON through `api.post('contact', data)`, and on success a confirmation message is announced and the form is reset.

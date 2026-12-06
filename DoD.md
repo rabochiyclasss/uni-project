@@ -16,7 +16,7 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 | A5 | **Stack compliance:** Is the code only HTML5, CSS3 and vanilla JS, with no external library, framework, CDN or remote font? | `grep -rnE "https?://[^\"']*\.(js|css)" src/` returns nothing; no `package.json` dependencies. |
 | A6 | **Readable code:** IAuthor checks that every function in the diff is ≤ 40 lines and writes one sentence per new function in the PR description explaining what it does. |
 | A7 | **Valid HTML and CSS:** Do the changed HTML and CSS files have 0 errors? | W3C Nu HTML Checker (validator.w3.org/nu) and W3C CSS Validator (jigsaw.w3.org/css-validator), file upload. |
-| A8 | **Responsive:** Is there no horizontal scroll and no cut-off content at 320 px, and does the layout match the Figma frames (mobile 390, tablet 768, desktop 1440 px)? | Chrome DevTools device mode at 320 / 390 / 768 / 1440 px, compared side by side with the Figma frames; non-wireframed pages have their Figma frames added before coding. |
+| A8 | **Responsive:** Is there no horizontal scroll and no cut-off content at 320 px, and does the layout match the Figma frames (mobile 390, tablet 768, desktop 1440 px)? | Chrome DevTools device mode at 320 / 390 / 768 / 1440 px, compared side by side with the Figma frames; pages without frames are compared with the wireframed page they are built from (PRD Section 7, 2026-12-06). |
 | A9 | **Layout technique:** Is the layout built with Flexbox and/or Grid (no floats or absolute positioning for page layout)? | Code review of the diff. |
 | A10 | **Keyboard:** Can every interactive element be reached and used with the keyboard only, in a logical order, with a visible focus indicator? | Manual: unplug the mouse, Tab / Shift+Tab / Enter / Space / Esc / arrow keys through the whole page. |
 | A11 | **Automated accessibility:** Does axe DevTools report 0 issues for the page? | axe DevTools browser extension → "Scan all of my page". |
@@ -54,3 +54,4 @@ _Append-only. Format: `YYYY-MM-DD — new item # — bug that caused it`._
 
 - 2026-12-01 — initial version.
 - 2026-12-05 — removed A25 (mandatory PR review) — not enough time left in the semester; team merges its own PRs.
+- 2026-12-06 — A8 changed: pages without Figma frames are compared with the wireframed page they are built from — no time to design the 7 remaining pages.
