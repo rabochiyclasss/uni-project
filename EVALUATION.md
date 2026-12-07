@@ -30,6 +30,11 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P5-AC4 | Numbered pagination on desktop, "Load more" on mobile | met | [src/js/pages/news.js](src/js/pages/news.js) — 1440 px: page numbers, current page aria-current; 390 px: "Load more" appends 6 articles |
 | P5-AC5 | No match → "No articles found" | met | [src/js/pages/news.js](src/js/pages/news.js) — search "zzzz": message is shown |
 | P5-AC6 | ?category= from the footer links preselects the filter | met | [src/js/pages/news.js](src/js/pages/news.js) — click "City news" in the footer: chip "City" is selected |
+| P7-AC1 | Upcoming events by date (date badge, title, venue), past events hidden | met | [src/js/pages/events.js](src/js/pages/events.js), [src/js/components/event-item.js](src/js/components/event-item.js) — open events.html: events grouped by month; set an event's dates in the past in events.json → it disappears |
+| P7-AC2 | Date range and category filter | met | [src/js/pages/events.js](src/js/pages/events.js) — From 2027-02-01, To 2027-02-28: only February events; chip "Concerts" narrows further |
+| P7-AC3 | Empty range → "No events in the selected dates" + "Clear filter" | met | [src/js/pages/events.js](src/js/pages/events.js) — select May 2027: message and "Clear filter" button |
+| P7-AC4 | "To" earlier than "From" → inline error, list not filtered | met | [src/js/pages/events.js](src/js/pages/events.js) — set To before From: error under "To", list unchanged; screen-reader note in [evidence/a11y/p7-manual.md](evidence/a11y/p7-manual.md) |
+| P7-AC5 | ?category= from the footer link preselects the filter | met | [src/js/pages/events.js](src/js/pages/events.js) — click the events category link in the footer: the chip is selected |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |

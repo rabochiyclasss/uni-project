@@ -100,7 +100,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P4 | City map | P0, P0-C | 1–2 | planned |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | done |
 | P6 | Article | P5 | 1 | planned |
-| P7 | Event calendar (`event-item`) | P0, P0-C | 2 | in progress |
+| P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
 | P8 | Event detail + .ics | P7 | 2 | planned |
 | P9 | Tourist info centre | P0, P0-C | 2 | planned |
 | P10 | Contact form (on info centre page) | P9 | 2 | planned |
@@ -197,7 +197,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the article is shown, **then** up to 3 related articles of the same category appear below it.
   - **When** the `id` does not exist, **then** "Article not found" with a link back to News is shown.
 
-### P7: Event calendar — status: in progress
+### P7: Event calendar — status: done
 - **Depends on:** P0, P0-C · **Creates:** `event-item`
 - **User story:** As a visitor, I want to see events during my stay so that I can plan my evenings (flow E, UC-3 B).
 - **Acceptance criteria:**
