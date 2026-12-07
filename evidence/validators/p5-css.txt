@@ -1,0 +1,4 @@
+=== src/css/components/news-card.css
+Congratulations! No Error Found.
+=== src/css/pages/news.css
+Congratulations! No Error Found.
