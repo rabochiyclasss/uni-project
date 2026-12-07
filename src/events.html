@@ -22,8 +22,13 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/chips.css">
+  <link rel="stylesheet" href="css/components/event-item.css">
+  <link rel="stylesheet" href="css/pages/events.css">
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/events.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -126,9 +131,43 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>Event calendar</h1>
-      <!-- content in P7 -->
+    <div class="container section stack">
+      <div class="events-intro stack stack--sm">
+        <h1>Event calendar</h1>
+        <p class="events-intro__text">Upcoming concerts, festivals, exhibitions, and spa open days in Karlovy Vary. Filter by dates or category to plan your visit.</p>
+      </div>
+
+      <div class="events-controls stack">
+        <fieldset class="events-date-filter">
+          <legend class="events-date-filter__legend">Filter by date</legend>
+          <div class="events-date-filter__row">
+            <div class="events-field">
+              <label class="events-field__label" for="events-from">From</label>
+              <input id="events-from" class="events-field__input" type="date" name="from">
+            </div>
+
+            <div class="events-field">
+              <label class="events-field__label" for="events-to">To</label>
+              <input
+                id="events-to"
+                class="events-field__input"
+                type="date"
+                name="to"
+                aria-describedby="events-date-error"
+              >
+              <p id="events-date-error" class="events-field__error" role="alert" hidden></p>
+            </div>
+
+            <button type="button" id="events-clear" class="events-clear-btn">Clear filter</button>
+          </div>
+        </fieldset>
+
+        <div id="events-filters" class="chips" role="group" aria-label="Filter events by category"></div>
+      </div>
+
+      <p id="events-count" class="events-count" aria-live="polite"></p>
+
+      <div id="events-results" class="stack stack--lg"></div>
     </div>
   </main>
 
