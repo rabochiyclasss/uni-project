@@ -63,13 +63,11 @@ at 320 px. Add short comments explaining each section. After the code, explain i
 5–8 bullet points what each file does, so I can explain it at the project defence.
 
 output - 3 css files
----
 
 3. Context: PRD.md, DoD.md, src/css/tokens.css, base.css, layout.css and screenshots of the
 Home header and footer (desktop 1440, tablet 768, mobile 390) are attached.
 Task: increment P0, step "page template". Use only the existing tokens (var(--…)),
 mobile-first, plain HTML5/CSS3/vanilla JS (ES modules), no libraries. (shortened)
----
 
 4. Context: PRD.md (Sections 3.1, 3.4, increments P0 and P10), DoD.md and src/js/main.js
 are attached. Task: increment P0, step "data layer". Plain ES modules, no libraries,
@@ -90,7 +88,7 @@ output - 11 htmls
 
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
-
+---
 
 ## P0-D: Visual design & tokens
 **Tools:**
@@ -133,7 +131,7 @@ New colour values:
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 Logo in Figma replaced with our own logo.svg from the repository; the separate inverse emblem was removed — the white ring keeps the logo visible on the footer(for step 4)
-
+---
 
 ## P0-C: Mock data & images
 **Tools:**
@@ -184,6 +182,20 @@ Print one line per output file with its size in KB and a final summary (number o
 files, total KB). Exit with code 1 if a source is smaller than 1440 px.
 Every function ≤ 40 lines. Add a comment at the top: development tool, not part of
 the website; requires Pillow (pip install Pillow).
+
+**Changed or rejected by hand:**
+- <what was changed and why> / "Output accepted after review, no manual changes."
+---
+
+## P2: Sights list
+**Tools:**
+1. Claude, Gemini
+
+**Key prompts**
+1. Task: increment P2 "Sights list" from PRD.md §6 (all 4 acceptance criteria).
+Build it from the "Top sights" grid of the Home design (screenshots attached) — this
+page has no own Figma frame. ...
+
 
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
