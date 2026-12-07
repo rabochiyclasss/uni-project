@@ -256,3 +256,42 @@ output - page content in <main>, getting-here.css, PRD §6/§7, EVALUATION rows,
 
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.
+---
+
+## P3: Sight detail
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Task: increment P3 "Sight detail" from PRD.md Section 6 (GitHub issue #6). Implement exactly
+its acceptance criteria.
+- Write only inside <main> of src/sight.html and in the files P3 owns: src/js/pages/sight.js,
+  src/css/pages/sight.css. Reuse the P2 sight-card component; there is no reusable accordion
+  yet, so create one (ARIA APG accordion: button in a heading, aria-expanded, aria-controls)
+  as a shared component that P9 can reuse.
+- Load data only with loadInto() from ui-states.js; read ?id= and set a unique
+  document.title, meta description, canonical and og tags (DoD A23).
+- "Get directions" → https://www.google.com/maps/dir/?api=1&destination=<lat>,<lng> in a new
+  tab with rel="noopener", visible "external site" text and hidden "(opens in a new tab)".
+- "Show on city map" → map.html?place=<id>; unknown id → "Sight not found" + link to Sights.
+- Tokens only, mobile-first (768 / 1280 px), Flexbox/Grid, functions ≤ 40 lines,
+  0 errors in the W3C validators.
+After the code, update PRD §6/§7, EVALUATION and AI-LOG and list how each acceptance
+criterion is met.
+
+output - sight.html <main>, js/pages/sight.js, js/components/accordion.js,
+css/pages/sight.css, css/components/accordion.css, css/components/breadcrumbs.css,
+PRD §3.3/§6/§7, EVALUATION rows, manual-check list in evidence/a11y/p3-manual.md
+
+
+2. Follow-up (layout): the Figma "Sight detail" frames (desktop 1440, tablet 768, mobile 390)
+were attached as screenshots. "Restyle the page to match the frames: full-width photo, key
+facts as label/value rows, Get directions with the note 'Opens in Google Maps', About this
+place accordion, nearest tourist info centre card, nearby sights (cards on desktop, rows on
+smaller screens). Keep the HTML in mobile order so keyboard order stays logical."
+
+output - new grid layout in sight.css, info centre card in sight.js, breadcrumb separators,
+lighter accordion style; info-points.json ids aligned with places.json
+
+**Changed or rejected by hand:**
+- Output accepted after review, no manual changes.

@@ -1,0 +1,43 @@
+/* ==========================================================================
+   Breadcrumbs — <nav aria-label="Breadcrumb"><ol class="breadcrumbs">
+   Reusable on the detail pages (Sight P3, Article P6, Event P8); tokens only.
+   Separator: <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+   inside each <li> except the last, so screen readers skip it.
+   ========================================================================== */
+
+.breadcrumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.breadcrumbs li {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+/* Links keep a 44 px tall touch target; underlined so they are not told apart by colour alone */
+.breadcrumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: var(--color-text-muted);
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-primary);
+}
+
+.breadcrumbs__sep {
+  padding: 0 var(--space-2);
+}
+
+.breadcrumbs [aria-current="page"] {
+  color: var(--color-text);
+}

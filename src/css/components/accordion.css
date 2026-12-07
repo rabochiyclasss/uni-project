@@ -1,0 +1,70 @@
+/* ==========================================================================
+   Accordion Component — styles for js/components/accordion.js (tokens only)
+   No open/close animation, so prefers-reduced-motion needs no extra rule.
+   ========================================================================== */
+
+.accordion {
+  border-bottom: 0.0625rem solid var(--color-surface-alt);
+}
+
+.accordion__item + .accordion__item {
+  border-top: 0.0625rem solid var(--color-surface-alt);
+}
+
+.accordion__heading {
+  font-size: var(--fs-lg);
+}
+
+/* Full-width toggle button, min. 44 px high (DESIGN.md touch target) */
+.accordion__trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-4) 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--color-text);
+  font-size: inherit;
+  font-weight: 500;
+  line-height: 1.3;
+  text-align: left;
+}
+
+/* Hover state does not rely on colour alone */
+.accordion__trigger:hover .accordion__title {
+  text-decoration: underline;
+}
+
+/* Decorative +/− sign; the state itself is exposed by aria-expanded */
+.accordion__icon::before {
+  content: "+";
+  font-size: var(--fs-xl);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.accordion__trigger[aria-expanded="true"] .accordion__icon::before {
+  content: "−";
+}
+
+/* Thin divider between an open heading and its panel (as in the Figma frames) */
+.accordion__trigger[aria-expanded="true"] {
+  border-bottom: 0.0625rem solid var(--color-surface-alt);
+}
+
+.accordion__panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 65ch;
+  padding: var(--space-4) 0 var(--space-5);
+  color: var(--color-text-muted);
+}
+
+.accordion__panel[hidden] {
+  display: none;
+}

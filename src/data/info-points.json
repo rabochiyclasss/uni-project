@@ -1,7 +1,7 @@
 {
   "items": [
     {
-      "id": "main-tourist-info-centre",
+      "id": "infocentre-masaryka",
       "name": "Tourist Info Centre — T. G. Masaryka",
       "isMain": true,
       "address": "T. G. Masaryka 53, 360 01 Karlovy Vary",
@@ -20,7 +20,7 @@
       ]
     },
     {
-      "id": "spa-promenade-info-point",
+      "id": "infocentre-hot-spring",
       "name": "Spa Promenade Info Point — Hot Spring Plaza",
       "isMain": false,
       "address": "Divadelní náměstí 2, 360 01 Karlovy Vary",
@@ -39,7 +39,7 @@
       ]
     },
     {
-      "id": "lower-station-info-point",
+      "id": "infocentre-upper-station",
       "name": "Rail & Bus Arrivals Info Point",
       "isMain": false,
       "address": "Západní 2, 360 01 Karlovy Vary",
