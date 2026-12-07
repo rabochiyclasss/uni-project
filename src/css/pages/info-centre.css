@@ -1,0 +1,356 @@
+/* ==========================================================================
+   P9 Tourist info centre — page styles (Figma "Final design": Tourist info centre 390 / 768 / 1440)
+   Mobile-first; colours, sizes and spacing only through tokens (DoD A13).
+   Breakpoints 768px and 1280px; layout with Flexbox and Grid only.
+   DOM order = mobile order: card (contacts, map, hours, buttons), other info points.
+   ========================================================================== */
+
+.info-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.info-page__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.info-page__lead {
+  max-width: 75ch;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.info-page__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-7);
+}
+
+/* Small uppercase label above a heading or table */
+.info-label {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.info-lines {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.info-arrow {
+  margin-left: var(--space-1);
+}
+
+/* Main centre: card on mobile/tablet; card + map side by side from 1280 px */
+.info-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+}
+
+.info-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 0.125rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.info-main__head {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.info-main__title {
+  font-size: var(--fs-xl);
+  line-height: 1.25;
+}
+
+/* Location map (schematic SVG) */
+.info-map-slot {
+  min-width: 0;
+}
+
+.info-map {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  max-height: 16rem;
+  border-radius: var(--radius-sm);
+}
+
+.info-map__bg {
+  fill: var(--color-surface-alt);
+}
+
+.info-map__street {
+  stroke: var(--color-bg);
+  stroke-width: 14;
+}
+
+.info-map__pin path {
+  fill: var(--color-primary);
+}
+
+.info-map__dot {
+  fill: var(--color-bg);
+}
+
+/* Opening hours: day left (muted), time right (bold); today highlighted with a "Today" label */
+.info-hours {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.info-hours caption {
+  padding-bottom: var(--space-1);
+  text-align: left;
+}
+
+.info-hours th,
+.info-hours td {
+  padding: var(--space-3) var(--space-2);
+  text-align: left;
+}
+
+.info-hours tr + tr th,
+.info-hours tr + tr td {
+  border-top: 0.0625rem solid var(--color-surface-alt);
+}
+
+.info-hours th {
+  padding-left: 0;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.info-hours td {
+  padding-right: 0;
+  font-weight: 700;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.info-hours__today th,
+.info-hours__today td {
+  background-color: var(--color-surface-alt);
+  color: var(--color-text);
+}
+
+.info-hours__today th {
+  padding-left: var(--space-2);
+  font-weight: 700;
+}
+
+.info-hours__today td {
+  padding-right: var(--space-2);
+}
+
+.info-hours__badge {
+  display: inline-block;
+  margin-left: var(--space-2);
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-xs);
+}
+
+/* Buttons from DESIGN.md: primary and secondary, min. 44 x 44 px */
+/* Two buttons per row on phones (one row each below ~340 px), "Send e-mail" on its own row */
+.info-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr));
+  gap: var(--space-3);
+}
+
+.info-actions > :last-child {
+  grid-column: 1 / -1;
+}
+
+.info-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-base);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+}
+
+.info-button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.info-button--secondary {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Hover adds an underline, so the state does not rely on colour alone */
+.info-button:hover {
+  text-decoration: underline;
+}
+
+/* Text links "Get directions ↗" and "Show all on map →" */
+.info-text-link {
+  align-self: flex-start;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.info-text-link:hover {
+  text-decoration: underline;
+}
+
+/* Other info points */
+.info-others {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.info-others__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+}
+
+.info-others__titles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.info-others__title {
+  font-size: var(--fs-2xl);
+  line-height: 1.2;
+}
+
+.info-point {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.info-cards {
+  list-style: none;
+  margin: 0;
+  padding: var(--space-4) 0 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-5);
+}
+
+.info-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 0.0625rem solid var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+}
+
+.info-card__title {
+  font-size: var(--fs-lg);
+  line-height: 1.3;
+}
+
+/* Tablet: hours beside the map inside the card, three buttons in one row */
+@media (min-width: 768px) {
+  .info-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "head head"
+      "hours map"
+      "actions actions";
+    gap: var(--space-4) var(--space-6);
+    padding: var(--space-6);
+  }
+
+  .info-main__head {
+    grid-area: head;
+  }
+
+  .info-main .info-map-slot {
+    grid-area: map;
+  }
+
+  .info-main .info-hours {
+    grid-area: hours;
+  }
+
+  .info-actions {
+    grid-area: actions;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .info-actions > :last-child {
+    grid-column: auto;
+  }
+
+  .info-map {
+    max-height: none;
+  }
+
+  .info-button {
+    font-size: var(--fs-lg);
+  }
+
+  .info-main__title {
+    font-size: var(--fs-2xl);
+  }
+}
+
+/* Desktop: card on the left, map beside it at the same height; buttons keep their width */
+@media (min-width: 1280px) {
+  .info-hero {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+
+  .info-main {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "head"
+      "hours"
+      "actions";
+  }
+
+  .info-actions {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .info-main__title {
+    font-size: var(--fs-xl);
+  }
+
+  .info-others__title {
+    font-size: var(--fs-3xl);
+  }
+
+  .info-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
