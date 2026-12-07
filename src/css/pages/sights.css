@@ -1,0 +1,39 @@
+/* ==========================================================================
+   Sights List Page — Responsive 1 / 2 / 4 Column Card Grid (tokens only)
+   ========================================================================== */
+
+.sights-intro__text {
+  max-width: 44rem;
+  color: var(--color-text-muted);
+}
+
+.sights-count {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* Mobile-first: 1 column below 768px */
+.sights-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Tablet breakpoint: 2 columns */
+@media (min-width: 768px) {
+  .sights-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* Desktop breakpoint: 4 columns */
+@media (min-width: 1280px) {
+  .sights-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}

@@ -22,8 +22,13 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/chips.css">
+  <link rel="stylesheet" href="css/components/sight-card.css">
+  <link rel="stylesheet" href="css/pages/sights.css">
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/sights.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -126,9 +131,19 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>Sights</h1>
-      <!-- content in P2 -->
+    <div class="container section stack">
+      <div class="sights-intro stack stack--sm">
+        <h1>Sights</h1>
+        <p class="sights-intro__text">Explore Karlovy Vary's historic colonnades and mineral springs, regional museums, and wooded valley viewpoints.</p>
+      </div>
+
+      <div id="sights-filters" class="chips" role="group" aria-label="Filter sights by category"></div>
+
+      <p id="sights-count" class="sights-count" aria-live="polite"></p>
+
+      <div id="sights-results">
+        <ul class="sights-grid"></ul>
+      </div>
     </div>
   </main>
 

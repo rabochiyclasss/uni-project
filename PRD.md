@@ -45,7 +45,7 @@ src/
   assets/ img/  icons/  map/  logo.svg  favicon.svg
 ```
 
-**Ownership (prevents merge conflicts):** `tokens.css`, `base.css`, `layout.css`, `config.js`, `api.js`, `ui-states.js`, header/utility bar/footer markup → owner of P0. Others change them only via a PR reviewed by that owner. Shared components are owned by the increment that creates them: `accordion` (P0), `sight-card` (P2), `news-card` (P5), `event-item` (P7). Each page has its own `pages/<page>.js` and `.css`.
+**Ownership (prevents merge conflicts):** `tokens.css`, `base.css`, `layout.css`, `config.js`, `api.js`, `ui-states.js`, header/utility bar/footer markup → owner of P0. Others change them only via a PR reviewed by that owner. Shared components are owned by the increment that creates them: `accordion` (P0), `sight-card` and `chips` (P2), `news-card` (P5), `event-item` (P7). Other increments import and reuse them instead of writing their own copy; how to call them is described in the comment at the top of each file in `src/js/components/`.
 
 ### 3.4 Mock data contracts (the future backend returns the same shape)
 Every file is `{ "items": [ ... ] }`.
@@ -95,7 +95,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P0-D | Visual design & tokens | wireframes | 0 | done |
 | P0-C | Mock data & images | §3.4 | 0 | done |
 | P1 | Home | P2, P5, P7 (cards) | 3 | planned |
-| P2 | Sights list (`sight-card`) | P0, P0-C | 1 | planned |
+| P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
 | P3 | Sight detail | P2 | 1 | planned |
 | P4 | City map | P0, P0-C | 1–2 | planned |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | planned |
@@ -147,13 +147,14 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** one of the data files fails, **then** only that section shows an error; the rest of the page works.
   - **When** the user scrolls to the "Authors" section, **then** the names of all team members who collaborated on the project are listed (J2).
 
-### P2: Sights list — status: planned
+### P2: Sights list — status: done
 - **Depends on:** P0, P0-C · **Creates:** `sight-card`
 - **User story:** As a visitor, I want to browse all sights by type so that I can choose what to visit (flow A).
 - **Acceptance criteria:**
   - **When** the page loads, **then** sight cards from `sights.json` are shown, each with image, name, short text and a "Learn more" link to `sight.html?id=<id>`.
   - **When** the user selects a category (All, Colonnades & springs, Museums, Viewpoints), **then** only matching sights are shown and the result count is announced (`aria-live="polite"`).
   - **When** `sights.json` returns no items, **then** "No sights to show" is displayed.
+  - **When** the page opens with `?category=<category>` (links in the footer), **then** that category is already selected and only its sights are shown.
 
 ### P3: Sight detail — status: planned
 - **Depends on:** P2
@@ -178,7 +179,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** a mobile user selects "List", **then** the results list is shown instead of the map, and "Map" switches back.
 
 ### P5: News list — status: planned
-- **Depends on:** P0, P0-C · **Creates:** `news-card`
+- **Depends on:** P0, P0-C · **Creates:** `news-card` · **Reuses:** `chips` from P2 (`src/js/components/chips.js`) for the category filter
 - **User story:** As a visitor, I want to browse and filter city news so that I find what is relevant to my trip (flow D, UC-3 A).
 - **Acceptance criteria:**
   - **When** the page loads, **then** the featured article and news cards (newest first) are shown, 6 per page.
@@ -287,3 +288,6 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-06 — [P0-C] — scripts/check-data.py validates all JSON files against Section 3.4 and the P0-C counts — repeatable proof for EVALUATION and a check for future data changes.
 - 2026-12-06 — [P0-C] — All photos center-cropped to 3:2 and exported as WebP 480/960/1440 (quality 75, no metadata) — same aspect ratio everywhere, fixed width/height attributes, no layout shift.
 - 2026-12-06 — [P0-C] — Photos from Wikimedia Commons / Unsplash with free licences, authors credited in design/ASSETS.md — no own photos of Karlovy Vary; AI images not used for real places, so that the site does not show places that do not exist.
+- 2026-12-07 — [P2] — Added criterion: sights.html?category=<category> preselects the filter — the footer links (P0) point to these URLs.
+- 2026-12-07 — [P2] — Shared components created in P2: sight-card (reused by P1, P3, P12) and chips (reused by P5) — one implementation instead of copies.
+- 2026-12-07 — [P2] — Category filter uses toggle buttons with aria-pressed (shared chips component) and a live region for the result count — same pattern will be used for news categories (P5).

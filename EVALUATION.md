@@ -20,6 +20,10 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P0C-AC1 | Valid JSON matching §3.4 with required amounts (8 sights, 20 places, 14 news, 10 events, 3 info points) | met | [evidence/validators/p0c-data-check.txt](evidence/validators/p0c-data-check.txt) — run `python3 scripts/check-data.py`, all lines OK |
 | P0C-AC2 | Images as WebP 480/960/1440 px, originals in design/source/, origin and licence in ASSETS.md | met | [evidence/validators/p0c-assets-check.txt](evidence/validators/p0c-assets-check.txt), [evidence/validators/p0c-images.txt](evidence/validators/p0c-images.txt), [design/ASSETS.md](design/ASSETS.md) |
 | P0C-AC3 | Third-party texts rewritten, sources cited in ASSETS.md | met | [design/ASSETS.md](design/ASSETS.md), section "Texts and data sources" — texts in src/data/*.json are own words |
+| P2-AC1 | Sight cards from sights.json with image, name, text, "Learn more" → sight.html?id= | met | [src/js/components/sight-card.js](src/js/components/sight-card.js) — open sights.html: 8 cards, each link points to sight.html?id=<id> |
+| P2-AC2 | Category filter shows only matching sights, count announced | met | [src/js/pages/sights.js](src/js/pages/sights.js), [src/js/components/chips.js](src/js/components/chips.js) — select "Museums": 2 cards, "Showing 2 of 8 sights"; screen-reader note in [evidence/a11y/p2-manual.md](evidence/a11y/p2-manual.md) |
+| P2-AC3 | Empty data → "No sights to show" | met | [src/js/pages/sights.js](src/js/pages/sights.js) — replace src/data/sights.json with {"items": []}: message is shown |
+| P2-AC4 | ?category= from the footer links preselects the filter | met | [src/js/pages/sights.js](src/js/pages/sights.js) — click "Museums" in the footer: chip "Museums" is selected |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |
