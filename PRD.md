@@ -102,7 +102,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P6 | Article | P5 | 1 | planned |
 | P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
 | P8 | Event detail + .ics | P7 | 2 | planned |
-| P9 | Tourist info centre | P0, P0-C | 2 | planned |
+| P9 | Tourist info centre | P0, P0-C | 2 | done |
 | P10 | Contact form (on info centre page) | P9 | 2 | planned |
 | P11 | Getting here | P0 | 3 | done |
 | P12 | Site search + results page | P2, P5, P7 | 3 | planned |
@@ -215,8 +215,8 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user selects "Add event to my calendar", **then** a valid iCalendar file (RFC 5545) `<event-id>.ics` is generated in the browser and downloaded, and it imports correctly into Google Calendar and Apple Calendar.
   - **When** the download fails, **then** an error message is shown and the page stays open so the user can try again (UC-3 9a).
 
-### P9: Tourist info centre — status: planned
-- **Depends on:** P0, P0-C
+### P9: Tourist info centre — status: done
+- **Depends on:** P0, P0-C · **Reuses:** `accordion` and `breadcrumbs` from P3 · **Layout:** Figma "Tourist info centre" (390 / 768 / 1440)
 - **User story:** As a visitor, I want the address, opening hours and contacts of the info centre so that I can get help (UC-2 steps 5–8).
 - **Acceptance criteria:**
   - **When** the page loads, **then** the main centre's address, phone, e-mail and an opening-hours table (one row per day, "Closed" where applicable) from `info-points.json` are shown, plus a location map and the list of other info points (accordion on mobile).
@@ -317,3 +317,10 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P3] — The note "Opens in Google Maps (external site)." is shown under "Get directions" as in the frames and linked to the link with `aria-describedby`; the link also has hidden "(opens in a new tab)" — AC3 and DoD A24.
 - 2026-12-07 — [P3] — Accordion panels show the section text as paragraphs, not the bullet points of the wireframe — the data in sights.json is written as paragraphs; splitting sentences automatically would break abbreviations such as "T. G. Masaryk".
 - 2026-12-07 — [P3] — Hero image is not lazy-loaded and has `fetchpriority="high"` — it is the LCP element of the page (B1).
+- 2026-12-07 — [P9] — Layout follows the Figma "Tourist info centre" frames: one card for the main centre (label, name, address / phone / e-mail, opening hours, Call · Get directions · Send e-mail), with the location map inside the card below 1280 px (mobile: under the contacts; tablet: beside the hours) and beside the card from 1280 px. The map is one DOM node that `matchMedia('(min-width: 1280px)')` moves, so the HTML order stays the mobile order.
+- 2026-12-07 — [P9] — The location map is our own schematic SVG (streets not to scale, one pin) with `role="img"` and an `aria-label` that names the centre and its address — the real city map is P4; no map library or third-party tiles (§3.1). "Get directions" and "Show all on map" give the exact location.
+- 2026-12-07 — [P9] — "Show all on map" links to `map.html?category=tourist-info` — same `?category=` pattern as sights, news and events; P4 must turn the Tourist information filter on from this parameter (P9-AC3, UC-2 7a).
+- 2026-12-07 — [P9] — Opening hours keep one row per day (the frame merges "Saturday – Sunday") — AC1 asks for one row per day and the data differs per day. Today is found with `toLocaleDateString('en-US', { weekday: 'long', timeZone: 'Europe/Prague' })`, because the hours are local time in Karlovy Vary; the row gets a background, a visible "Today" label (not colour alone) and `aria-current="date"`.
+- 2026-12-07 — [P9] — Other info points: accordion below 768 px (first item open, as in the mobile frame) and cards from 768 px, switched with `matchMedia` like the P5 pagination; each shows address, phone, today's hours ("Open today: …" / "Closed today", as the frame's "Open:" line) and "Get directions ↗".
+- 2026-12-07 — [P9] — Breadcrumbs "Home / Plan your trip / Tourist info centre" as in the frames; "Plan your trip" links to getting-here.html (the header CTA target).
+- 2026-12-07 — [P9] — "Send e-mail" stays on mobile as a full-width third button (the mobile frame shows only Call and Get directions) — AC2 requires it. "Get directions" has no visible note under it (as in the frames); the ↗ is visible and the hidden text says "(Google Maps, opens in a new tab)" (DoD A24).

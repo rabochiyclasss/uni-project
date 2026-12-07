@@ -295,3 +295,35 @@ lighter accordion style; info-points.json ids aligned with places.json
 
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.
+---
+
+## P9: Tourist info centre
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Task: increment P9 "Tourist info centre" from PRD.md Section 6 (GitHub issue #12). Implement exactly
+its acceptance criteria.
+- Write only inside <main> of src/info-centre.html and in the files P9 owns: src/js/pages/info-centre.js,
+  src/css/pages/info-centre.css. Reuse the shared accordion and breadcrumbs from P3.
+- Load info-points.json only with loadInto() from ui-states.js; main centre (isMain) with address, phone,
+  e-mail, opening-hours table (one row per day, "Closed", today's row labelled "Today"), location map,
+  other info points as an accordion on mobile.
+- "Call" → tel:, "Send e-mail" → mailto:, "Get directions" → Google Maps in a new tab with rel="noopener"
+  and hidden "(opens in a new tab)"; "Show all on map" → map.html with the Tourist information filter.
+- Tokens only, mobile-first (768 / 1280 px), Flexbox/Grid, functions ≤ 40 lines,
+  0 errors in the W3C validators.
+After the code, update PRD §6/§7, EVALUATION and AI-LOG and list how each acceptance criterion is met.
+
+output - info-centre.html <main>, js/pages/info-centre.js, css/pages/info-centre.css, PRD §6/§7,
+EVALUATION rows, manual-check list in evidence/a11y/p9-manual.md
+
+2. Follow-up (layout): the Figma "Tourist info centre" frames (desktop 1440, tablet 768, mobile 390) were
+attached as screenshots. "Restyle the page to match the frames: one card for the main centre with the
+map inside it on mobile and tablet and beside it on desktop, Call / Get directions / Send e-mail buttons,
+breadcrumbs Home / Plan your trip / Tourist info centre, other info points as cards with 'Show all on map'."
+
+output - schematic SVG location map, card layout in info-centre.css, other info points as cards / accordion
+
+**Changed or rejected by hand:**
+- Output accepted after review, no manual changes.
