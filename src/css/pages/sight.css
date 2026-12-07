@@ -1,0 +1,337 @@
+/* ==========================================================================
+   P3 Sight detail — page styles (Figma "Final design": Sight detail 390 / 768 / 1440)
+   Mobile-first; colours, sizes and spacing only through tokens (DoD A13).
+   Breakpoints 768px and 1280px; layout with Flexbox and Grid only.
+   DOM order = mobile order: key facts, actions, About, info centre, nearby.
+   ========================================================================== */
+
+.sight-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sight-detail__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sight-detail__lead {
+  max-width: 75ch;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.sight-detail__lead:empty {
+  display: none;
+}
+
+.sight-detail__content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Full-width hero photo with a thin frame */
+.sight-detail__img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 0.0625rem solid var(--color-border);
+  background-color: var(--color-surface-alt);
+}
+
+/* Small uppercase section label (h2) */
+.sight-eyebrow {
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Page grid below the photo: one column on mobile */
+.sight-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "side"
+    "about"
+    "info"
+    "nearby";
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.sight-layout__side {
+  grid-area: side;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.sight-about {
+  grid-area: about;
+}
+
+.sight-info-section {
+  grid-area: info;
+}
+
+.sight-nearby {
+  grid-area: nearby;
+}
+
+.sight-about,
+.sight-nearby {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Key facts: label left, value right, light dividers */
+.sight-facts {
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.sight-facts__row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-1) var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.sight-facts__row + .sight-facts__row {
+  border-top: 0.0625rem solid var(--color-surface-alt);
+}
+
+.sight-facts__row dt {
+  color: var(--color-text-muted);
+}
+
+.sight-facts__row dd {
+  flex: 1 1 12rem;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Actions: Get directions, its note, Show on city map */
+.sight-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sight-actions__note {
+  margin-top: calc(var(--space-1) * -1);
+  font-size: var(--fs-sm);
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* Buttons from DESIGN.md: primary and secondary, min. 44 x 44 px */
+.sight-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+}
+
+.sight-button--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.sight-button--secondary {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Underline on hover so the state does not rely on colour alone */
+.sight-button:hover {
+  text-decoration: underline;
+}
+
+.sight-button__icon {
+  font-size: var(--fs-base);
+}
+
+/* Nearest tourist info centre card */
+.sight-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 0.125rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.sight-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sight-info__name {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.sight-info__lines {
+  color: var(--color-text-muted);
+}
+
+.sight-info__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+/* Nearby sights: P2 sight-card shown as compact rows below 1280 px */
+.sight-nearby__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sight-nearby .sight-card {
+  border: 0;
+  border-bottom: 0.0625rem solid var(--color-surface-alt);
+  border-radius: 0;
+}
+
+.sight-nearby .sight-card__img,
+.sight-nearby .sight-card__text {
+  display: none;
+}
+
+.sight-nearby .sight-card__body {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  padding: var(--space-3) 0;
+}
+
+.sight-nearby .sight-card__title {
+  font-weight: 500;
+}
+
+.sight-nearby .sight-card__link {
+  margin-top: 0;
+}
+
+.sight-detail__not-found {
+  max-width: 40rem;
+}
+
+/* Tablet: facts beside actions; info centre beside nearby sights */
+@media (min-width: 768px) {
+  .sight-detail__img {
+    aspect-ratio: 2 / 1;
+  }
+
+  .sight-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "side side"
+      "about about"
+      "info nearby";
+    gap: var(--space-7) var(--space-5);
+  }
+
+  .sight-layout__side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+
+  .sight-actions {
+    padding-top: var(--space-4);
+  }
+}
+
+/* Desktop: About + nearby on the left, facts, actions and info centre on the right */
+@media (min-width: 1280px) {
+  .sight-detail__img {
+    aspect-ratio: 11 / 4;
+  }
+
+  .sight-layout {
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    /* The middle row is flexible, so the info card starts right under the actions
+       while "Nearby sights" starts right under the accordion. */
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+      "about side"
+      "about info"
+      "nearby info";
+    gap: var(--space-5) var(--space-7);
+  }
+
+  .sight-nearby {
+    padding-top: var(--space-6);
+  }
+
+  .sight-layout__side {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .sight-actions {
+    padding-top: 0;
+  }
+
+  /* Nearby sights as three cards */
+  .sight-nearby__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+    padding-top: var(--space-3);
+  }
+
+  .sight-nearby .sight-card {
+    border: 0.0625rem solid var(--color-border);
+    border-radius: var(--radius-md);
+  }
+
+  .sight-nearby .sight-card__img,
+  .sight-nearby .sight-card__text {
+    display: block;
+  }
+
+  .sight-nearby .sight-card__body {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding: var(--space-4);
+  }
+
+  .sight-nearby .sight-card__title {
+    font-weight: 700;
+  }
+
+  .sight-nearby .sight-card__link {
+    margin-top: auto;
+  }
+}

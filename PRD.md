@@ -45,7 +45,7 @@ src/
   assets/ img/  icons/  map/  logo.svg  favicon.svg
 ```
 
-**Ownership (prevents merge conflicts):** `tokens.css`, `base.css`, `layout.css`, `config.js`, `api.js`, `ui-states.js`, header/utility bar/footer markup → owner of P0. Others change them only via a PR reviewed by that owner. Shared components are owned by the increment that creates them: `accordion` (P0), `sight-card` and `chips` (P2), `news-card` (P5), `event-item` (P7). Other increments import and reuse them instead of writing their own copy; how to call them is described in the comment at the top of each file in `src/js/components/`.
+**Ownership (prevents merge conflicts):** `tokens.css`, `base.css`, `layout.css`, `config.js`, `api.js`, `ui-states.js`, header/utility bar/footer markup → owner of P0. Others change them only via a PR reviewed by that owner. Shared components are owned by the increment that creates them: `accordion` and `breadcrumbs` (P3, see Section 7, 2026-12-07), `sight-card` and `chips` (P2), `news-card` (P5), `event-item` (P7). Other increments import and reuse them instead of writing their own copy; how to call them is described in the comment at the top of each file in `src/js/components/`.
 
 ### 3.4 Mock data contracts (the future backend returns the same shape)
 Every file is `{ "items": [ ... ] }`.
@@ -96,7 +96,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P0-C | Mock data & images | §3.4 | 0 | done |
 | P1 | Home | P2, P5, P7 (cards) | 3 | planned |
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
-| P3 | Sight detail | P2 | 1 | planned |
+| P3 | Sight detail | P2 | 1 | done |
 | P4 | City map | P0, P0-C | 1–2 | planned |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | done |
 | P6 | Article | P5 | 1 | planned |
@@ -156,8 +156,8 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** `sights.json` returns no items, **then** "No sights to show" is displayed.
   - **When** the page opens with `?category=<category>` (links in the footer), **then** that category is already selected and only its sights are shown.
 
-### P3: Sight detail — status: planned
-- **Depends on:** P2
+### P3: Sight detail — status: done
+- **Depends on:** P2 · **Creates:** `accordion`, `breadcrumbs` · **Reuses:** `sight-card` from P2 for nearby sights · **Layout:** Figma "Sight detail" (390 / 768 / 1440)
 - **User story:** As a visitor, I want the key facts about a sight and a route to it so that I can go there (flow A, UC-1 7a).
 - **Acceptance criteria:**
   - **When** `sight.html?id=<id>` opens, **then** breadcrumbs, name, image and the key facts (Entry, Opening hours, Springs, Accessibility) are shown, and `document.title` and meta description contain the sight's name.
@@ -304,3 +304,16 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-06 — [P11] — IDOS link styled as the primary button, with visible "(IDOS, external site)" and ↗ plus visually hidden "(opens in a new tab)", `target="_blank" rel="noopener"` — AC2 and DoD A24.
 - 2026-12-06 — [P11] — Cards in one column below 1280 px and three columns from 1280 px — three equal options; two columns at 768 px would leave one card alone.
 - 2026-12-06 — [P11] — Utility-bar "Getting here" link not given `aria-current="page"` — the header is a shared file owned by P0.
+- 2026-12-07 — [P3] — Shared `accordion` component (`js/components/accordion.js` + `css/components/accordion.css`) created in P3 instead of P0 — P0 only built the footer `<details>`, which has no `aria-expanded`; P3 needs the APG accordion (button in a heading, `aria-expanded`, `aria-controls`, labelled region) and P9 reuses it.
+- 2026-12-07 — [P3] — Accordion sections open independently and the first one (History) is open on load — visitors see text right away; several sections can be compared at once.
+- 2026-12-07 — [P3] — Shared `breadcrumbs` styles (`css/components/breadcrumbs.css`) for the detail pages; markup `<nav aria-label="Breadcrumb"><ol>` with `aria-current="page"` on the last item and the "/" separator in a `<span aria-hidden="true">` — P6 and P8 reuse it; screen readers do not read the separator. Links stay underlined (not in the Figma frame) so they are not told apart from the current page by colour alone.
+- 2026-12-07 — [P3] — The h1 and breadcrumbs are static HTML ("Sight detail") and JS replaces the text with the sight name — the page always has exactly one h1, also in the loading and error states.
+- 2026-12-07 — [P3] — Unknown or missing `?id=` shows "Sight not found" (h1, title, breadcrumb) and adds `<meta name="robots" content="noindex">` — wrong URLs should not be indexed.
+- 2026-12-07 — [P3] — "Show on city map" links to `map.html?place=<sight id>` — in places.json the place of a sight has the same id as the sight (`sightId` = `id`), so no lookup in places.json is needed.
+- 2026-12-07 — [P3] — Layout follows the Figma "Sight detail" frames: full-width photo; desktop has About + Nearby sights on the left and key facts, actions and the info centre card on the right; tablet puts facts beside actions and the info card beside nearby sights. The HTML order is the mobile order (facts, actions, About, info centre, nearby), so the keyboard order follows the mobile layout; desktop places the blocks with `grid-template-areas`.
+- 2026-12-07 — [P3] — "Nearby sights" (from `nearby` in sights.json) reuses the P2 sight-card: three cards on desktop, compact rows (name + "Learn more") below 1280 px by CSS only — as in the frames, without a second component.
+- 2026-12-07 — [P3] — "Nearest tourist info centre" card (in the frames, not in the acceptance criteria): the info point closest to the sight from info-points.json, with "Call" (`tel:`) and "Show on map" (`map.html?place=<id>`); loaded with its own `loadInto()`, so a failure only affects this card.
+- 2026-12-07 — [P3] — info-points.json ids renamed to the ids of the same places in places.json (`infocentre-masaryka`, `infocentre-hot-spring`, `infocentre-upper-station`) — one id per real place across files, so `map.html?place=<id>` works for info points too; no other file used the old ids; `scripts/check-data.py` passes (evidence/validators/p3-data-check.txt).
+- 2026-12-07 — [P3] — The note "Opens in Google Maps (external site)." is shown under "Get directions" as in the frames and linked to the link with `aria-describedby`; the link also has hidden "(opens in a new tab)" — AC3 and DoD A24.
+- 2026-12-07 — [P3] — Accordion panels show the section text as paragraphs, not the bullet points of the wireframe — the data in sights.json is written as paragraphs; splitting sentences automatically would break abbreviations such as "T. G. Masaryk".
+- 2026-12-07 — [P3] — Hero image is not lazy-loaded and has `fetchpriority="high"` — it is the LCP element of the page (B1).

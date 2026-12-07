@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- title, description and canonical are set by JS from ?id= in P3 -->
+  <!-- title, description, canonical and og tags are set by js/pages/sight.js from ?id= -->
   <title>Sight detail — Karlovy Vary</title>
   <meta name="description" content="Opening hours, springs, history and directions for a sight in Karlovy Vary.">
   <link rel="canonical" href="https://karlovyvary-guide.example/sight.html">
@@ -23,8 +23,14 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/breadcrumbs.css">
+  <link rel="stylesheet" href="css/components/accordion.css">
+  <link rel="stylesheet" href="css/components/sight-card.css">
+  <link rel="stylesheet" href="css/pages/sight.css">
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/sight.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -127,9 +133,22 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>Sight detail</h1>
-      <!-- content in P3 -->
+    <div class="container section sight-detail">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="index.html">Home</a><span class="breadcrumbs__sep" aria-hidden="true">/</span></li>
+          <li><a href="sights.html">Sights</a><span class="breadcrumbs__sep" aria-hidden="true">/</span></li>
+          <li><span id="sight-crumb" aria-current="page">Sight detail</span></li>
+        </ol>
+      </nav>
+
+      <!-- h1, lead, title, description and canonical are filled from ?id= by js/pages/sight.js -->
+      <div class="sight-detail__intro">
+        <h1 id="sight-title">Sight detail</h1>
+        <p id="sight-lead" class="sight-detail__lead"></p>
+      </div>
+
+      <div id="sight-content" class="sight-detail__content"></div>
     </div>
   </main>
 
