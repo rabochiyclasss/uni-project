@@ -22,8 +22,13 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/chips.css">
+  <link rel="stylesheet" href="css/components/news-card.css">
+  <link rel="stylesheet" href="css/pages/news.css">
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/news.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -126,9 +131,39 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>News</h1>
-      <!-- content in P5 -->
+    <div class="container section stack">
+      <div class="news-intro stack stack--sm">
+        <h1>News</h1>
+        <p class="news-intro__text">Latest updates from Karlovy Vary: spa-town events, exhibitions, trail improvements, and practical travel tips.</p>
+      </div>
+
+      <div class="news-controls">
+        <form id="news-search-form" class="news-search" role="search" aria-label="Search news">
+          <label class="visually-hidden" for="news-search-input">Search news articles</label>
+          <input
+            id="news-search-input"
+            class="news-search__input"
+            type="search"
+            name="q"
+            placeholder="Search news…"
+            autocomplete="off"
+          >
+          <button class="news-search__submit" type="submit">Search</button>
+        </form>
+
+        <div id="news-filters" class="chips" role="group" aria-label="Filter news by category"></div>
+      </div>
+
+      <h2 id="news-list-heading" class="visually-hidden" tabindex="-1">News articles</h2>
+
+      <p id="news-count" class="news-count" aria-live="polite"></p>
+
+      <div id="news-results" class="stack stack--lg">
+        <ul id="news-featured" class="news-featured"></ul>
+        <ul id="news-grid" class="news-grid"></ul>
+      </div>
+
+      <div id="news-pagination" class="news-pagination"></div>
     </div>
   </main>
 

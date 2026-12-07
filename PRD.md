@@ -98,9 +98,9 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
 | P3 | Sight detail | P2 | 1 | planned |
 | P4 | City map | P0, P0-C | 1–2 | planned |
-| P5 | News list (`news-card`) | P0, P0-C | 1 | planned |
+| P5 | News list (`news-card`) | P0, P0-C | 1 | done |
 | P6 | Article | P5 | 1 | planned |
-| P7 | Event calendar (`event-item`) | P0, P0-C | 2 | planned |
+| P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
 | P8 | Event detail + .ics | P7 | 2 | planned |
 | P9 | Tourist info centre | P0, P0-C | 2 | planned |
 | P10 | Contact form (on info centre page) | P9 | 2 | planned |
@@ -178,7 +178,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user leaves and comes back (or opens `map.html?place=<id>`), **then** the selected filters are restored and the place is selected (UC-1 postcondition).
   - **When** a mobile user selects "List", **then** the results list is shown instead of the map, and "Map" switches back.
 
-### P5: News list — status: planned
+### P5: News list — status: done
 - **Depends on:** P0, P0-C · **Creates:** `news-card` · **Reuses:** `chips` from P2 (`src/js/components/chips.js`) for the category filter
 - **User story:** As a visitor, I want to browse and filter city news so that I find what is relevant to my trip (flow D, UC-3 A).
 - **Acceptance criteria:**
@@ -187,6 +187,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user types in the search field and submits, **then** articles whose title or excerpt contain the term are listed (UC-3 3a).
   - **When** there are more results than one page, **then** desktop shows numbered pagination and mobile a "Load more" button (UC-3 5a).
   - **When** no article matches, **then** "No articles found" is shown.
+  - **When** the page opens with `?category=<category>` (links in the footer), **then** that category chip is already selected and only its articles are shown.
 
 ### P6: Article — status: planned
 - **Depends on:** P5
@@ -196,7 +197,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the article is shown, **then** up to 3 related articles of the same category appear below it.
   - **When** the `id` does not exist, **then** "Article not found" with a link back to News is shown.
 
-### P7: Event calendar — status: planned
+### P7: Event calendar — status: done
 - **Depends on:** P0, P0-C · **Creates:** `event-item`
 - **User story:** As a visitor, I want to see events during my stay so that I can plan my evenings (flow E, UC-3 B).
 - **Acceptance criteria:**
@@ -204,6 +205,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user sets a "from" and "to" date (native `<input type="date">`) or picks a category, **then** only events in that range/category are shown.
   - **When** the range contains no events, **then** "No events in the selected dates" with a "Clear filter" button is shown.
   - **When** "to" is earlier than "from", **then** an inline error is shown and the list is not filtered.
+  - **When** the page opens with `?category=<category>` (links in the footer), **then** that category is already selected and only its events are shown.
 
 ### P8: Event detail + add to calendar — status: planned
 - **Depends on:** P7
@@ -291,6 +293,12 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P2] — Added criterion: sights.html?category=<category> preselects the filter — the footer links (P0) point to these URLs.
 - 2026-12-07 — [P2] — Shared components created in P2: sight-card (reused by P1, P3, P12) and chips (reused by P5) — one implementation instead of copies.
 - 2026-12-07 — [P2] — Category filter uses toggle buttons with aria-pressed (shared chips component) and a live region for the result count — same pattern will be used for news categories (P5).
+- 2026-12-07 — [P5] — Added criterion: news.html?category=<category> preselects the filter — the footer links point to these URLs.
+- 2026-12-07 — [P5] — Featured article is shown on top only for "All" without a search term; otherwise it is part of the list — a filtered result should not show an unrelated article first.
+- 2026-12-07 — [P5] — Pagination (≥ 768 px) and "Load more" (< 768 px) switch with matchMedia; one news-card markup, the compact mobile row is CSS only — follows the wireframes without two components.
+- 2026-12-07 — [P7] — Added criterion: events.html?category=<category> preselects the filter — a footer link points to this URL.
+- 2026-12-07 — [P7] — Event calendar built from the Home "Events" block and the "Event Row" component (no own Figma frame); events grouped by month with h2 headings — easier to scan a stay of several days.
+- 2026-12-07 — [P7] — Date filter uses native <input type="date"> (accessible date picker in every browser) — no custom calendar widget.
 - 2026-12-06 — [P11] — Train, Bus and Car information is plain static HTML (no page JS, no JSON) — the page stays complete when IDOS or scripts are unavailable (UC-2 4a).
 - 2026-12-06 — [P11] — Travel facts written as a description list (`dl`: where you arrive / from Prague / good to know) inside one card per option — semantic label–value pairs that screen readers announce as a list.
 - 2026-12-06 — [P11] — IDOS link styled as the primary button, with visible "(IDOS, external site)" and ↗ plus visually hidden "(opens in a new tab)", `target="_blank" rel="noopener"` — AC2 and DoD A24.
