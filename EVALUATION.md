@@ -35,6 +35,9 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P7-AC3 | Empty range → "No events in the selected dates" + "Clear filter" | met | [src/js/pages/events.js](src/js/pages/events.js) — select May 2027: message and "Clear filter" button |
 | P7-AC4 | "To" earlier than "From" → inline error, list not filtered | met | [src/js/pages/events.js](src/js/pages/events.js) — set To before From: error under "To", list unchanged; screen-reader note in [evidence/a11y/p7-manual.md](evidence/a11y/p7-manual.md) |
 | P7-AC5 | ?category= from the footer link preselects the filter | met | [src/js/pages/events.js](src/js/pages/events.js) — click the events category link in the footer: the chip is selected |
+| P11-AC1 | "Plan your trip" opens getting-here.html with Train, Bus and Car sections | met | [src/getting-here.html](src/getting-here.html) — click "Plan your trip" in the header: three cards with the headings Train, Bus and Car are shown |
+| P11-AC2 | "Train and bus timetables" opens IDOS in a new tab and says it is an external site | met | [src/getting-here.html](src/getting-here.html) — the link has `target="_blank" rel="noopener"`, visible "(IDOS, external site) ↗" and hidden "(opens in a new tab)"; clicking it opens idos.cz in a new tab |
+| P11-AC3 | Without IDOS the page still covers all three options | met | [src/getting-here.html](src/getting-here.html) — the cards are static HTML; with idos.cz blocked in DevTools (or offline) all three options still show where you arrive, travel time and tips |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |

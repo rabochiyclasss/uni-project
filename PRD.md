@@ -104,7 +104,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P8 | Event detail + .ics | P7 | 2 | planned |
 | P9 | Tourist info centre | P0, P0-C | 2 | planned |
 | P10 | Contact form (on info centre page) | P9 | 2 | planned |
-| P11 | Getting here | P0 | 3 | planned |
+| P11 | Getting here | P0 | 3 | done |
 | P12 | Site search + results page | P2, P5, P7 | 3 | planned |
 | P13 | Accessibility page, text size, high contrast | P0 | 2 | planned |
 | P14 | Release quality (SEO, performance, a11y, validation) | P1–P13 | 4 | planned |
@@ -233,7 +233,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** a valid form is submitted, **then** the button shows "Sending…" and is disabled, the data goes as JSON through `api.post('contact', data)`, and on success a confirmation message is announced and the form is reset.
   - **When** the mock endpoint returns an error (`MOCK_FAIL = true`), **then** an error message is shown and the entered data stays in the form.
 
-### P11: Getting here — status: planned
+### P11: Getting here — status: done
 - **Depends on:** P0
 - **User story:** As a visitor, I want to know how to get to Karlovy Vary by train, bus or car so that I can plan my journey (flow C, UC-2 steps 1–4).
 - **Acceptance criteria:**
@@ -299,3 +299,8 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P7] — Added criterion: events.html?category=<category> preselects the filter — a footer link points to this URL.
 - 2026-12-07 — [P7] — Event calendar built from the Home "Events" block and the "Event Row" component (no own Figma frame); events grouped by month with h2 headings — easier to scan a stay of several days.
 - 2026-12-07 — [P7] — Date filter uses native <input type="date"> (accessible date picker in every browser) — no custom calendar widget.
+- 2026-12-06 — [P11] — Train, Bus and Car information is plain static HTML (no page JS, no JSON) — the page stays complete when IDOS or scripts are unavailable (UC-2 4a).
+- 2026-12-06 — [P11] — Travel facts written as a description list (`dl`: where you arrive / from Prague / good to know) inside one card per option — semantic label–value pairs that screen readers announce as a list.
+- 2026-12-06 — [P11] — IDOS link styled as the primary button, with visible "(IDOS, external site)" and ↗ plus visually hidden "(opens in a new tab)", `target="_blank" rel="noopener"` — AC2 and DoD A24.
+- 2026-12-06 — [P11] — Cards in one column below 1280 px and three columns from 1280 px — three equal options; two columns at 768 px would leave one card alone.
+- 2026-12-06 — [P11] — Utility-bar "Getting here" link not given `aria-current="page"` — the header is a shared file owned by P0.
