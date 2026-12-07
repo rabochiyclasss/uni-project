@@ -47,6 +47,10 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P11-AC1 | "Plan your trip" opens getting-here.html with Train, Bus and Car sections | met | [src/getting-here.html](src/getting-here.html) — click "Plan your trip" in the header: three cards with the headings Train, Bus and Car are shown |
 | P11-AC2 | "Train and bus timetables" opens IDOS in a new tab and says it is an external site | met | [src/getting-here.html](src/getting-here.html) — the link has `target="_blank" rel="noopener"`, visible "(IDOS, external site) ↗" and hidden "(opens in a new tab)"; clicking it opens idos.cz in a new tab |
 | P11-AC3 | Without IDOS the page still covers all three options | met | [src/getting-here.html](src/getting-here.html) — the cards are static HTML; with idos.cz blocked in DevTools (or offline) all three options still show where you arrive, travel time and tips |
+| P1-AC1 | Home shows hero, 8 sights, 3 newest news, next 4 events, Plan your trip, key numbers, footer as in the wireframe | met | [src/index.html](src/index.html), [src/js/pages/home.js](src/js/pages/home.js) — open index.html and compare with Figma "Final design" → "1 Home" |
+| P1-AC2 | Hero search opens search.html?q=<term> | met | [src/index.html](src/index.html) (form action="search.html") — search "spa": search.html?q=spa opens |
+| P1-AC3 | If one data file fails, only that section shows an error | met | [src/js/pages/home.js](src/js/pages/home.js) — block news.json in DevTools → only News and Travel tips show the error; note in [evidence/a11y/p1-manual.md](evidence/a11y/p1-manual.md) |
+| P1-AC4 | Authors of the project are listed (J2) | met | [src/index.html](src/index.html), section "About this project" |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |

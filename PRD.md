@@ -94,7 +94,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P0 | Foundation: template, header, footer, data module | — | 0 | done |
 | P0-D | Visual design & tokens | wireframes | 0 | done |
 | P0-C | Mock data & images | §3.4 | 0 | done |
-| P1 | Home | P2, P5, P7 (cards) | 3 | in progress |
+| P1 | Home | P2, P5, P7 (cards) | 3 | done |
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
 | P3 | Sight detail | P2 | 1 | done |
 | P4 | City map | P0, P0-C | 1–2 | planned |
@@ -138,7 +138,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** an image is added to `src/assets/img/`, **then** it exists as WebP in widths 480, 960 and 1440 px, its original is in `design/source/`, and its origin and licence are in `design/ASSETS.md`.
   - **When** a text is taken from a third-party source (e.g. karlovyvary.cz), **then** it is rewritten in our own words and the source is cited in `ASSETS.md` (Copyright Act 121/2000 Coll., ČSN ISO 690).
 
-### P1: Home — status: in progress
+### P1: Home — status: done
 - **Depends on:** P2 `sight-card`, P5 `news-card`, P7 `event-item`
 - **User story:** As a visitor, I want a home page that shows the city's highlights so that I can start exploring in one click.
 - **Acceptance criteria:**
