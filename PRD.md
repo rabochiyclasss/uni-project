@@ -95,7 +95,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P0-D | Visual design & tokens | wireframes | 0 | done |
 | P0-C | Mock data & images | §3.4 | 0 | done |
 | P1 | Home | P2, P5, P7 (cards) | 3 | planned |
-| P2 | Sights list (`sight-card`) | P0, P0-C | 1 | in progress |
+| P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
 | P3 | Sight detail | P2 | 1 | planned |
 | P4 | City map | P0, P0-C | 1–2 | planned |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | planned |
@@ -147,7 +147,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** one of the data files fails, **then** only that section shows an error; the rest of the page works.
   - **When** the user scrolls to the "Authors" section, **then** the names of all team members who collaborated on the project are listed (J2).
 
-### P2: Sights list — status: in progress
+### P2: Sights list — status: done
 - **Depends on:** P0, P0-C · **Creates:** `sight-card`
 - **User story:** As a visitor, I want to browse all sights by type so that I can choose what to visit (flow A).
 - **Acceptance criteria:**
@@ -290,3 +290,4 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-06 — [P0-C] — Photos from Wikimedia Commons / Unsplash with free licences, authors credited in design/ASSETS.md — no own photos of Karlovy Vary; AI images not used for real places, so that the site does not show places that do not exist.
 - 2026-12-07 — [P2] — Added criterion: sights.html?category=<category> preselects the filter — the footer links (P0) point to these URLs.
 - 2026-12-07 — [P2] — Shared components created in P2: sight-card (reused by P1, P3, P12) and chips (reused by P5) — one implementation instead of copies.
+- 2026-12-07 — [P2] — Category filter uses toggle buttons with aria-pressed (shared chips component) and a live region for the result count — same pattern will be used for news categories (P5).
