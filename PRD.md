@@ -94,7 +94,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P0 | Foundation: template, header, footer, data module | — | 0 | done |
 | P0-D | Visual design & tokens | wireframes | 0 | done |
 | P0-C | Mock data & images | §3.4 | 0 | done |
-| P1 | Home | P2, P5, P7 (cards) | 3 | planned |
+| P1 | Home | P2, P5, P7 (cards) | 3 | in progress |
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
 | P3 | Sight detail | P2 | 1 | done |
 | P4 | City map | P0, P0-C | 1–2 | planned |
@@ -138,7 +138,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** an image is added to `src/assets/img/`, **then** it exists as WebP in widths 480, 960 and 1440 px, its original is in `design/source/`, and its origin and licence are in `design/ASSETS.md`.
   - **When** a text is taken from a third-party source (e.g. karlovyvary.cz), **then** it is rewritten in our own words and the source is cited in `ASSETS.md` (Copyright Act 121/2000 Coll., ČSN ISO 690).
 
-### P1: Home — status: planned
+### P1: Home — status: in progress
 - **Depends on:** P2 `sight-card`, P5 `news-card`, P7 `event-item`
 - **User story:** As a visitor, I want a home page that shows the city's highlights so that I can start exploring in one click.
 - **Acceptance criteria:**
@@ -324,3 +324,6 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P9] — Other info points: accordion below 768 px (first item open, as in the mobile frame) and cards from 768 px, switched with `matchMedia` like the P5 pagination; each shows address, phone, today's hours ("Open today: …" / "Closed today", as the frame's "Open:" line) and "Get directions ↗".
 - 2026-12-07 — [P9] — Breadcrumbs "Home / Plan your trip / Tourist info centre" as in the frames; "Plan your trip" links to getting-here.html (the header CTA target).
 - 2026-12-07 — [P9] — "Send e-mail" stays on mobile as a full-width third button (the mobile frame shows only Call and Get directions) — AC2 requires it. "Get directions" has no visible note under it (as in the frames); the ↗ is visible and the hidden text says "(Google Maps, opens in a new tab)" (DoD A24).
+- 2026-12-07 — [P1] — Authors are listed in an "About this project" section above the footer of the home page — required by J2; the wireframe had no place for it.
+- 2026-12-07 — [P1] — Key numbers on the home page are static HTML, not JSON — they are fixed facts about the city, not content that changes; source cited in design/ASSETS.md.
+- 2026-12-07 — [P1] — Each data section of the home page (sights, news, travel tips, events) loads with its own loadInto() call — if one data file fails, only that section shows an error (P1 criterion 3).

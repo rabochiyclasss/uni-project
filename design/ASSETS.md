@@ -32,6 +32,11 @@ For CC BY-SA photos our modified versions are shared under the same licence.
 - Coordinates were checked on Google Maps.
 - News and events are invented sample content for teaching purposes.
 - Contacts of the info points: placeholders (+420 000 000 000, info@example.com).
+- Key numbers on the home page:
+  - 1370 — year Emperor Charles IV granted Karlovy Vary its town privileges. STATUTÁRNÍ MĚSTO KARLOVY VARY. [online]. Available from: https://www.karlovyvary.cz/en/history-of-karlovy-vary [cit. 2026-12-07].
+  - 15 — healing mineral springs in the historic colonnades. STATUTÁRNÍ MĚSTO KARLOVY VARY. [online]. Available from: https://www.karlovyvary.cz/en/colonnades-and-springs [cit. 2026-12-07].
+  - 73.4 °C — temperature of the hottest spring, the Vřídlo (Hot Spring) geyser. STATUTÁRNÍ MĚSTO KARLOVY VARY. [online]. Available from: https://www.karlovyvary.cz/en/hot-spring-vridlo [cit. 2026-12-07].
+  - 2021 — year Karlovy Vary was inscribed on the UNESCO World Heritage List as one of the Great Spa Towns of Europe. STATUTÁRNÍ MĚSTO KARLOVY VARY. [online]. Available from: https://www.karlovyvary.cz/en/karlovy-vary-in-unesco [cit. 2026-12-07].
 
 ### Getting here page (P11)
 All texts on `src/getting-here.html` are written in our own words. Facts were checked in these sources (ČSN ISO 690):
