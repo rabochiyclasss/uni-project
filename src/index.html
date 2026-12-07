@@ -22,8 +22,14 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/sight-card.css">
+  <link rel="stylesheet" href="css/components/news-card.css">
+  <link rel="stylesheet" href="css/components/event-item.css">
+  <link rel="stylesheet" href="css/pages/home.css">
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/home.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -126,10 +132,216 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>Karlovy Vary</h1>
-      <!-- content in P1 -->
-    </div>
+    <!-- 1. Hero -->
+    <section class="home-section home-section--bg home-hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-content stack">
+          <div class="stack stack--sm">
+            <p class="section-eyebrow">Welcome to Karlovy Vary</p>
+            <h1 id="hero-heading">Discover the Historic Spa Valley of Karlovy Vary</h1>
+            <p class="hero-lead">Explore UNESCO-listed colonnades, warm mineral springs, forest lookouts, concerts, and practical travel advice for your visit.</p>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="sights.html">Explore sights</a>
+            <a class="btn btn--secondary" href="map.html">Open city map</a>
+          </div>
+
+          <form class="hero-search" role="search" aria-label="Search Karlovy Vary" action="search.html" method="get">
+            <label class="visually-hidden" for="hero-search-input">Search sights, events, and news</label>
+            <input
+              id="hero-search-input"
+              class="hero-search__input"
+              type="search"
+              name="q"
+              placeholder="Search sights, events, places…"
+              autocomplete="off"
+            >
+            <button class="hero-search__submit" type="submit">Search</button>
+          </form>
+
+          <div class="hero-popular">
+            <span class="hero-popular__label">Popular:</span>
+            <ul class="hero-popular__list">
+              <li><a href="sights.html?category=colonnades-springs">Colonnades</a></li>
+              <li><a href="map.html">City map</a></li>
+              <li><a href="events.html">Event calendar</a></li>
+              <li><a href="getting-here.html">Getting here</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <img
+            class="hero-media__img"
+            src="assets/img/mill-colonnade-960.webp"
+            srcset="assets/img/mill-colonnade-480.webp 480w, assets/img/mill-colonnade-960.webp 960w, assets/img/mill-colonnade-1440.webp 1440w"
+            sizes="(min-width: 1280px) 50vw, 100vw"
+            width="1440"
+            height="960"
+            alt="Long stone facade of the Mill Colonnade with Corinthian columns overlooking the riverside promenade"
+            fetchpriority="high"
+            decoding="async"
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Top sights -->
+    <section class="home-section home-section--surface" aria-labelledby="home-sights-heading">
+      <div class="container stack">
+        <div class="section-head">
+          <div class="stack stack--sm">
+            <p class="section-eyebrow">Top sights</p>
+            <h2 id="home-sights-heading">Explore the City's Landmarks</h2>
+            <p class="section-intro">Historic colonnades, thermal springs, Bohemian craft museums, and hillside viewpoints across the valley.</p>
+          </div>
+          <a class="section-more" href="sights.html">All sights <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div id="home-sights"></div>
+      </div>
+    </section>
+
+    <!-- 3. News -->
+    <section class="home-section home-section--bg" aria-labelledby="home-news-heading">
+      <div class="container stack">
+        <div class="section-head">
+          <div class="stack stack--sm">
+            <p class="section-eyebrow">News</p>
+            <h2 id="home-news-heading">Latest from Karlovy Vary</h2>
+          </div>
+          <a class="section-more" href="news.html">All news <span aria-hidden="true">→</span></a>
+        </div>
+
+        <div id="home-news"></div>
+      </div>
+    </section>
+
+    <!-- 4. Events + Travel tips -->
+    <section class="home-section home-section--bg home-events-section" aria-labelledby="home-events-heading">
+      <div class="container home-events-layout">
+        <div class="stack">
+          <div class="section-head">
+            <div class="stack stack--sm">
+              <p class="section-eyebrow">Events</p>
+              <h2 id="home-events-heading">Upcoming Events</h2>
+            </div>
+            <a class="section-more" href="events.html">Event calendar <span aria-hidden="true">→</span></a>
+          </div>
+
+          <div id="home-events"></div>
+        </div>
+
+        <aside class="travel-tips-box stack" aria-labelledby="home-tips-heading">
+          <div class="stack stack--sm">
+            <p class="section-eyebrow">Travel tips</p>
+            <h2 id="home-tips-heading" class="travel-tips-box__title">Practical Advice for Your Stay</h2>
+          </div>
+
+          <div id="home-travel-tips"></div>
+
+          <a class="section-more" href="news.html?category=travel-tips">All travel tips <span aria-hidden="true">→</span></a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 5. Plan your trip -->
+    <section class="home-section home-section--surface" aria-labelledby="home-plan-heading">
+      <div class="container plan-grid">
+        <div class="plan-collage">
+          <img
+            class="plan-collage__img plan-collage__img--wide"
+            src="assets/img/old-town-960.webp"
+            srcset="assets/img/old-town-480.webp 480w, assets/img/old-town-960.webp 960w, assets/img/old-town-1440.webp 1440w"
+            sizes="(min-width: 1280px) 45vw, 100vw"
+            width="1440"
+            height="960"
+            alt="Pastel historic spa facades curving along the pedestrian promenade beside the Teplá River"
+            loading="lazy"
+            decoding="async"
+          >
+          <img
+            class="plan-collage__img"
+            src="assets/img/hot-spring-960.webp"
+            srcset="assets/img/hot-spring-480.webp 480w, assets/img/hot-spring-960.webp 960w, assets/img/hot-spring-1440.webp 1440w"
+            sizes="(min-width: 1280px) 22vw, 50vw"
+            width="1440"
+            height="960"
+            alt="Column of steaming thermal water rising inside the glazed hall of the Hot Spring Colonnade"
+            loading="lazy"
+            decoding="async"
+          >
+          <img
+            class="plan-collage__img"
+            src="assets/img/spa-hotel-960.webp"
+            srcset="assets/img/spa-hotel-480.webp 480w, assets/img/spa-hotel-960.webp 960w, assets/img/spa-hotel-1440.webp 1440w"
+            sizes="(min-width: 1280px) 22vw, 50vw"
+            width="1440"
+            height="960"
+            alt="Grand cream-coloured spa hotel facade overlooking manicured valley gardens"
+            loading="lazy"
+            decoding="async"
+          >
+        </div>
+
+        <div class="plan-content stack">
+          <div class="stack stack--sm">
+            <p class="section-eyebrow">Plan your trip</p>
+            <h2 id="home-plan-heading">Easy Connections to the Spa Valley</h2>
+            <p class="section-intro">Reach Karlovy Vary comfortably by direct express coach, regional train, or car, and navigate the pedestrianised spa core on foot.</p>
+          </div>
+
+          <ul class="plan-list">
+            <li>Direct express coaches from Prague arrive next to the Tržnice city-bus hub.</li>
+            <li>Perimeter parking garages sit a short walk from the traffic-free colonnades.</li>
+            <li>Up-to-date rail and bus connections are available anytime via IDOS timetables.</li>
+          </ul>
+
+          <div>
+            <a class="btn btn--secondary" href="getting-here.html">Plan your trip</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Key numbers -->
+    <section class="home-section home-section--bg" aria-labelledby="home-numbers-heading">
+      <div class="container">
+        <h2 id="home-numbers-heading" class="visually-hidden">Karlovy Vary in numbers</h2>
+        <dl class="key-numbers">
+          <div class="key-numbers__item">
+            <dt class="key-numbers__value">1370</dt>
+            <dd class="key-numbers__label">Year granted royal town privileges by Emperor Charles IV</dd>
+          </div>
+          <div class="key-numbers__item">
+            <dt class="key-numbers__value">15</dt>
+            <dd class="key-numbers__label">Healing mineral springs across historic colonnades</dd>
+          </div>
+          <div class="key-numbers__item">
+            <dt class="key-numbers__value">73.4 °C</dt>
+            <dd class="key-numbers__label">Temperature of the hottest spring, the Vřídlo Geyser</dd>
+          </div>
+          <div class="key-numbers__item">
+            <dt class="key-numbers__value">2021</dt>
+            <dd class="key-numbers__label">Year inscribed on the UNESCO World Heritage List (Great Spa Towns of Europe)</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- 7. About this project (Authors) -->
+    <section class="home-section home-section--surface home-about" aria-labelledby="home-about-heading">
+      <div class="container stack stack--sm">
+        <h2 id="home-about-heading">About this project</h2>
+        <p class="section-intro">This website is a student project created for teaching purposes only at CZU Prague (Faculty of Economics and Management — Internet Technologies).</p>
+        <ul class="home-authors" aria-label="Project authors">
+          <li>Samuel Brabec</li>
+          <li>Ivan Budko</li>
+          <li>Büşra Tarhan</li>
+        </ul>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">

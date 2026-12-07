@@ -327,3 +327,19 @@ output - schematic SVG location map, card layout in info-centre.css, other info 
 
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.
+
+## P1: Home
+**Tools:**
+1. Gemini (Gemini, working in the local repository), Claude
+
+**Key prompts**
+1. Task: increment P1 "Home" from PRD.md §6 (all acceptance criteria).
+Follow the attached Figma screens "1 Home" (desktop, tablet, mobile) section by
+section. Reuse the existing components — do NOT write new card markup:
+renderSightCard (headingLevel 3), renderNewsCard (headingLevel 3),
+renderEventItem (headingLevel 3).
+
+- output: home page
+
+**Changed or rejected by hand:**
+- Output accepted after review, no manual changes.
