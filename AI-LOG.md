@@ -200,3 +200,18 @@ page has no own Figma frame. ...
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 ---
+
+## P5: News list
+**Tools:**
+1. Claude, Gemini
+
+**Key prompts**
+1. Task: increment P5 "News list" from PRD.md §6 (all acceptance criteria).
+Follow the attached Figma screens "2 News" (desktop, tablet, mobile).
+Reuse the existing chips component (src/js/components/chips.js) for the categories
+and follow the same structure as src/js/pages/sights.js. ...
+
+
+**Changed or rejected by hand:**
+- <what was changed and why> / "Output accepted after review, no manual changes."
+---

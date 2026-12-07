@@ -98,7 +98,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
 | P3 | Sight detail | P2 | 1 | planned |
 | P4 | City map | P0, P0-C | 1–2 | planned |
-| P5 | News list (`news-card`) | P0, P0-C | 1 | planned |
+| P5 | News list (`news-card`) | P0, P0-C | 1 | in progress |
 | P6 | Article | P5 | 1 | planned |
 | P7 | Event calendar (`event-item`) | P0, P0-C | 2 | planned |
 | P8 | Event detail + .ics | P7 | 2 | planned |
@@ -178,7 +178,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user leaves and comes back (or opens `map.html?place=<id>`), **then** the selected filters are restored and the place is selected (UC-1 postcondition).
   - **When** a mobile user selects "List", **then** the results list is shown instead of the map, and "Map" switches back.
 
-### P5: News list — status: planned
+### P5: News list — status: in progress
 - **Depends on:** P0, P0-C · **Creates:** `news-card` · **Reuses:** `chips` from P2 (`src/js/components/chips.js`) for the category filter
 - **User story:** As a visitor, I want to browse and filter city news so that I find what is relevant to my trip (flow D, UC-3 A).
 - **Acceptance criteria:**
@@ -187,6 +187,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user types in the search field and submits, **then** articles whose title or excerpt contain the term are listed (UC-3 3a).
   - **When** there are more results than one page, **then** desktop shows numbered pagination and mobile a "Load more" button (UC-3 5a).
   - **When** no article matches, **then** "No articles found" is shown.
+  - **When** the page opens with `?category=<category>` (links in the footer), **then** that category chip is already selected and only its articles are shown.
 
 ### P6: Article — status: planned
 - **Depends on:** P5
@@ -291,3 +292,4 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P2] — Added criterion: sights.html?category=<category> preselects the filter — the footer links (P0) point to these URLs.
 - 2026-12-07 — [P2] — Shared components created in P2: sight-card (reused by P1, P3, P12) and chips (reused by P5) — one implementation instead of copies.
 - 2026-12-07 — [P2] — Category filter uses toggle buttons with aria-pressed (shared chips component) and a live region for the result count — same pattern will be used for news categories (P5).
+- 2026-12-07 — [P5] — Added criterion: news.html?category=<category> preselects the filter — the footer links point to these URLs.

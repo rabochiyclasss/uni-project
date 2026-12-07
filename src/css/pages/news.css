@@ -1,0 +1,161 @@
+/* ==========================================================================
+   News List Page — Search Bar, Responsive 1/2/3 Card Grid & Pagination
+   Mobile-first; breakpoints strictly 768px and 1280px; tokens only.
+   ========================================================================== */
+
+.news-intro__text {
+  max-width: 44rem;
+  color: var(--color-text-muted);
+}
+
+/* Search + category chips toolbar */
+.news-controls {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.news-search {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.news-search__input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.news-search__submit {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+.news-search__submit:hover {
+  text-decoration: underline;
+}
+
+.news-count {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* Featured article wrapper */
+.news-featured {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Article card grid: 1 column mobile, 2 tablet, 3 desktop */
+.news-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+/* Pagination area (mobile "Load more" & desktop numbered pagination) */
+.news-pagination {
+  display: flex;
+  justify-content: center;
+  padding-top: var(--space-2);
+}
+
+.news-load-more {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-3) var(--space-5);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.news-load-more:hover {
+  background-color: var(--color-surface);
+}
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+}
+
+.pagination__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+}
+
+.pagination__btn:hover:not(:disabled) {
+  background-color: var(--color-surface);
+}
+
+.pagination__btn[aria-current="page"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+.pagination__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Tablet breakpoint (768px): 2-column grid */
+@media (min-width: 768px) {
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* Desktop breakpoint (1280px): inline controls row + 3-column grid */
+@media (min-width: 1280px) {
+  .news-controls {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .news-search {
+    flex: 0 1 22rem;
+    flex-wrap: nowrap;
+  }
+
+  .news-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
