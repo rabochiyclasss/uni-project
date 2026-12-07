@@ -200,3 +200,29 @@ page has no own Figma frame. ...
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 ---
+
+## P11: Getting here
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Task: increment P11 from PRD.md Section 6. Implement exactly its acceptance
+criteria, nothing more.
+- Write only inside <main> of src/getting-here.html and in the new file
+  src/css/pages/getting-here.css (link it in the page). No page JS is needed.
+- Use only tokens from src/css/tokens.css; mobile-first; breakpoints
+  min-width 768px and 1280px; Flexbox/Grid; no horizontal scroll at 320 px.
+- Semantic HTML first; ARIA only where native HTML is not enough.
+- The IDOS link opens in a new tab with rel="noopener" and visually hidden
+  "(opens in a new tab)" text (DoD A24).
+- Write the Train, Bus and Car texts in your own words and cite the sources in
+  design/ASSETS.md.
+- Must pass the W3C HTML and CSS validators with 0 errors.
+Layout reference: components of the wireframed pages (headings, text blocks and
+buttons like Sight detail), PRD Section 7, 2026-12-06.
+After the code, list each acceptance criterion and explain how the code meets it.
+
+output - page content in <main>, getting-here.css, PRD §6/§7, EVALUATION rows, ASSETS sources
+
+**Changed or rejected by hand:**
+- Output accepted after review, no manual changes.

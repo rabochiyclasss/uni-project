@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/pages/getting-here.css">
 
   <script type="module" src="js/main.js"></script>
 </head>
@@ -126,9 +127,67 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
+    <div class="container section getting-here">
       <h1>Getting here</h1>
-      <!-- content in P11 -->
+      <p class="getting-here__intro">
+        Karlovy Vary lies in the west of the Czech Republic, about 125&nbsp;km from Prague.
+        You can reach it by train, by bus or by car. Below you find the basics for each option,
+        so you can plan your journey even without checking a timetable first.
+      </p>
+
+      <!-- IDOS hand-off (AC2): opens the national timetable search in a new tab -->
+      <section class="getting-here__timetables" aria-labelledby="timetables-title">
+        <h2 id="timetables-title">Timetables and tickets</h2>
+        <p>
+          IDOS is the official Czech search for train, bus and city transport connections.
+          Enter your starting point and "Karlovy Vary" to see exact departures and prices.
+        </p>
+        <a class="getting-here__button" href="https://idos.cz" target="_blank" rel="noopener">
+          Train and bus timetables
+          <span class="getting-here__external">(IDOS, external site)</span>
+          <span aria-hidden="true">↗</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </section>
+
+      <!-- Static travel information (AC1 + AC3): works even when IDOS is unavailable -->
+      <div class="getting-here__options">
+        <section class="getting-here__card" aria-labelledby="train-title">
+          <h2 id="train-title">Train</h2>
+          <dl class="getting-here__facts">
+            <dt>Where you arrive</dt>
+            <dd>Karlovy Vary main station (hlavní nádraží), on the hill north of the river Ohře.</dd>
+            <dt>From Prague</dt>
+            <dd>About 3 to 4 hours. The railway takes a long way round, so the bus is usually faster.</dd>
+            <dt>Good to know</dt>
+            <dd>The train is a good choice if you come from western Bohemia or Germany, for example via Cheb. City buses run from the station down to the centre.</dd>
+          </dl>
+        </section>
+
+        <section class="getting-here__card" aria-labelledby="bus-title">
+          <h2 id="bus-title">Bus</h2>
+          <dl class="getting-here__facts">
+            <dt>Where you arrive</dt>
+            <dd>Karlovy Vary bus terminal at Dolní nádraží, close to the city centre.</dd>
+            <dt>From Prague</dt>
+            <dd>About 2 hours 15 minutes. Express coaches leave several times a day, most of them from Florenc bus station.</dd>
+            <dt>Good to know</dt>
+            <dd>From the terminal you can walk to the spa area in about 10 minutes. Book a seat in advance at weekends and in the festival season.</dd>
+          </dl>
+        </section>
+
+        <section class="getting-here__card" aria-labelledby="car-title">
+          <h2 id="car-title">Car</h2>
+          <dl class="getting-here__facts">
+            <dt>Route</dt>
+            <dd>From Prague take the D6 motorway (E48) west. The drive takes about 1.5 to 2 hours.</dd>
+            <dt>Spa zone</dt>
+            <dd>The spa centre is closed to private cars. Hotel guests may drive in once on arrival and departure to unload luggage and must carry their booking confirmation.</dd>
+            <dt>Parking</dt>
+            <dd>Leave your car in a paid car park or parking zone around the centre and walk in. Zone parking can be paid with the EasyPark mobile app.</dd>
+          </dl>
+        </section>
+      </div>
     </div>
   </main>
 

@@ -24,6 +24,9 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P2-AC2 | Category filter shows only matching sights, count announced | met | [src/js/pages/sights.js](src/js/pages/sights.js), [src/js/components/chips.js](src/js/components/chips.js) — select "Museums": 2 cards, "Showing 2 of 8 sights"; screen-reader note in [evidence/a11y/p2-manual.md](evidence/a11y/p2-manual.md) |
 | P2-AC3 | Empty data → "No sights to show" | met | [src/js/pages/sights.js](src/js/pages/sights.js) — replace src/data/sights.json with {"items": []}: message is shown |
 | P2-AC4 | ?category= from the footer links preselects the filter | met | [src/js/pages/sights.js](src/js/pages/sights.js) — click "Museums" in the footer: chip "Museums" is selected |
+| P11-AC1 | "Plan your trip" opens getting-here.html with Train, Bus and Car sections | met | [src/getting-here.html](src/getting-here.html) — click "Plan your trip" in the header: three cards with the headings Train, Bus and Car are shown |
+| P11-AC2 | "Train and bus timetables" opens IDOS in a new tab and says it is an external site | met | [src/getting-here.html](src/getting-here.html) — the link has `target="_blank" rel="noopener"`, visible "(IDOS, external site) ↗" and hidden "(opens in a new tab)"; clicking it opens idos.cz in a new tab |
+| P11-AC3 | Without IDOS the page still covers all three options | met | [src/getting-here.html](src/getting-here.html) — the cards are static HTML; with idos.cz blocked in DevTools (or offline) all three options still show where you arrive, travel time and tips |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |

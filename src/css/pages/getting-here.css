@@ -1,0 +1,115 @@
+/* ==========================================================================
+   P11 Getting here — page styles
+   Mobile-first; colours, sizes and spacing only through tokens (DoD A13).
+   Built from existing components: headings, text blocks, primary button.
+   ========================================================================== */
+
+/* Vertical rhythm between the page blocks */
+.getting-here {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* Readable line length for running text */
+.getting-here__intro,
+.getting-here__timetables p {
+  max-width: 65ch;
+}
+
+.getting-here__intro {
+  font-size: var(--fs-lg);
+}
+
+/* Timetable call-out: tinted box with the IDOS hand-off button */
+.getting-here__timetables {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+/* Link styled as the primary button from DESIGN.md (min. 44 x 44 px) */
+.getting-here__button {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Underline on hover so the state does not rely on colour alone */
+.getting-here__button:hover {
+  text-decoration: underline;
+}
+
+/* Visible "external site" hint, slightly smaller than the label */
+.getting-here__external {
+  font-size: var(--fs-sm);
+  font-weight: 400;
+}
+
+/* Train / Bus / Car cards: one column on mobile and tablet */
+.getting-here__options {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.getting-here__card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+}
+
+.getting-here__card h2 {
+  font-size: var(--fs-xl);
+}
+
+/* Fact list: label (dt) above its value (dd) */
+.getting-here__facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.getting-here__facts dt {
+  font-weight: 700;
+}
+
+.getting-here__facts dd + dt {
+  margin-top: var(--space-3);
+}
+
+/* Tablet */
+@media (min-width: 768px) {
+  .getting-here {
+    gap: var(--space-7);
+  }
+
+  .getting-here__options {
+    gap: var(--space-5);
+  }
+}
+
+/* Desktop: three cards side by side */
+@media (min-width: 1280px) {
+  .getting-here__options {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-6);
+  }
+}
