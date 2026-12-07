@@ -22,8 +22,13 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/breadcrumbs.css">
+  <link rel="stylesheet" href="css/components/accordion.css">
+  <link rel="stylesheet" href="css/pages/info-centre.css">
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/info-centre.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -126,9 +131,22 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>Tourist info centre</h1>
-      <!-- content in P9 -->
+    <div class="container section info-page">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="index.html">Home</a><span class="breadcrumbs__sep" aria-hidden="true">/</span></li>
+          <li><a href="getting-here.html">Plan your trip</a><span class="breadcrumbs__sep" aria-hidden="true">/</span></li>
+          <li><span aria-current="page">Tourist info centre</span></li>
+        </ol>
+      </nav>
+
+      <div class="info-page__intro">
+        <h1>Tourist info centre</h1>
+        <p class="info-page__lead">Maps, event tips, guided walks and help with your trip. Visit us in person, call or send an e-mail.</p>
+      </div>
+
+      <!-- Main centre card, location map and other info points are rendered from info-points.json by js/pages/info-centre.js -->
+      <div id="info-content" class="info-page__content"></div>
     </div>
   </main>
 
