@@ -100,7 +100,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P4 | City map | P0, P0-C | 1–2 | planned |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | done |
 | P6 | Article | P5 | 1 | planned |
-| P7 | Event calendar (`event-item`) | P0, P0-C | 2 | planned |
+| P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
 | P8 | Event detail + .ics | P7 | 2 | planned |
 | P9 | Tourist info centre | P0, P0-C | 2 | planned |
 | P10 | Contact form (on info centre page) | P9 | 2 | planned |
@@ -197,7 +197,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the article is shown, **then** up to 3 related articles of the same category appear below it.
   - **When** the `id` does not exist, **then** "Article not found" with a link back to News is shown.
 
-### P7: Event calendar — status: planned
+### P7: Event calendar — status: done
 - **Depends on:** P0, P0-C · **Creates:** `event-item`
 - **User story:** As a visitor, I want to see events during my stay so that I can plan my evenings (flow E, UC-3 B).
 - **Acceptance criteria:**
@@ -205,6 +205,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user sets a "from" and "to" date (native `<input type="date">`) or picks a category, **then** only events in that range/category are shown.
   - **When** the range contains no events, **then** "No events in the selected dates" with a "Clear filter" button is shown.
   - **When** "to" is earlier than "from", **then** an inline error is shown and the list is not filtered.
+  - **When** the page opens with `?category=<category>` (links in the footer), **then** that category is already selected and only its events are shown.
 
 ### P8: Event detail + add to calendar — status: planned
 - **Depends on:** P7
@@ -295,3 +296,6 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P5] — Added criterion: news.html?category=<category> preselects the filter — the footer links point to these URLs.
 - 2026-12-07 — [P5] — Featured article is shown on top only for "All" without a search term; otherwise it is part of the list — a filtered result should not show an unrelated article first.
 - 2026-12-07 — [P5] — Pagination (≥ 768 px) and "Load more" (< 768 px) switch with matchMedia; one news-card markup, the compact mobile row is CSS only — follows the wireframes without two components.
+- 2026-12-07 — [P7] — Added criterion: events.html?category=<category> preselects the filter — a footer link points to this URL.
+- 2026-12-07 — [P7] — Event calendar built from the Home "Events" block and the "Event Row" component (no own Figma frame); events grouped by month with h2 headings — easier to scan a stay of several days.
+- 2026-12-07 — [P7] — Date filter uses native <input type="date"> (accessible date picker in every browser) — no custom calendar widget.

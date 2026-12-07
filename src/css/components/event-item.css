@@ -1,0 +1,119 @@
+/* ==========================================================================
+   Event Item Component — Horizontal Event Row with Date Badge (tokens only)
+   Whole row is clickable through .event-item__link::after (no JS click handler).
+   ========================================================================== */
+
+.event-item-wrap {
+  min-width: 0;
+}
+
+.event-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.75rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-2);
+  border-bottom: 0.0625rem solid var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+}
+
+.event-item:hover {
+  background-color: var(--color-surface);
+}
+
+/* Rounded square date badge (matches Home Events / Event Row design) */
+.event-item__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 3.75rem;
+  min-height: 3.75rem;
+  padding: var(--space-2);
+  border: 0.09375rem solid var(--color-primary);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  text-align: center;
+}
+
+.event-item__day {
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--color-text);
+}
+
+.event-item__month {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.event-item__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.event-item__title {
+  font-size: var(--fs-base);
+  line-height: 1.3;
+  color: var(--color-text);
+}
+
+/* Stretched link makes the entire row clickable without JavaScript */
+.event-item__link {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.event-item__link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+.event-item__link:hover {
+  text-decoration: underline;
+}
+
+.event-item__meta {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.event-item__arrow {
+  font-size: var(--fs-lg);
+  color: var(--color-text);
+  padding-left: var(--space-1);
+}
+
+/* Tablet breakpoint (768px): fuller date badge and spacing */
+@media (min-width: 768px) {
+  .event-item {
+    grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+    gap: var(--space-4);
+    padding: var(--space-4) var(--space-3);
+  }
+
+  .event-item__badge {
+    width: 4.5rem;
+    min-height: 4.5rem;
+  }
+
+  .event-item__day {
+    font-size: var(--fs-xl);
+  }
+
+  .event-item__title {
+    font-size: var(--fs-lg);
+  }
+}

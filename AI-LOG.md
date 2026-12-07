@@ -215,3 +215,18 @@ and follow the same structure as src/js/pages/sights.js. ...
 **Changed or rejected by hand:**
 - <what was changed and why> / "Output accepted after review, no manual changes."
 ---
+
+## P7: Event calendar
+**Tools:**
+1. Claude, Gemini
+
+**Key prompts**
+1. Task: increment P7 "Event calendar" from PRD.md §6 (all acceptance criteria).
+This page has no own Figma frame: build it from the "Events" block of the Home
+design and the "Event Row" component (screenshots attached). Reuse chips.js for
+categories and follow the structure of src/js/pages/news.js.
+
+
+**Changed or rejected by hand:**
+- <what was changed and why> / "Output accepted after review, no manual changes."
+---
