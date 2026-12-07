@@ -24,6 +24,12 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P2-AC2 | Category filter shows only matching sights, count announced | met | [src/js/pages/sights.js](src/js/pages/sights.js), [src/js/components/chips.js](src/js/components/chips.js) — select "Museums": 2 cards, "Showing 2 of 8 sights"; screen-reader note in [evidence/a11y/p2-manual.md](evidence/a11y/p2-manual.md) |
 | P2-AC3 | Empty data → "No sights to show" | met | [src/js/pages/sights.js](src/js/pages/sights.js) — replace src/data/sights.json with {"items": []}: message is shown |
 | P2-AC4 | ?category= from the footer links preselects the filter | met | [src/js/pages/sights.js](src/js/pages/sights.js) — click "Museums" in the footer: chip "Museums" is selected |
+| P5-AC1 | Featured article and cards, newest first, 6 per page | met | [src/js/pages/news.js](src/js/pages/news.js), [src/js/components/news-card.js](src/js/components/news-card.js) — open news.html: featured on top, 6 cards sorted by date |
+| P5-AC2 | Category chips filter, aria-pressed, count announced | met | [src/js/pages/news.js](src/js/pages/news.js) — select "Festivals": only festival articles, "Showing X of Y articles"; screen-reader note in [evidence/a11y/p5-manual.md](evidence/a11y/p5-manual.md) |
+| P5-AC3 | Search in title and excerpt | met | [src/js/pages/news.js](src/js/pages/news.js) — search a word from any title: only matching articles remain |
+| P5-AC4 | Numbered pagination on desktop, "Load more" on mobile | met | [src/js/pages/news.js](src/js/pages/news.js) — 1440 px: page numbers, current page aria-current; 390 px: "Load more" appends 6 articles |
+| P5-AC5 | No match → "No articles found" | met | [src/js/pages/news.js](src/js/pages/news.js) — search "zzzz": message is shown |
+| P5-AC6 | ?category= from the footer links preselects the filter | met | [src/js/pages/news.js](src/js/pages/news.js) — click "City news" in the footer: chip "City" is selected |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |
