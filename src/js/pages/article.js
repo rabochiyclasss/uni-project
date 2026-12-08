@@ -96,10 +96,17 @@ function renderArticle(container, article, allArticles) {
   time.dateTime = article.date;
   meta.replaceChildren(time, ' · ', category);
 
-  const content = el('div', 'article-detail__body');
-  article.body.forEach((paragraph) => content.append(el('p', '', paragraph)));
 
-  container.append(createHeroImage(article), content);
+  const card = el('article', 'article-detail__card');
+  const content = el('div', 'article-detail__body');
+
+  article.body.forEach((paragraph) => {
+    content.append(el('p', '', paragraph));
+  });
+
+  card.append(createHeroImage(article), content);
+  container.append(card);
+
   renderRelated(container, article, allArticles);
 }
 
