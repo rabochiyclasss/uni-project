@@ -18,12 +18,20 @@
   font-size: var(--fs-sm);
 }
 
+.article-detail__card {
+  width: 100%;
+  overflow: hidden;
+  background-color: var(--color-bg);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
 .article-detail__img {
   display: block;
   width: 100%;
   aspect-ratio: 3 / 2;
   object-fit: cover;
-  border: 0.0625rem solid var(--color-border);
+  border: 0;
   background-color: var(--color-surface-alt);
 }
 
@@ -31,9 +39,21 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
-  max-width: 75ch;
+  padding: var(--space-4);
   font-size: var(--fs-lg);
   line-height: 1.7;
+}
+
+@media (min-width: 768px) {
+  .article-detail__body {
+    padding: var(--space-5);
+  }
+}
+
+@media (min-width: 1280px) {
+  .article-detail__body {
+    padding: var(--space-6);
+  }
 }
 
 .article-detail__not-found {
