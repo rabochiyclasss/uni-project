@@ -327,3 +327,4 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P1] — Authors are listed in an "About this project" section above the footer of the home page — required by J2; the wireframe had no place for it.
 - 2026-12-07 — [P1] — Key numbers on the home page are static HTML, not JSON — they are fixed facts about the city, not content that changes; source cited in design/ASSETS.md.
 - 2026-12-07 — [P1] — Each data section of the home page (sights, news, travel tips, events) loads with its own loadInto() call — if one data file fails, only that section shows an error (P1 criterion 3).
+- 2026-12-08 — [P0 fix] — External hand-off URLs (Google Maps directions) moved to config.js (EXTERNAL.directions) — the URL was repeated in several pages; switching the provider next semester must not require changing the pages (H3).

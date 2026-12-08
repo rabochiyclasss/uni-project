@@ -1,3 +1,4 @@
+import { EXTERNAL } from '../config.js';
 import { loadInto } from '../ui-states.js';
 import { renderAccordion } from '../components/accordion.js';
 import { renderSightCard } from '../components/sight-card.js';
@@ -111,7 +112,7 @@ function createActions(sight) {
   const directions = link(
     'sight-button sight-button--primary',
     'Get directions',
-    `https://www.google.com/maps/dir/?api=1&destination=${sight.lat},${sight.lng}`,
+    EXTERNAL.directions(sight.lat, sight.lng),
   );
   directions.target = '_blank';
   directions.rel = 'noopener';

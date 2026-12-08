@@ -1,3 +1,4 @@
+import { EXTERNAL } from '../config.js';
 import { loadInto } from '../ui-states.js';
 import { renderAccordion } from '../components/accordion.js';
 
@@ -45,7 +46,7 @@ function telHref(phone) {
 // Google Maps "Get directions" link in a new tab: visible ↗ and hidden "(opens in a new tab)" (DoD A24).
 function createDirections(point, className) {
   const node = link(className, 'Get directions',
-    `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`);
+    EXTERNAL.directions(point.lat, point.lng));
   node.target = '_blank';
   node.rel = 'noopener';
   const arrow = el('span', 'info-arrow', '↗');

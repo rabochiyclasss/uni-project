@@ -25,3 +25,8 @@ export const USE_MOCK = true;
 export const MOCK_FAIL = false;
 export const MOCK_DELAY_MS = 600;
 export const REQUEST_TIMEOUT_MS = 8000;
+
+// External services (hand-off links, not data APIs). Change here to switch provider.
+export const EXTERNAL = {
+  directions: (lat, lng) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
+};
