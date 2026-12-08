@@ -20,6 +20,7 @@ A modern, accessible and responsive front-end that supports tourism in Karlovy V
 | **No third-party UI libraries** | Nothing external to audit for accessibility (B4). Components (accordion, disclosure menu, filter chips, bottom sheet) follow the ARIA Authoring Practices Guide. |
 | **Header, utility bar and footer as static HTML in every page** | Present in the HTML response → no layout shift (CLS ≤ 0.1) and crawlable navigation. Only the P0 owner changes them, then propagates to all pages in one PR. |
 | **One data module `js/api.js` + one config `js/config.js`** | All endpoints in one file; switching to a real backend means editing `config.js` only (H1, H3). |
+| **External hand-off links in `config.js` too** (`EXTERNAL.directions(lat, lng)` for Google Maps directions) | Pages never contain third-party URLs; switching the provider next semester (e.g. Mapy.cz) changes only `config.js` (H3). |
 | **Detail pages as templates with `?id=`** (`sight.html`, `article.html`, `event.html`) | Content comes from JSON (H1); JS sets a unique `document.title`, meta description and canonical for each item (I1–I2). Next semester the backend can render them server-side. |
 | **City map = own static SVG base map + pins positioned from lat/lng** | No map library or external tiles → no third-party JS, full keyboard/screen-reader control, fast LCP. Turn-by-turn routing is handed over to Google Maps via its public URL scheme (no API key). A map provider can be plugged in next semester through `config.js`. |
 | **Local HTTP server: `python3 -m http.server 8000` in `src/`** | `fetch()` does not work over `file://`, and testing via `file://` is not allowed (G1). Python is preinstalled on macOS/Linux; Windows: `py -m http.server 8000`. |
@@ -162,7 +163,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 - **Acceptance criteria:**
   - **When** `sight.html?id=<id>` opens, **then** breadcrumbs, name, image and the key facts (Entry, Opening hours, Springs, Accessibility) are shown, and `document.title` and meta description contain the sight's name.
   - **When** the user activates a section heading (History, Springs, How to get there, Tips for visitors, Best time to visit, Accessibility), **then** the panel expands/collapses with `aria-expanded` updated (accordion from P0).
-  - **When** the user selects "Get directions", **then** Google Maps opens in a new tab with the sight as destination (`https://www.google.com/maps/dir/?api=1&destination=<lat>,<lng>`), and the link says it opens an external site.
+  - **When** the user selects "Get directions", **then** Google Maps opens in a new tab with the sight as destination ((URL built with `EXTERNAL.directions(lat, lng)` from `config.js`)), and the link says it opens an external site.
   - **When** the user selects "Show on city map", **then** `map.html?place=<id>` opens with that place selected.
   - **When** the `id` does not exist, **then** a "Sight not found" message with a link back to the Sights list is shown.
 
@@ -177,6 +178,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user selects the locate-me control and allows geolocation, **then** distances are recalculated from the user's position; if permission is denied, a message is shown and distances are measured from the city centre (UC-1 2a).
   - **When** the user leaves and comes back (or opens `map.html?place=<id>`), **then** the selected filters are restored and the place is selected (UC-1 postcondition).
   - **When** a mobile user selects "List", **then** the results list is shown instead of the map, and "Map" switches back.
+  - **Note:** "Get directions" uses `EXTERNAL.directions(lat, lng)` from `config.js` (PRD §3.1) — no Google Maps URL in the page code.
 
 ### P5: News list — status: done
 - **Depends on:** P0, P0-C · **Creates:** `news-card` · **Reuses:** `chips` from P2 (`src/js/components/chips.js`) for the category filter
@@ -214,6 +216,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** `event.html?id=<id>` opens, **then** date and time, venue, description, image and a static location map with "Get directions" are shown.
   - **When** the user selects "Add event to my calendar", **then** a valid iCalendar file (RFC 5545) `<event-id>.ics` is generated in the browser and downloaded, and it imports correctly into Google Calendar and Apple Calendar.
   - **When** the download fails, **then** an error message is shown and the page stays open so the user can try again (UC-3 9a).
+  - **Note:** "Get directions" uses `EXTERNAL.directions(lat, lng)` from `config.js` (PRD §3.1) — no Google Maps URL in the page code.
 
 ### P9: Tourist info centre — status: done
 - **Depends on:** P0, P0-C · **Reuses:** `accordion` and `breadcrumbs` from P3 · **Layout:** Figma "Tourist info centre" (390 / 768 / 1440)
@@ -327,4 +330,4 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P1] — Authors are listed in an "About this project" section above the footer of the home page — required by J2; the wireframe had no place for it.
 - 2026-12-07 — [P1] — Key numbers on the home page are static HTML, not JSON — they are fixed facts about the city, not content that changes; source cited in design/ASSETS.md.
 - 2026-12-07 — [P1] — Each data section of the home page (sights, news, travel tips, events) loads with its own loadInto() call — if one data file fails, only that section shows an error (P1 criterion 3).
-- 2026-12-08 — [P0 fix] — External hand-off URLs (Google Maps directions) moved to config.js (EXTERNAL.directions) — the URL was repeated in several pages; switching the provider next semester must not require changing the pages (H3).
+- 2026-12-08 — [P0 fix] — External hand-off URLs (Google Maps directions) moved to config.js (EXTERNAL.directions); P3 and P9 updated, P4 and P8 use it — the URL was repeated in several pages; switching the provider next semester must not require changing the pages (H3).
