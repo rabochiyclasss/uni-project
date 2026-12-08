@@ -100,7 +100,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P3 | Sight detail | P2 | 1 | done |
 | P4 | City map | P0, P0-C | 1–2 | done |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | done |
-| P6 | Article | P5 | 1 | planned |
+| P6 | Article | P5 | 1 | in progress |
 | P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
 | P8 | Event detail + .ics | P7 | 2 | planned |
 | P9 | Tourist info centre | P0, P0-C | 2 | done |
@@ -191,7 +191,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** no article matches, **then** "No articles found" is shown.
   - **When** the page opens with `?category=<category>` (links in the footer), **then** that category chip is already selected and only its articles are shown.
 
-### P6: Article — status: planned
+### P6: Article — status: in progress
 - **Depends on:** P5
 - **User story:** As a visitor, I want to read the full article so that I get all details (flow D).
 - **Acceptance criteria:**

@@ -24,10 +24,16 @@
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/components/display-settings.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/breadcrumbs.css">
+  <link rel="stylesheet" href="css/components/news-card.css">
+  <link rel="stylesheet" href="css/pages/article.css">
+
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/article.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -136,11 +142,31 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>Article</h1>
-      <!-- content in P6 -->
+  <div class="container section article-detail">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumbs">
+        <li>
+          <a href="index.html">Home</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+        </li>
+        <li>
+          <a href="news.html">News</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+        </li>
+        <li>
+          <span id="article-crumb" aria-current="page">Article</span>
+        </li>
+      </ol>
+    </nav>
+
+    <div class="article-detail__intro">
+      <h1 id="article-title">Article</h1>
+      <p id="article-meta" class="article-detail__meta"></p>
     </div>
-  </main>
+
+    <div id="article-content" class="article-detail__content"></div>
+  </div>
+</main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
