@@ -436,7 +436,27 @@ src/css/pages/map.css and a reusable src/js/components/city-map.js (comment at t
 top: what it does + usage example; it may later be reused for small location maps).
 Link the new CSS in <head> and load map.js the same way as other pages do.
 
-output - 
+2. Part B of 4 — filters, search and results list. Follow the "5 City Map" designs.
+Add to map.html / map.js (and map.css):
+a. Category filters: <fieldset> with <legend>Show on map</legend> and one labelled
+   checkbox per category — Colonnades & springs, Parking, Viewpoints, Tourist
+   information, Museums — with the number of places next to each label. All checked
+   by default.
+b. A labelled search input "Search places" (filters by name, case- and
+   diacritics-insensitive: normalize("NFD") and remove combining marks).
+c. A results list (<ul>): name, category label and distance ("350 m", "1.2 km"),
+   haversine distance from MAP.centre in config.js, sorted by distance; each item is a
+   <button type="button"> that calls the same onSelect as the pin (selection only for
+   now — the place card comes in part C).
+d. Pins and list always show exactly the same filtered set (re-render the pins with
+   renderCityMap when filters change).
+e. Result count in a live region (aria-live="polite"), e.g. "Showing 12 of 20 places".
+f. Nothing matches → "No places found" with a "Reset filters" button that checks all
+   categories, clears the search and moves focus to the search input (UC-1 4a).
+g. On load read ?category=<category> (one value; used by the Tourist info centre page:
+   map.html?category=tourist-info) → only that checkbox checked. Keep the current
+   filters in the URL with history.replaceState (no reload).
+Rules as in part A; every function ≤ 40 lines.
 
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.

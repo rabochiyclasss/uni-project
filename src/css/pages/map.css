@@ -1,5 +1,5 @@
 /* ==========================================================================
-   City Map Page — Base Map Frame, Category Pins, Legend & Attribution
+   City Map Page — Filters Sidebar, Results List, Base Map Frame & Pins
    Mobile-first; breakpoints strictly 768px and 1280px; tokens only.
    ========================================================================== */
 
@@ -8,23 +8,151 @@
   color: var(--color-text-muted);
 }
 
-/* Pin category legend */
-.map-legend {
-  list-style: none;
-  margin: 0;
-  padding: 0;
+/* Mobile-first split: sidebar stacked with map; side by side from 1280px */
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  align-items: start;
+}
+
+.map-sidebar {
+  min-width: 0;
+}
+
+.map-stage {
+  min-width: 0;
+}
+
+/* Search input */
+.map-search {
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.map-search__label {
   font-size: var(--fs-sm);
+  font-weight: 600;
   color: var(--color-text);
 }
 
-.map-legend__item {
-  display: inline-flex;
+.map-search__input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Category checkbox fieldset */
+.map-categories {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.map-categories__legend {
+  padding: 0 var(--space-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.map-categories__list {
+  display: flex;
+  flex-direction: column;
+}
+
+.map-category {
+  display: flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 2.75rem;
+  cursor: pointer;
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+}
+
+.map-category__input {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.map-category__name {
+  flex: 1;
+  min-width: 0;
+}
+
+.map-category__count {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.map-count {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+/* Results list */
+.map-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  overflow: hidden;
+}
+
+.map-results__item + .map-results__item {
+  border-top: 0.0625rem solid var(--color-surface-alt);
+}
+
+.map-result-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  text-align: left;
+}
+
+.map-result-btn:hover {
+  background-color: var(--color-surface);
+}
+
+.map-result-btn[aria-pressed="true"] {
+  background-color: var(--color-surface-alt);
+  box-shadow: inset 0.25rem 0 0 var(--color-primary);
+}
+
+.map-result-btn__name {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.map-result-btn__meta {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
 }
 
 /* Scrollable viewport wrapper prevents page overflow at 320px / 125% text */
@@ -192,8 +320,18 @@
   }
 }
 
-/* Desktop breakpoint (1280px): larger marker glyphs on wide canvas */
+/* Desktop breakpoint (1280px): sidebar left + map right (Figma Desktop 5 City Map) */
 @media (min-width: 1280px) {
+  .map-layout {
+    grid-template-columns: 21rem minmax(0, 1fr);
+    gap: var(--space-6);
+  }
+
+  .map-results {
+    max-height: 26rem;
+    overflow-y: auto;
+  }
+
   .city-map__marker {
     width: 2rem;
     height: 2rem;

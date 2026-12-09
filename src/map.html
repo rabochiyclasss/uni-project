@@ -141,35 +141,71 @@
     <div class="container section stack">
       <div class="map-intro stack stack--sm">
         <h1>City map</h1>
-        <p class="map-intro__text">Explore mineral springs, colonnades, museums, viewpoints, parking garages, and tourist information points across central Karlovy Vary. Select any pin to highlight it.</p>
+        <p class="map-intro__text">Explore mineral springs, colonnades, museums, viewpoints, parking garages, and tourist information points across central Karlovy Vary.</p>
       </div>
-
-      <ul class="map-legend" aria-label="Map pin legend">
-        <li class="map-legend__item">
-          <span class="city-map__marker city-map__marker--legend" data-category="colonnades-springs" aria-hidden="true">S</span>
-          <span>Colonnades &amp; springs</span>
-        </li>
-        <li class="map-legend__item">
-          <span class="city-map__marker city-map__marker--legend" data-category="parking" aria-hidden="true">P</span>
-          <span>Parking</span>
-        </li>
-        <li class="map-legend__item">
-          <span class="city-map__marker city-map__marker--legend" data-category="viewpoints" aria-hidden="true">V</span>
-          <span>Viewpoints</span>
-        </li>
-        <li class="map-legend__item">
-          <span class="city-map__marker city-map__marker--legend" data-category="tourist-info" aria-hidden="true">i</span>
-          <span>Tourist information</span>
-        </li>
-        <li class="map-legend__item">
-          <span class="city-map__marker city-map__marker--legend" data-category="museums" aria-hidden="true">M</span>
-          <span>Museums</span>
-        </li>
-      </ul>
 
       <p id="map-selection-status" class="visually-hidden" aria-live="polite"></p>
 
-      <div id="city-map" class="map-stage"></div>
+      <div class="map-layout">
+        <aside class="map-sidebar stack" aria-label="Map filters and places">
+          <div class="map-search">
+            <label class="map-search__label" for="map-search">Search places</label>
+            <input
+              id="map-search"
+              class="map-search__input"
+              type="search"
+              placeholder="Search places…"
+              autocomplete="off"
+            >
+          </div>
+
+          <fieldset class="map-categories">
+            <legend class="map-categories__legend">Show on map</legend>
+            <div class="map-categories__list">
+              <label class="map-category">
+                <input class="map-category__input" type="checkbox" name="category" value="colonnades-springs" checked>
+                <span class="city-map__marker city-map__marker--legend" data-category="colonnades-springs" aria-hidden="true">S</span>
+                <span class="map-category__name">Colonnades &amp; springs</span>
+                <span class="map-category__count" data-count-for="colonnades-springs">0</span>
+              </label>
+
+              <label class="map-category">
+                <input class="map-category__input" type="checkbox" name="category" value="parking" checked>
+                <span class="city-map__marker city-map__marker--legend" data-category="parking" aria-hidden="true">P</span>
+                <span class="map-category__name">Parking</span>
+                <span class="map-category__count" data-count-for="parking">0</span>
+              </label>
+
+              <label class="map-category">
+                <input class="map-category__input" type="checkbox" name="category" value="viewpoints" checked>
+                <span class="city-map__marker city-map__marker--legend" data-category="viewpoints" aria-hidden="true">V</span>
+                <span class="map-category__name">Viewpoints</span>
+                <span class="map-category__count" data-count-for="viewpoints">0</span>
+              </label>
+
+              <label class="map-category">
+                <input class="map-category__input" type="checkbox" name="category" value="tourist-info" checked>
+                <span class="city-map__marker city-map__marker--legend" data-category="tourist-info" aria-hidden="true">i</span>
+                <span class="map-category__name">Tourist information</span>
+                <span class="map-category__count" data-count-for="tourist-info">0</span>
+              </label>
+
+              <label class="map-category">
+                <input class="map-category__input" type="checkbox" name="category" value="museums" checked>
+                <span class="city-map__marker city-map__marker--legend" data-category="museums" aria-hidden="true">M</span>
+                <span class="map-category__name">Museums</span>
+                <span class="map-category__count" data-count-for="museums">0</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <p id="map-count" class="map-count" aria-live="polite"></p>
+
+          <div id="map-results" class="map-results-wrap"></div>
+        </aside>
+
+        <div id="city-map" class="map-stage"></div>
+      </div>
     </div>
   </main>
 
