@@ -3,7 +3,8 @@
    Used in the utility bar of every page and on accessibility.html.
    js/components/display-settings.js sets data-text-size and data-contrast
    on <html>; the colours of the high-contrast mode are in tokens.css.
-   Tokens only (DoD A13); buttons follow the chip style from DESIGN.md §5.
+   Tokens only (DoD A13); buttons on the page follow the chip style from DESIGN.md §5,
+   in the utility bar the plain text style of the Figma "Final design" header.
    ========================================================================== */
 
 /* Text size: every size in the site is in rem, so the root size scales all text */
@@ -63,3 +64,44 @@ html[data-contrast="high"] {
   color: var(--color-on-primary);
 }
 
+/* Half-filled circle icon of the contrast toggle (decorative, aria-hidden) */
+.display-settings__icon {
+  flex-shrink: 0;
+  width: 1em;
+  height: 1em;
+  margin-right: var(--space-1);
+}
+
+/* Utility bar (Figma "Final design"): plain text buttons in the muted bar colour.
+   The chosen option is shown by bold, underline and darker text, not by colour alone. */
+.utility-bar .display-settings {
+  gap: var(--space-3);
+}
+
+.utility-bar .display-settings__group {
+  gap: 0;
+}
+
+.utility-bar .display-settings__btn {
+  min-width: 1.75rem;
+  padding: var(--space-1);
+  border-color: transparent;
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+.utility-bar .display-settings__btn:hover {
+  background-color: transparent;
+  color: var(--color-text);
+}
+
+.utility-bar .display-settings__btn[aria-pressed="true"] {
+  background-color: transparent;
+  color: var(--color-text);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 0.125rem;
+  text-underline-offset: 0.25rem;
+}
