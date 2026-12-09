@@ -4,6 +4,14 @@ import { renderCityMap, CATEGORY_META } from '../components/city-map.js';
 
 const ALL_CATEGORIES = Object.keys(CATEGORY_META);
 const EARTH_RADIUS_M = 6371000;
+const ZOOM_LEVELS = [1, 1.5, 2];
+const GEO_OPTIONS = { enableHighAccuracy: false, timeout: 8000, maximumAge: 60000 };
+
+// Check whether a lat/lng coordinate lies within the configured map bounds.
+function isInsideBounds(lat, lng, bounds) {
+  return lat >= bounds.south && lat <= bounds.north
+    && lng >= bounds.west && lng <= bounds.east;
+}
 
 // Normalise text for case- and diacritics-insensitive name matching.
 function normalizeText(value) {
@@ -294,12 +302,19 @@ function setNotice(noticeEl, message) {
 // Collect DOM elements used by the City map page.
 function getMapElements() {
   return {
+    mapLayout: document.getElementById('map-layout'),
     mapStage: document.getElementById('map-stage'),
     mapContainer: document.getElementById('city-map'),
     placeCard: document.getElementById('place-card'),
     resultsContainer: document.getElementById('map-results'),
     searchInput: document.getElementById('map-search'),
     checkboxes: Array.from(document.querySelectorAll('.map-category__input')),
+    viewButtons: Array.from(document.querySelectorAll('.map-view-toggle__btn')),
+    locateBtn: document.getElementById('map-locate'),
+    locationStatus: document.getElementById('map-location-status'),
+    zoomInBtn: document.getElementById('map-zoom-in'),
+    zoomOutBtn: document.getElementById('map-zoom-out'),
+    zoomLabel: document.getElementById('map-zoom-label'),
     countEl: document.getElementById('map-count'),
     noticeEl: document.getElementById('map-notice'),
     statusEl: document.getElementById('map-selection-status'),
@@ -325,8 +340,88 @@ function renderFilteredMap(state, els, onSelect, onReset) {
   state.mapCtrl = renderCityMap(els.mapContainer, visiblePlaces, {
     onSelect: (place) => onSelect(place, 'pin'),
     selectedId: state.selectedId,
+    userLocation: state.userLocation,
+    zoom: ZOOM_LEVELS[state.zoomIndex],
   });
   renderResultsList(els.resultsContainer, entries, state.selectedId, onSelect, onReset);
+}
+
+// Bind the mobile Map / List toggle buttons (hidden from 768px via CSS).
+function bindViewToggle(els) {
+  els.viewButtons.forEach((btn) => btn.addEventListener('click', () => {
+    const view = btn.dataset.view;
+    if (els.mapLayout) els.mapLayout.dataset.mobileView = view;
+    els.viewButtons.forEach((b) => {
+      b.setAttribute('aria-pressed', String(b.dataset.view === view));
+    });
+  }));
+}
+
+// Bind "+" and "−" zoom controls (1x, 1.5x, 2x) and sync disabled states.
+function bindZoomControls(els, state) {
+  const syncZoom = () => {
+    const level = ZOOM_LEVELS[state.zoomIndex];
+    if (state.mapCtrl) state.mapCtrl.setZoom(level);
+    if (els.zoomLabel) els.zoomLabel.textContent = `${level}×`;
+    if (els.zoomOutBtn) els.zoomOutBtn.disabled = state.zoomIndex === 0;
+    if (els.zoomInBtn) els.zoomInBtn.disabled = state.zoomIndex === ZOOM_LEVELS.length - 1;
+  };
+  if (els.zoomInBtn) {
+    els.zoomInBtn.addEventListener('click', () => {
+      if (state.zoomIndex < ZOOM_LEVELS.length - 1) {
+        state.zoomIndex += 1;
+        syncZoom();
+      }
+    });
+  }
+  if (els.zoomOutBtn) {
+    els.zoomOutBtn.addEventListener('click', () => {
+      if (state.zoomIndex > 0) {
+        state.zoomIndex -= 1;
+        syncZoom();
+      }
+    });
+  }
+  syncZoom();
+}
+
+// Request browser geolocation, recalculate distances when inside bounds, or show fallback note.
+function requestUserLocation(els, state, refresh, refreshCard) {
+  const btn = els.locateBtn;
+  const fallback = 'Your location is not available — distances are measured from the city centre';
+  if (!navigator.geolocation) {
+    els.locationStatus.textContent = fallback;
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Locating…';
+  const finish = () => {
+    btn.disabled = false;
+    btn.textContent = 'Use my location';
+  };
+
+  navigator.geolocation.getCurrentPosition((pos) => {
+    finish();
+    const { latitude: lat, longitude: lng } = pos.coords;
+    if (isInsideBounds(lat, lng, MAP.bounds)) {
+      state.origin = { lat, lng };
+      state.userLocation = { lat, lng };
+      els.locationStatus.textContent = 'Showing distances from your current location.';
+    } else {
+      state.origin = MAP.centre;
+      state.userLocation = null;
+      els.locationStatus.textContent = 'You are outside the map area — distances are measured from the city centre.';
+    }
+    refresh();
+    refreshCard();
+  }, () => {
+    finish();
+    state.origin = MAP.centre;
+    state.userLocation = null;
+    els.locationStatus.textContent = fallback;
+    refresh();
+  }, GEO_OPTIONS);
 }
 
 // Bind category checkboxes, search input, and Escape key listeners.
@@ -382,7 +477,18 @@ function resetAllFilters(state, els, refresh) {
   els.searchInput.focus();
 }
 
-// Initialise the City map page (Part C: filters, search, results, and place card).
+// Select a place from a pin or list button, sync URL and UI, and open its card.
+function selectPlace(state, els, place, source, onClose, moveFocus = true) {
+  setNotice(els.noticeEl, '');
+  state.selectedId = place.id;
+  state.lastTrigger = { source, id: place.id };
+  if (state.mapCtrl) state.mapCtrl.setSelected(place.id);
+  syncSelectedList(els.resultsContainer, place.id);
+  updateFilterUrl(state.categories, state.query, place.id);
+  openPlaceCard(place, haversineMeters(state.origin, place), els, onClose, moveFocus);
+}
+
+// Initialise the City map page (Part D: filters, card, geolocation, view toggle, zoom).
 function initMapPage() {
   const els = getMapElements();
   if (!els.mapContainer || !els.resultsContainer || !els.placeCard) return;
@@ -390,28 +496,29 @@ function initMapPage() {
   const initial = getInitialParams();
   const state = {
     places: [], categories: initial.categories, query: initial.query,
-    initialPlace: initial.placeId, origin: MAP.centre,
-    selectedId: null, lastTrigger: null, mapCtrl: null,
+    initialPlace: initial.placeId, origin: MAP.centre, userLocation: null,
+    zoomIndex: 0, selectedId: null, lastTrigger: null, mapCtrl: null,
   };
   syncCheckboxes(els.checkboxes, state.categories);
   els.searchInput.value = state.query;
 
   const onClose = () => closePlaceCard(state, els, true);
-  const openSelected = (place, source, moveFocus = true) => {
-    setNotice(els.noticeEl, '');
-    state.selectedId = place.id;
-    state.lastTrigger = { source, id: place.id };
-    if (state.mapCtrl) state.mapCtrl.setSelected(place.id);
-    syncSelectedList(els.resultsContainer, place.id);
-    updateFilterUrl(state.categories, state.query, place.id);
-    openPlaceCard(place, haversineMeters(state.origin, place), els, onClose, moveFocus);
-  };
+  const openSelected = (place, src, moveFocus = true) => selectPlace(state, els, place, src, onClose, moveFocus);
   const refresh = () => {
     if (state.places.length > 0) renderFilteredMap(state, els, openSelected, onReset);
+  };
+  const refreshCard = () => {
+    const active = state.places.find((p) => p.id === state.selectedId);
+    if (active && !els.placeCard.hidden) openPlaceCard(active, haversineMeters(state.origin, active), els, onClose, false);
   };
   const onReset = () => resetAllFilters(state, els, refresh);
 
   bindMapControls(els, state, refresh, onClose);
+  bindViewToggle(els);
+  bindZoomControls(els, state);
+  if (els.locateBtn) {
+    els.locateBtn.addEventListener('click', () => requestUserLocation(els, state, refresh, refreshCard));
+  }
   loadInto(els.mapContainer, 'places', (places) => {
     state.places = places;
     updateCategoryCounts(places);

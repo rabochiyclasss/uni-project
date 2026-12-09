@@ -6,8 +6,11 @@
      import { renderCityMap, toPosition } from '../components/city-map.js';
      const mapCtrl = renderCityMap(containerEl, places, {
        onSelect: (place) => console.log(place.name),
+       userLocation: { lat: 50.223, lng: 12.882 },
+       zoom: 1,
      });
      mapCtrl.setSelected('mill-colonnade');
+     mapCtrl.setZoom(1.5);
    ========================================================================== */
 
 import { MAP } from '../config.js';
@@ -79,6 +82,17 @@ function createPinButton(place, bounds, isSelected) {
   return btn;
 }
 
+// Build a non-focusable decorative "You are here" marker for the user's location.
+function createUserMarker(userLocation, bounds) {
+  const pos = toPosition(userLocation.lat, userLocation.lng, bounds);
+  const dot = document.createElement('span');
+  dot.className = 'city-map__user';
+  dot.style.left = pos.left;
+  dot.style.top = pos.top;
+  dot.setAttribute('aria-hidden', 'true');
+  return dot;
+}
+
 // Sync aria-pressed across all pin buttons so only activeId is pressed.
 function syncPressedPin(buttons, activeId) {
   buttons.forEach((btn) => {
@@ -86,19 +100,35 @@ function syncPressedPin(buttons, activeId) {
   });
 }
 
-// Render the base map, pin buttons, and attribution inside container.
-export function renderCityMap(container, places, options = {}) {
-  const { onSelect, selectedId = null, bounds = MAP.bounds } = options;
+// Apply a zoom scale factor (1, 1.5, 2) by resizing the map frame width.
+function applyZoom(frame, zoom) {
+  frame.style.width = `${Math.round(zoom * 100)}%`;
+}
 
+// Build the focusable scrollable viewport region wrapping the map frame.
+function createMapViewport() {
   const viewport = document.createElement('div');
   viewport.className = 'city-map-viewport';
+  viewport.tabIndex = 0;
+  viewport.setAttribute('role', 'region');
+  viewport.setAttribute('aria-label', 'Interactive city map');
+  return viewport;
+}
 
+// Render the scrollable map region, pins, optional user marker, and attribution.
+export function renderCityMap(container, places, options = {}) {
+  const {
+    onSelect, selectedId = null, bounds = MAP.bounds,
+    userLocation = null, zoom = 1,
+  } = options;
+
+  const viewport = createMapViewport();
   const frame = document.createElement('div');
   frame.className = 'city-map';
+  applyZoom(frame, zoom);
 
   const pinsLayer = document.createElement('div');
   pinsLayer.className = 'city-map__pins';
-
   const buttons = places.map((place) => {
     const btn = createPinButton(place, bounds, place.id === selectedId);
     btn.addEventListener('click', () => {
@@ -108,16 +138,19 @@ export function renderCityMap(container, places, options = {}) {
     return btn;
   });
 
+  pinsLayer.append(...buttons);
+  if (userLocation) pinsLayer.append(createUserMarker(userLocation, bounds));
+
   const attribution = document.createElement('p');
   attribution.className = 'city-map__attribution';
   attribution.textContent = MAP.attribution;
 
-  pinsLayer.append(...buttons);
   frame.append(createBaseMapImage(), pinsLayer, attribution);
   viewport.append(frame);
   container.replaceChildren(viewport);
 
   return {
     setSelected: (placeId) => syncPressedPin(buttons, placeId),
+    setZoom: (nextZoom) => applyZoom(frame, nextZoom),
   };
 }

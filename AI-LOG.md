@@ -477,5 +477,28 @@ selected, its category checkbox checked if it was off, and the card opened.
 Unknown id → a polite message "This place is not on the map" and the normal map.
 Rules as before; respect prefers-reduced-motion for the bottom-sheet animation.
 
+Part D of 4 — location, map/list toggle and zoom. Follow the "5 City Map" designs.
+1. "Use my location" button: navigator.geolocation.getCurrentPosition.
+   - Success and the position is inside MAP.bounds → distances in the list are
+     recalculated from the user's position, the list is re-sorted, and a small
+     "You are here" marker is shown on the map (not focusable, aria-hidden).
+   - Permission denied, error, timeout, or position outside MAP.bounds → a polite
+     message in a live region ("Your location is not available — distances are measured
+     from the city centre" / "You are outside the map area — …"), distances stay from
+     MAP.centre (UC-1 2a).
+   - While waiting, the button shows "Locating…" and is disabled.
+2. Below 768 px: a toggle with two buttons "Map" and "List" (aria-pressed) that shows
+   one view at a time; default "Map". From 768 px both views are visible and the toggle
+   is hidden.
+3. Zoom: buttons "+" and "−" (aria-label "Zoom in" / "Zoom out") with levels 1×, 1.5×,
+   2×, implemented by changing the width of the map image inside a scrollable frame
+   (overflow: auto; the frame is focusable with tabindex="0", role="region" and
+   aria-label "City map, scrollable" so it can be scrolled with the keyboard).
+   Pins keep their % position. "−" is disabled at 1×, "+" at 2×. When zooming, keep the
+   selected place (or the centre) in view.
+4. Respect prefers-reduced-motion for any transitions.
+After all four parts: list every P4 acceptance criterion from PRD.md and how the code
+meets it, and list the new functions in map.js and city-map.js with one sentence each.
+
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.

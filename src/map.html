@@ -147,7 +147,18 @@
       <p id="map-selection-status" class="visually-hidden" aria-live="polite"></p>
       <p id="map-notice" class="state state--empty map-notice" role="status" hidden></p>
 
-      <div class="map-layout">
+      <div class="map-toolbar">
+        <div id="map-view-toggle" class="map-view-toggle" role="group" aria-label="Switch between map and list view">
+          <button type="button" class="map-view-toggle__btn" data-view="map" aria-pressed="true">Map</button>
+          <button type="button" class="map-view-toggle__btn" data-view="list" aria-pressed="false">List</button>
+        </div>
+
+        <button type="button" id="map-locate" class="map-locate-btn">Use my location</button>
+      </div>
+
+      <p id="map-location-status" class="map-location-status" aria-live="polite"></p>
+
+      <div id="map-layout" class="map-layout" data-mobile-view="map">
         <aside class="map-sidebar stack" aria-label="Map filters and places">
           <div class="map-search">
             <label class="map-search__label" for="map-search">Search places</label>
@@ -206,7 +217,14 @@
         </aside>
 
         <div id="map-stage" class="map-stage">
-          <div id="city-map" class="map-canvas"></div>
+          <div class="map-canvas-wrap">
+            <div class="map-zoom" role="group" aria-label="Map zoom controls">
+              <button type="button" id="map-zoom-out" class="map-zoom__btn" aria-label="Zoom out" disabled>−</button>
+              <span id="map-zoom-label" class="map-zoom__label" aria-live="polite">1×</span>
+              <button type="button" id="map-zoom-in" class="map-zoom__btn" aria-label="Zoom in">+</button>
+            </div>
+            <div id="city-map" class="map-canvas"></div>
+          </div>
           <section id="place-card" class="place-card" aria-labelledby="place-card-title" hidden></section>
         </div>
       </div>
