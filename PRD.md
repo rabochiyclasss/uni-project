@@ -106,7 +106,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P9 | Tourist info centre | P0, P0-C | 2 | done |
 | P10 | Contact form (on info centre page) | P9 | 2 | done |
 | P11 | Getting here | P0 | 3 | done |
-| P12 | Site search + results page | P2, P5, P7 | 3 | planned |
+| P12 | Site search + results page | P2, P5, P7 | 3 | done |
 | P13 | Accessibility page, text size, high contrast | P0 | 2 | planned |
 | P14 | Release quality (SEO, performance, a11y, validation) | P1–P13 | 4 | planned |
 
@@ -244,8 +244,8 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user selects "Train and bus timetables", **then** IDOS (https://idos.cz) opens in a new tab and the link says it opens an external site.
   - **When** IDOS is unavailable, **then** the static information on the page still covers all three options (UC-2 4a).
 
-### P12: Site search — status: planned
-- **Depends on:** P2, P5, P7 (cards)
+### P12: Site search — status: done
+- **Depends on:** P2, P5, P7 (cards) · **Reuses:** `sight-card` (P2), `news-card` (P5), `event-item` (P7)
 - **User story:** As a visitor, I want to search the whole site so that I find a sight, article or event quickly.
 - **Acceptance criteria:**
   - **When** the user submits a term in the header or hero search, **then** `search.html?q=<term>` lists matching sights, news and events in three groups with counts, using the shared cards.
@@ -336,3 +336,9 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-09 — [P10] — Validation runs in JS on submit (`novalidate`, `required` kept for screen readers): non-empty name, e-mail shape `x@y.z`, a topic, message ≥ 20 characters after trimming; each error text starts with "Error:" (not colour alone), is added to `aria-describedby` with `aria-invalid="true"`, and after the first attempt a field is re-checked while it is corrected.
 - 2026-12-09 — [P10] — Results use two live regions that exist in the HTML from the start (`role="status"` for success, `role="alert"` for failure) so screen readers announce them; after sending, focus goes back to the submit button if the disabled button lost it.
 - 2026-12-09 — [P10] — Topics are a fixed list in the HTML (Planning my trip, Accommodation, Events and tickets, Guided tours, Accessibility, Something else); the request sends the option value (e.g. `events`) as `topic` (§3.4).
+- 2026-12-09 — [P12] — No Figma frame: the page is built from the News search bar (P5), the Sights and News card grids (P2, P5) and the event rows (P7); own files `js/pages/search.js` and `css/pages/search.css`. Groups in the order of the criterion (Sights, News, Events), each an `h2` with its count, e.g. "Sights (2)", and the shared cards with `h3` titles.
+- 2026-12-09 — [P12] — Each group loads with its own `loadInto()` call — if one data file fails, only that group shows the error with "Try again"; the "No results" message appears only when all three groups loaded with 0 matches, so a failed file is never reported as "no results".
+- 2026-12-09 — [P12] — Matching: the term is a case-insensitive substring of sight name + short text, news title + excerpt (same fields as the P5 search) and event title + venue + description; diacritics are ignored on both sides (`normalize('NFD')`), so "lazne" finds "Lázně III" — visitors often type Czech names without accents.
+- 2026-12-09 — [P12] — Only upcoming events are searched (end not in the past), newest news first and events by date — same rules as the P5 and P7 lists, so search never links to an event the calendar hides.
+- 2026-12-09 — [P12] — The page has its own search form (prefilled with the term) for a new search; terms shorter than 2 characters (after trimming) show "Error: Enter at least 2 characters to search." under it with `aria-invalid` and `aria-describedby`, and nothing is searched — also when the header or hero form sent a short term, because those forms are shared P0/P1 markup and stay unchanged.
+- 2026-12-09 — [P12] — The term is shown in the `h1` and the tab title ("Results for “spa” — Search — Karlovy Vary") with `textContent` only (no HTML injection); one `role="status"` summary ("13 results for “spa”" / "No results for “zzqx”") is announced once after all groups have loaded.

@@ -368,3 +368,29 @@ PRD §6/§7, EVALUATION rows, manual-check list in evidence/a11y/p10-manual.md
 
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.
+
+## P12: Site search
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Task: increment P12 "Site search + results page" from PRD.md Section 6 (GitHub issue #15). Implement
+exactly its acceptance criteria.
+- Write only inside <main> of src/search.html and in the new files src/js/pages/search.js and
+  src/css/pages/search.css. No Figma frame: build it from the components of the wireframed pages
+  (PRD Section 7, 2026-12-06).
+- search.html?q=<term> (from the header and hero search) lists matching sights, news and events in three
+  groups with counts; reuse renderSightCard (P2), renderNewsCard (P5) and renderEventItem (P7), no copies.
+- Term shorter than 2 characters: inline message, no search. Nothing found: "No results for '<term>'"
+  with links to Sights, City map and News.
+- Data only through loadInto() from ui-states.js; tokens only, mobile-first (768 / 1280 px),
+  Flexbox/Grid, functions ≤ 40 lines, 0 errors in the W3C validators.
+After the code, update PRD §6/§7, EVALUATION and AI-LOG and list how each acceptance criterion is met.
+
+output - search.html <main>, js/pages/search.js, css/pages/search.css, PRD §6/§7, EVALUATION rows,
+manual-check list in evidence/a11y/p12-manual.md
+
+**Changed or rejected by hand:**
+- Testing in the browser showed that the results and "No results" blocks stayed visible with the
+  `hidden` attribute, because their `display: flex` overrides it; fixed with a `[hidden] { display: none; }`
+  rule in search.css.
