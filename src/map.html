@@ -137,96 +137,109 @@
     </div>
   </header>
 
-  <main id="main" tabindex="-1">
-    <div class="container section stack">
-      <div class="map-intro stack stack--sm">
-        <h1>City map</h1>
-        <p class="map-intro__text">Explore mineral springs, colonnades, museums, viewpoints, parking garages, and tourist information points across central Karlovy Vary.</p>
-      </div>
-
-      <p id="map-selection-status" class="visually-hidden" aria-live="polite"></p>
-      <p id="map-notice" class="state state--empty map-notice" role="status" hidden></p>
-
-      <div class="map-toolbar">
-        <div id="map-view-toggle" class="map-view-toggle" role="group" aria-label="Switch between map and list view">
-          <button type="button" class="map-view-toggle__btn" data-view="map" aria-pressed="true">Map</button>
-          <button type="button" class="map-view-toggle__btn" data-view="list" aria-pressed="false">List</button>
+  <main id="main" class="map-main" tabindex="-1">
+    <div id="map-layout" class="map-layout" data-mobile-view="map">
+      <aside class="map-sidebar" aria-label="Map filters and places">
+        <div class="map-sidebar__head">
+          <h1 class="map-sidebar__title">City map</h1>
+          <div id="map-view-toggle" class="map-view-toggle" role="group" aria-label="Switch between map and list view">
+            <button type="button" class="map-view-toggle__btn" data-view="map" aria-pressed="true">Map</button>
+            <button type="button" class="map-view-toggle__btn" data-view="list" aria-pressed="false">List</button>
+          </div>
         </div>
 
-        <button type="button" id="map-locate" class="map-locate-btn">Use my location</button>
-      </div>
-
-      <p id="map-location-status" class="map-location-status" aria-live="polite"></p>
-
-      <div id="map-layout" class="map-layout" data-mobile-view="map">
-        <aside class="map-sidebar stack" aria-label="Map filters and places">
-          <div class="map-search">
-            <label class="map-search__label" for="map-search">Search places</label>
-            <input
-              id="map-search"
-              class="map-search__input"
-              type="search"
-              placeholder="Search places…"
-              autocomplete="off"
-            >
-          </div>
-
-          <fieldset class="map-categories">
-            <legend class="map-categories__legend">Show on map</legend>
-            <div class="map-categories__list">
-              <label class="map-category">
-                <input class="map-category__input" type="checkbox" name="category" value="colonnades-springs" checked>
-                <span class="city-map__marker city-map__marker--legend" data-category="colonnades-springs" aria-hidden="true">S</span>
-                <span class="map-category__name">Colonnades &amp; springs</span>
-                <span class="map-category__count" data-count-for="colonnades-springs">0</span>
-              </label>
-
-              <label class="map-category">
-                <input class="map-category__input" type="checkbox" name="category" value="parking" checked>
-                <span class="city-map__marker city-map__marker--legend" data-category="parking" aria-hidden="true">P</span>
-                <span class="map-category__name">Parking</span>
-                <span class="map-category__count" data-count-for="parking">0</span>
-              </label>
-
-              <label class="map-category">
-                <input class="map-category__input" type="checkbox" name="category" value="viewpoints" checked>
-                <span class="city-map__marker city-map__marker--legend" data-category="viewpoints" aria-hidden="true">V</span>
-                <span class="map-category__name">Viewpoints</span>
-                <span class="map-category__count" data-count-for="viewpoints">0</span>
-              </label>
-
-              <label class="map-category">
-                <input class="map-category__input" type="checkbox" name="category" value="tourist-info" checked>
-                <span class="city-map__marker city-map__marker--legend" data-category="tourist-info" aria-hidden="true">i</span>
-                <span class="map-category__name">Tourist information</span>
-                <span class="map-category__count" data-count-for="tourist-info">0</span>
-              </label>
-
-              <label class="map-category">
-                <input class="map-category__input" type="checkbox" name="category" value="museums" checked>
-                <span class="city-map__marker city-map__marker--legend" data-category="museums" aria-hidden="true">M</span>
-                <span class="map-category__name">Museums</span>
-                <span class="map-category__count" data-count-for="museums">0</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <p id="map-count" class="map-count" aria-live="polite"></p>
-
-          <div id="map-results" class="map-results-wrap"></div>
-        </aside>
-
-        <div id="map-stage" class="map-stage">
-          <div class="map-canvas-wrap">
-            <div class="map-zoom" role="group" aria-label="Map zoom controls">
-              <button type="button" id="map-zoom-out" class="map-zoom__btn" aria-label="Zoom out" disabled>−</button>
-              <span id="map-zoom-label" class="map-zoom__label" aria-live="polite">1×</span>
-              <button type="button" id="map-zoom-in" class="map-zoom__btn" aria-label="Zoom in">+</button>
-            </div>
-            <div id="city-map" class="map-canvas"></div>
-          </div>
-          <section id="place-card" class="place-card" aria-labelledby="place-card-title" hidden></section>
+        <div class="map-search">
+          <label class="visually-hidden" for="map-search">Search places</label>
+          <input
+            id="map-search"
+            class="map-search__input"
+            type="search"
+            placeholder="Search places…"
+            autocomplete="off"
+          >
         </div>
+
+        <fieldset class="map-categories">
+          <legend class="map-categories__legend">Show on map</legend>
+          <div class="map-categories__list">
+            <label class="map-category">
+              <input class="map-category__input" type="checkbox" name="category" value="colonnades-springs" checked>
+              <span class="city-map__marker city-map__marker--legend" data-category="colonnades-springs" aria-hidden="true">S</span>
+              <span class="map-category__name">Colonnades &amp; springs</span>
+              <span class="map-category__count" data-count-for="colonnades-springs">0</span>
+            </label>
+
+            <label class="map-category">
+              <input class="map-category__input" type="checkbox" name="category" value="parking" checked>
+              <span class="city-map__marker city-map__marker--legend" data-category="parking" aria-hidden="true">P</span>
+              <span class="map-category__name">Parking</span>
+              <span class="map-category__count" data-count-for="parking">0</span>
+            </label>
+
+            <label class="map-category">
+              <input class="map-category__input" type="checkbox" name="category" value="viewpoints" checked>
+              <span class="city-map__marker city-map__marker--legend" data-category="viewpoints" aria-hidden="true">V</span>
+              <span class="map-category__name">Viewpoints</span>
+              <span class="map-category__count" data-count-for="viewpoints">0</span>
+            </label>
+
+            <label class="map-category">
+              <input class="map-category__input" type="checkbox" name="category" value="tourist-info" checked>
+              <span class="city-map__marker city-map__marker--legend" data-category="tourist-info" aria-hidden="true">i</span>
+              <span class="map-category__name">Tourist information</span>
+              <span class="map-category__count" data-count-for="tourist-info">0</span>
+            </label>
+
+            <label class="map-category">
+              <input class="map-category__input" type="checkbox" name="category" value="museums" checked>
+              <span class="city-map__marker city-map__marker--legend" data-category="museums" aria-hidden="true">M</span>
+              <span class="map-category__name">Museums</span>
+              <span class="map-category__count" data-count-for="museums">0</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <p id="map-selection-status" class="visually-hidden" aria-live="polite"></p>
+        <p id="map-location-status" class="map-location-status" aria-live="polite"></p>
+        <p id="map-notice" class="state state--empty map-notice" role="status" hidden></p>
+
+        <p id="map-count" class="map-count" aria-live="polite"></p>
+
+        <div id="map-results" class="map-results-wrap"></div>
+      </aside>
+
+      <div id="map-stage" class="map-stage">
+        <div class="map-canvas-wrap">
+          <div id="city-map" class="map-canvas"></div>
+
+          <div class="map-controls">
+            <div class="map-zoom-stack" role="group" aria-label="Map zoom controls">
+              <button type="button" id="map-zoom-in" class="map-ctrl-btn" aria-label="Zoom in">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+              <button type="button" id="map-zoom-out" class="map-ctrl-btn" aria-label="Zoom out" disabled>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </button>
+            </div>
+
+            <button type="button" id="map-locate" class="map-ctrl-btn map-ctrl-btn--locate" aria-label="Use my location">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="4"></circle>
+                <line x1="12" y1="2" x2="12" y2="5"></line>
+                <line x1="12" y1="19" x2="12" y2="22"></line>
+                <line x1="2" y1="12" x2="5" y2="12"></line>
+                <line x1="19" y1="12" x2="22" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <section id="place-card" class="place-card" aria-labelledby="place-card-title" hidden></section>
       </div>
     </div>
   </main>

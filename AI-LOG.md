@@ -500,5 +500,36 @@ Part D of 4 — location, map/list toggle and zoom. Follow the "5 City Map" desi
 After all four parts: list every P4 acceptance criterion from PRD.md and how the code
 meets it, and list the new functions in map.js and city-map.js with one sentence each.
 
+
+Part E — fix the layout to match the attached "5 City Map" designs exactly.
+Keep all behaviour from parts A–D; change only layout, placement and markup order.
+
+Desktop (≥ 1280 px) and tablet (follow the tablet design):
+- The map page content is NOT inside the normal page container: full width under the
+  header. Left: a sidebar (about 420 px) with <h1>City map</h1>, the search field,
+  the category filters, the result count and the results list; the list scrolls
+  inside the sidebar (overflow: auto). Right: the map fills ALL remaining width and
+  the full height of the window below the header (height: calc(100dvh - <header
+  height>), use a CSS custom property for the header height, min-height 480px).
+- Remove the intro paragraph.
+- The map must COVER its area without distorting the pins: put the base image and the
+  pins in one inner box; size that box so it covers the map area (box width =
+  max(area width, area height × MAP.width / MAP.height)); the outer frame scrolls
+  (overflow: auto) so the user can pan; on load scroll so MAP.centre is in the middle.
+  Zoom 1× / 1.5× / 2× multiplies this cover size. Recalculate on resize.
+- Map controls ON the map, bottom-right, stacked like the design: "+" and "−" (icon
+  buttons with aria-label "Zoom in" / "Zoom out") and below them a locate button
+  (icon, aria-label "Use my location"). Remove the big "Use my location" button and
+  the "1×" label (announce the zoom level in the existing live region instead).
+  The location message stays in the live region in the sidebar.
+- Place card: an overlay ON the map next to the selected pin, inside the same inner
+  box as the pins (so it moves with zoom and scroll): by default to the right of the
+  pin and vertically centred on it; if it would overflow the right edge of the visible
+  area, show it on the left of the pin; clamp it inside the visible map area. It must
+  not change the map size. Keep focus handling, Close and Esc from part C.
+Mobile (< 768 px): keep the current behaviour (Map / List toggle, bottom sheet), the
+map area is full width and about 70vh high, controls on the map as on desktop.
+Rules as before; every function ≤ 40 lines.
+
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.

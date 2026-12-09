@@ -1,16 +1,14 @@
 /* ==========================================================================
-   City Map Component — Reusable static base map with accessible pin buttons.
-   Positions pins linearly from lat/lng using MAP.bounds in config.js.
+   City Map Component — Reusable static base map with cover sizing & pins.
+   Sizes an inner box to cover its viewport without distorting pin positions.
 
    Usage example (e.g. City map P4, small location maps in P8):
      import { renderCityMap, toPosition } from '../components/city-map.js';
      const mapCtrl = renderCityMap(containerEl, places, {
        onSelect: (place) => console.log(place.name),
-       userLocation: { lat: 50.223, lng: 12.882 },
-       zoom: 1,
      });
-     mapCtrl.setSelected('mill-colonnade');
      mapCtrl.setZoom(1.5);
+     mapCtrl.setPlaces(filteredPlaces, { selectedId, userLocation });
    ========================================================================== */
 
 import { MAP } from '../config.js';
@@ -93,19 +91,7 @@ function createUserMarker(userLocation, bounds) {
   return dot;
 }
 
-// Sync aria-pressed across all pin buttons so only activeId is pressed.
-function syncPressedPin(buttons, activeId) {
-  buttons.forEach((btn) => {
-    btn.setAttribute('aria-pressed', String(btn.dataset.placeId === activeId));
-  });
-}
-
-// Apply a zoom scale factor (1, 1.5, 2) by resizing the map frame width.
-function applyZoom(frame, zoom) {
-  frame.style.width = `${Math.round(zoom * 100)}%`;
-}
-
-// Build the focusable scrollable viewport region wrapping the map frame.
+// Build the focusable scrollable viewport region wrapping the inner map box.
 function createMapViewport() {
   const viewport = document.createElement('div');
   viewport.className = 'city-map-viewport';
@@ -115,42 +101,108 @@ function createMapViewport() {
   return viewport;
 }
 
-// Render the scrollable map region, pins, optional user marker, and attribution.
-export function renderCityMap(container, places, options = {}) {
-  const {
-    onSelect, selectedId = null, bounds = MAP.bounds,
-    userLocation = null, zoom = 1,
-  } = options;
+// Sync aria-pressed across all pin buttons so only activeId is pressed.
+function syncPressedPin(buttons, activeId) {
+  buttons.forEach((btn) => {
+    btn.setAttribute('aria-pressed', String(btn.dataset.placeId === activeId));
+  });
+}
 
-  const viewport = createMapViewport();
-  const frame = document.createElement('div');
-  frame.className = 'city-map';
-  applyZoom(frame, zoom);
+// Size the inner map box to cover its viewport without distorting pin coordinates.
+function sizeCoverFrame(viewport, frame, zoom, preserveCenter) {
+  const areaW = viewport.clientWidth;
+  const areaH = viewport.clientHeight;
+  if (areaW === 0 || areaH === 0) return false;
 
-  const pinsLayer = document.createElement('div');
-  pinsLayer.className = 'city-map__pins';
+  const prevW = frame.offsetWidth || areaW;
+  const prevH = frame.offsetHeight || areaH;
+  const cxRatio = (viewport.scrollLeft + areaW / 2) / prevW;
+  const cyRatio = (viewport.scrollTop + areaH / 2) / prevH;
+
+  const ratio = MAP.width / MAP.height;
+  const boxW = Math.round(Math.max(areaW, areaH * ratio) * zoom);
+  const boxH = Math.round(boxW / ratio);
+  frame.style.width = `${boxW}px`;
+  frame.style.height = `${boxH}px`;
+
+  if (preserveCenter) {
+    viewport.scrollLeft = Math.max(0, Math.round(cxRatio * boxW - areaW / 2));
+    viewport.scrollTop = Math.max(0, Math.round(cyRatio * boxH - areaH / 2));
+  }
+  return true;
+}
+
+// Scroll the viewport so the given lat/lng sits in the centre of the visible area.
+function scrollToCoords(viewport, frame, lat, lng, bounds) {
+  const pos = toPosition(lat, lng, bounds);
+  const targetX = (parseFloat(pos.left) / 100) * frame.offsetWidth;
+  const targetY = (parseFloat(pos.top) / 100) * frame.offsetHeight;
+  viewport.scrollLeft = Math.max(0, Math.round(targetX - viewport.clientWidth / 2));
+  viewport.scrollTop = Math.max(0, Math.round(targetY - viewport.clientHeight / 2));
+}
+
+// Populate the pins layer with place buttons and an optional user location dot.
+function mountPins(pinsLayer, places, opts) {
   const buttons = places.map((place) => {
-    const btn = createPinButton(place, bounds, place.id === selectedId);
+    const btn = createPinButton(place, opts.bounds, place.id === opts.selectedId);
     btn.addEventListener('click', () => {
       syncPressedPin(buttons, place.id);
-      if (typeof onSelect === 'function') onSelect(place);
+      if (typeof opts.onSelect === 'function') opts.onSelect(place);
     });
     return btn;
   });
 
-  pinsLayer.append(...buttons);
-  if (userLocation) pinsLayer.append(createUserMarker(userLocation, bounds));
+  pinsLayer.replaceChildren(...buttons);
+  if (opts.userLocation) {
+    pinsLayer.append(createUserMarker(opts.userLocation, opts.bounds));
+  }
+  return buttons;
+}
 
+// Build the OpenStreetMap attribution element for the map corner.
+function createAttribution() {
   const attribution = document.createElement('p');
   attribution.className = 'city-map__attribution';
   attribution.textContent = MAP.attribution;
+  return attribution;
+}
 
-  frame.append(createBaseMapImage(), pinsLayer, attribution);
+// Render the cover-sized map, pins, and attribution; return a controller API.
+export function renderCityMap(container, places, options = {}) {
+  const bounds = options.bounds || MAP.bounds;
+  let zoom = options.zoom || 1;
+  let onSelect = options.onSelect;
+  const viewport = createMapViewport();
+  const frame = document.createElement('div');
+  frame.className = 'city-map';
+  const pinsLayer = document.createElement('div');
+  pinsLayer.className = 'city-map__pins';
+  let buttons = mountPins(pinsLayer, places, {
+    bounds, selectedId: options.selectedId || null,
+    userLocation: options.userLocation || null, onSelect,
+  });
+
+  frame.append(createBaseMapImage(), pinsLayer);
   viewport.append(frame);
-  container.replaceChildren(viewport);
+  container.replaceChildren(viewport, createAttribution());
+  if (sizeCoverFrame(viewport, frame, zoom, false)) {
+    scrollToCoords(viewport, frame, MAP.centre.lat, MAP.centre.lng, bounds);
+  }
 
   return {
-    setSelected: (placeId) => syncPressedPin(buttons, placeId),
-    setZoom: (nextZoom) => applyZoom(frame, nextZoom),
+    getFrame: () => frame,
+    getViewport: () => viewport,
+    setSelected: (id) => syncPressedPin(buttons, id),
+    setZoom: (z) => { zoom = z; sizeCoverFrame(viewport, frame, zoom, true); },
+    centerOn: (lat, lng) => scrollToCoords(viewport, frame, lat, lng, bounds),
+    updateSize: (recenter = false) => {
+      if (sizeCoverFrame(viewport, frame, zoom, !recenter) && recenter) {
+        scrollToCoords(viewport, frame, MAP.centre.lat, MAP.centre.lng, bounds);
+      }
+    },
+    setPlaces: (next, nextOpts = {}) => {
+      if (nextOpts.onSelect) onSelect = nextOpts.onSelect;
+      buttons = mountPins(pinsLayer, next, { bounds, onSelect, ...nextOpts });
+    },
   };
 }
