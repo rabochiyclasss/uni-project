@@ -98,7 +98,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P1 | Home | P2, P5, P7 (cards) | 3 | done |
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
 | P3 | Sight detail | P2 | 1 | done |
-| P4 | City map | P0, P0-C | 1–2 | in progress |
+| P4 | City map | P0, P0-C | 1–2 | done |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | done |
 | P6 | Article | P5 | 1 | planned |
 | P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
@@ -167,7 +167,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user selects "Show on city map", **then** `map.html?place=<id>` opens with that place selected.
   - **When** the `id` does not exist, **then** a "Sight not found" message with a link back to the Sights list is shown.
 
-### P4: City map — status: in progress
+### P4: City map — status: done
 - **Depends on:** P0, P0-C
 - **User story:** As a visitor, I want to find springs, parking and viewpoints on a map and get directions so that I can reach them (flow B, UC-1).
 - **Acceptance criteria:**
