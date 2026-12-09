@@ -38,7 +38,7 @@ const GROUPS = [
 
 // Lower-case a text and strip diacritics, so "vridlo" also finds "Vřídlo".
 function normalise(text) {
-  return String(text || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  return String(text || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 }
 
 // Keep the items whose searched fields contain the normalised term.
