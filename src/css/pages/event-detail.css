@@ -1,0 +1,229 @@
+
+/* ==========================================================================
+   P8 Event detail — page styles
+   Mobile-first; project design tokens only.
+   Breakpoints: 768px and 1280px.
+   ========================================================================== */
+
+.event-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+}
+
+/* Intro */
+
+.event-detail__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.event-detail__title {
+  margin: 0;
+}
+
+.event-detail__intro {
+  max-width: 75ch;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+/* Hero image */
+
+.event-detail__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 0.0625rem solid var(--color-border);
+  background-color: var(--color-surface-alt);
+}
+
+/* Main content layout */
+
+.event-detail__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "content"
+    "side";
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.event-detail__content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.event-detail__content h2,
+.event-detail__sidebar h2 {
+  margin: 0;
+}
+
+/* Event information */
+
+.event-detail__sidebar {
+  grid-area: side;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.event-detail__facts {
+  margin: 0;
+  padding: var(--space-2) var(--space-5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+}
+
+.event-detail__fact {
+  display: grid;
+  grid-template-columns: minmax(4.75rem, 0.8fr) minmax(0, 1.5fr);
+  align-items: start;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+}
+
+.event-detail__label {
+  min-width: 0;
+  color: var(--color-text-muted);
+}
+
+.event-detail__value {
+  min-width: 0;
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.event-detail__fact + .event-detail__fact {
+  border-top: 0.0625rem solid var(--color-surface-alt);
+}
+
+.event-detail__label {
+  color: var(--color-text-muted);
+}
+
+.event-detail__value {
+  flex: 1 1 12rem;
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Actions */
+
+.event-detail__actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.event-detail__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-lg);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.event-detail__button:hover {
+  text-decoration: underline;
+}
+
+/* Tablet */
+
+@media (min-width: 768px) {
+  .event-detail__image {
+    aspect-ratio: 2 / 1;
+  }
+
+  .event-detail__layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "content content"
+        "side side";
+    gap: var(--space-7) var(--space-5);
+  }
+
+  .event-detail__sidebar {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-5);
+  }
+
+  .event-detail__sidebar h2 {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Desktop */
+
+@media (min-width: 1280px) {
+  .event-detail__image {
+    aspect-ratio: 11 / 4;
+  }
+
+  .event-detail__layout {
+    grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr);
+    grid-template-areas: "content side";
+    gap: var(--space-7);
+  }
+
+  .event-detail__sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .event-detail__actions {
+    padding-top: var(--space-2);
+  }
+}
+
+
+.event-detail__map {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  min-width: 0;
+}
+
+.event-detail__map iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.event-detail__map-attribution {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+  text-align: right;
+}
+
+.event-detail__map-attribution a {
+  color: inherit;
+}
