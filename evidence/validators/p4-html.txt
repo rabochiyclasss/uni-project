@@ -1,0 +1,2 @@
+=== src/map.html
+:242.9-242.94: info warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
