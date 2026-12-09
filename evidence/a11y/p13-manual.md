@@ -3,7 +3,7 @@
 axe DevTools (Firefox, axe-core 4.10.3, WCAG 2.1 AA) on index.html: 0 issues with normal colours
 (p13-axe-normal.png) and 0 issues with High contrast on (p13-axe-high.png).
 
-Checked in Chrome (lines marked "NVDA" are still to be checked with the screen reader):
+Checked in Chrome; keyboard and NVDA checked by Frosty (Firefox, NVDA):
 
 - [x] Utility bar on any page: A+ makes all text bigger (125 %), A− smaller (90 %), A back to normal; the chosen option is bold and underlined (AC1).
 - [x] With A+ chosen, open another page and reload: the text stays at 125 % and A+ is still marked (AC1, localStorage).
@@ -15,5 +15,5 @@ Checked in Chrome (lines marked "NVDA" are still to be checked with the screen r
 - [x] The buttons on the Accessibility page and in the utility bar stay in step (both read the same setting).
 - [x] Event calendar in high contrast: the date fields and their calendar icons are visible.
 - [x] Console without red errors; Network without 404.
-- [ ] NVDA: the buttons are read as "A+ larger text, toggle button, pressed" and "High contrast, toggle button, pressed / not pressed".
-- [ ] Keyboard only: Tab reaches A−, A, A+, High contrast after the teaching note; Enter and Space both switch them; the focus ring is visible in normal and in high-contrast mode.
+- [x] NVDA: the buttons are read as "A+ larger text, toggle button, pressed" and "High contrast, toggle button, pressed / not pressed".
+- [x] Keyboard only: Tab reaches A−, A, A+, High contrast after the teaching note; Enter and Space both switch them; the focus ring is visible in normal and in high-contrast mode.
