@@ -343,3 +343,28 @@ renderEventItem (headingLevel 3).
 
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.
+
+## P10: Contact form
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Task: increment P10 "Contact form" from PRD.md Section 6 (GitHub issue #13). Implement exactly
+its acceptance criteria.
+- The form goes inside <main> of src/info-centre.html (below the P9 content), with its own files
+  src/js/pages/contact-form.js and src/css/pages/contact-form.css. No Figma frame: use the form-field,
+  error and button rules from design/DESIGN.md §5.
+- Fields name, e-mail, topic, message; on submit check empty name, invalid e-mail, no topic and a message
+  shorter than 20 characters; inline error at each invalid field with aria-describedby and
+  aria-invalid="true"; focus the first invalid field; send nothing while invalid.
+- Valid form: button "Sending…" and disabled, data as JSON through api.post('contact', data), success
+  announced and form reset; with MOCK_FAIL = true an error message and the data stays in the form.
+- Tokens only, mobile-first (768 / 1280 px), Flexbox/Grid, functions ≤ 40 lines,
+  0 errors in the W3C validators.
+After the code, update PRD §6/§7, EVALUATION and AI-LOG and list how each acceptance criterion is met.
+
+output - contact form markup in info-centre.html, js/pages/contact-form.js, css/pages/contact-form.css,
+PRD §6/§7, EVALUATION rows, manual-check list in evidence/a11y/p10-manual.md
+
+**Changed or rejected by hand:**
+- Output accepted after review, no manual changes.

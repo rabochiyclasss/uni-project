@@ -51,6 +51,9 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P1-AC2 | Hero search opens search.html?q=<term> | met | [src/index.html](src/index.html) (form action="search.html") — search "spa": search.html?q=spa opens |
 | P1-AC3 | If one data file fails, only that section shows an error | met | [src/js/pages/home.js](src/js/pages/home.js) — block news.json in DevTools → only News and Travel tips show the error; note in [evidence/a11y/p1-manual.md](evidence/a11y/p1-manual.md) |
 | P1-AC4 | Authors of the project are listed (J2) | met | [src/index.html](src/index.html), section "About this project" |
+| P10-AC1 | Empty name, invalid e-mail, no topic or message < 20 characters → nothing sent, inline errors with aria-describedby / aria-invalid, focus on the first invalid field | met | [src/js/pages/contact-form.js](src/js/pages/contact-form.js) — open info-centre.html, press "Send message" on the empty form: four errors under the fields, focus in "Your name", no `[api.post mock]` line in the Console; screen-reader note in [evidence/a11y/p10-manual.md](evidence/a11y/p10-manual.md) |
+| P10-AC2 | Valid form → "Sending…" and disabled, JSON via api.post('contact'), success announced, form reset | met | [src/js/pages/contact-form.js](src/js/pages/contact-form.js) — fill in all fields and send: the button shows "Sending…" (disabled), the Console shows `[api.post mock] contact: {"name":…,"email":…,"topic":…,"message":…}`, then "Thank you, your message has been sent…" (role="status") and empty fields |
+| P10-AC3 | Mock error (MOCK_FAIL = true) → error message, data stays in the form | met | [src/js/config.js](src/js/config.js), [src/js/pages/contact-form.js](src/js/pages/contact-form.js) — set `MOCK_FAIL = true`, send a valid form: "Your message was not sent…" (role="alert"), all entered values remain |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |

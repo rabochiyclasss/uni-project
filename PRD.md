@@ -104,7 +104,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
 | P8 | Event detail + .ics | P7 | 2 | planned |
 | P9 | Tourist info centre | P0, P0-C | 2 | done |
-| P10 | Contact form (on info centre page) | P9 | 2 | planned |
+| P10 | Contact form (on info centre page) | P9 | 2 | done |
 | P11 | Getting here | P0 | 3 | done |
 | P12 | Site search + results page | P2, P5, P7 | 3 | planned |
 | P13 | Accessibility page, text size, high contrast | P0 | 2 | planned |
@@ -227,7 +227,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user selects "Show all on map", **then** `map.html` opens with the Tourist information filter on (UC-2 7a).
   - **When** today's day is in the table, **then** that row is highlighted and labelled "Today".
 
-### P10: Contact form — status: planned
+### P10: Contact form — status: done
 - **Depends on:** P9
 - **User story:** As a visitor, I want to send a question to the info centre from the website so that I get help before my trip.
 - - **Note:** not in the wireframes — built from the form styles in `design/DESIGN.md` (Section 7, 2026-12-06). This is the form required by B1/H4.
@@ -331,3 +331,8 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-07 — [P1] — Key numbers on the home page are static HTML, not JSON — they are fixed facts about the city, not content that changes; source cited in design/ASSETS.md.
 - 2026-12-07 — [P1] — Each data section of the home page (sights, news, travel tips, events) loads with its own loadInto() call — if one data file fails, only that section shows an error (P1 criterion 3).
 - 2026-12-08 — [P0 fix] — External hand-off URLs (Google Maps directions) moved to config.js (EXTERNAL.directions); P3 and P9 updated, P4 and P8 use it — the URL was repeated in several pages; switching the provider next semester must not require changing the pages (H3).
+- 2026-12-09 — [P10] — The form is static HTML in `info-centre.html` below the info points, with its own `js/pages/contact-form.js` and `css/pages/contact-form.css` (linked in the page head) — P9's `info-centre.js` stays unchanged, the form works before `info-points.json` loads, and the page has no layout shift.
+- 2026-12-09 — [P10] — No Figma frame: fields and buttons follow DESIGN.md §5 (label above the field, `--color-border` border, `--color-error` border and text below the field) inside a card like the P9 main card; one column on mobile, name and e-mail side by side from 768 px, introduction beside the form from 1280 px.
+- 2026-12-09 — [P10] — Validation runs in JS on submit (`novalidate`, `required` kept for screen readers): non-empty name, e-mail shape `x@y.z`, a topic, message ≥ 20 characters after trimming; each error text starts with "Error:" (not colour alone), is added to `aria-describedby` with `aria-invalid="true"`, and after the first attempt a field is re-checked while it is corrected.
+- 2026-12-09 — [P10] — Results use two live regions that exist in the HTML from the start (`role="status"` for success, `role="alert"` for failure) so screen readers announce them; after sending, focus goes back to the submit button if the disabled button lost it.
+- 2026-12-09 — [P10] — Topics are a fixed list in the HTML (Planning my trip, Accommodation, Events and tickets, Guided tours, Accessibility, Something else); the request sends the option value (e.g. `events`) as `topic` (§3.4).

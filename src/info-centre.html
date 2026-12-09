@@ -26,9 +26,11 @@
   <link rel="stylesheet" href="css/components/breadcrumbs.css">
   <link rel="stylesheet" href="css/components/accordion.css">
   <link rel="stylesheet" href="css/pages/info-centre.css">
+  <link rel="stylesheet" href="css/pages/contact-form.css">
 
   <script type="module" src="js/main.js"></script>
   <script type="module" src="js/pages/info-centre.js"></script>
+  <script type="module" src="js/pages/contact-form.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -147,6 +149,58 @@
 
       <!-- Main centre card, location map and other info points are rendered from info-points.json by js/pages/info-centre.js -->
       <div id="info-content" class="info-page__content"></div>
+
+      <!-- P10 contact form: static markup, validation and sending in js/pages/contact-form.js -->
+      <section class="contact" aria-labelledby="contact-title">
+        <div class="contact__intro">
+          <h2 id="contact-title" class="contact__title">Ask us a question</h2>
+          <p class="contact__lead">Planning your trip? Send us your question and the Tourist info centre will reply by e-mail.</p>
+          <p class="contact__note">All fields are required.</p>
+        </div>
+
+        <form id="contact-form" class="contact__form" method="post" novalidate>
+          <div class="field">
+            <label class="field__label" for="contact-name">Your name</label>
+            <input class="field__input" id="contact-name" name="name" type="text" autocomplete="name" required>
+            <p class="field__error" id="contact-name-error"></p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="contact-email">E-mail</label>
+            <input class="field__input" id="contact-email" name="email" type="email" autocomplete="email" required aria-describedby="contact-email-hint">
+            <p class="field__hint" id="contact-email-hint">We only use it to reply to you.</p>
+            <p class="field__error" id="contact-email-error"></p>
+          </div>
+
+          <div class="field field--wide">
+            <label class="field__label" for="contact-topic">Topic</label>
+            <select class="field__input" id="contact-topic" name="topic" required>
+              <option value="">Choose a topic</option>
+              <option value="trip-planning">Planning my trip</option>
+              <option value="accommodation">Accommodation</option>
+              <option value="events">Events and tickets</option>
+              <option value="guided-tours">Guided tours</option>
+              <option value="accessibility">Accessibility</option>
+              <option value="other">Something else</option>
+            </select>
+            <p class="field__error" id="contact-topic-error"></p>
+          </div>
+
+          <div class="field field--wide">
+            <label class="field__label" for="contact-message">Your message</label>
+            <p class="field__hint" id="contact-message-hint">At least 20 characters.</p>
+            <textarea class="field__input field__input--area" id="contact-message" name="message" rows="6" maxlength="2000" required aria-describedby="contact-message-hint"></textarea>
+            <p class="field__error" id="contact-message-error"></p>
+          </div>
+
+          <div class="contact__submit">
+            <button class="contact__button" id="contact-submit" type="submit">Send message</button>
+          </div>
+
+          <p class="contact__result contact__result--success" id="contact-success" role="status"></p>
+          <div class="contact__result" id="contact-failure" role="alert"></div>
+        </form>
+      </section>
     </div>
   </main>
 
