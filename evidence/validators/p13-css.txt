@@ -1,0 +1,8 @@
+=== src/css/components/display-settings.css
+Congratulations! No Error Found.
+=== src/css/pages/accessibility.css
+Congratulations! No Error Found.
+=== src/css/components/header.css
+Congratulations! No Error Found.
+=== src/css/pages/info-centre.css
+Congratulations! No Error Found.
