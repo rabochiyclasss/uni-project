@@ -44,3 +44,9 @@ All texts on `src/getting-here.html` are written in our own words. Facts were ch
 - STATUTORY CITY OF KARLOVY VARY. *Traffic in Karlovy Vary* [online]. Karlovy Vary: Statutární město Karlovy Vary [cit. 2026-12-06]. Available from: https://www.karlovyvary.cz/en/doprava — spa zone access for hotel guests, paid parking zones, EasyPark app.
 - FROMMER'S. *Getting There — Karlovy Vary* [online]. [cit. 2026-12-06]. Available from: https://www.frommers.com/destinations/karlovy-vary/planning-a-trip — bus from Prague Florenc (about 2¼ h) to Dolní nádraží, slow train route from Prague, drive time.
 - WIKIPEDIA CONTRIBUTORS. *D6 motorway (Czech Republic)* [online]. Wikipedia [cit. 2026-12-06]. Available from: https://en.wikipedia.org/wiki/D6_motorway_(Czech_Republic) — road route Prague – Karlovy Vary.
+
+
+## Map
+| File | Source | Author | Licence |
+|---|---|---|---|
+| src/assets/map/kv-centre-800.webp, kv-centre-1600.webp (original design/source/map/kv-centre-osm.png) | https://www.openstreetmap.org — export of the Karlovy Vary city centre (N 50.2340, S 50.2125, W 12.8340, E 12.9070), 2026-12-09 | © OpenStreetMap contributors | map data ODbL 1.0; map image CC BY-SA 2.0 |

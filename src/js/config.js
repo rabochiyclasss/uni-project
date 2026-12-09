@@ -30,3 +30,13 @@ export const REQUEST_TIMEOUT_MS = 8000;
 export const EXTERNAL = {
   directions: (lat, lng) => `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
 };
+
+// City map (P4). Static OpenStreetMap export; next semester a map provider replaces this block.
+export const MAP = {
+  image: 'assets/map/kv-centre',                  // + '-800.webp' / '-1600.webp'
+  width: 1600,
+  height: 736,                                     // size of kv-centre-1600.webp
+  bounds: { north: 50.2340, south: 50.2125, west: 12.8340, east: 12.9070 },
+  centre: { lat: 50.22284, lng: 12.88396 },        // Hot Spring Colonnade — distances when location is off
+  attribution: '© OpenStreetMap contributors',
+};
