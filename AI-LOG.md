@@ -422,3 +422,21 @@ manual-check list in evidence/a11y/p13-manual.md
   (`white-space: nowrap` in info-centre.css); the rule was removed and DoD item A27 added.
 - The first idea, an ES module started from main.js, was rejected: the saved high contrast would flash in the
   default colours on every page load, so the settings script runs as a classic script in <head>.
+
+
+  ## ## P4: City map
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Task: increment P4 "City map" from PRD.md §6. We build it in 4 parts; this is
+part A of 4 — base map and pins only. Follow the attached "5 City Map" designs.
+Write only inside <main> of src/map.html plus src/js/pages/map.js,
+src/css/pages/map.css and a reusable src/js/components/city-map.js (comment at the
+top: what it does + usage example; it may later be reused for small location maps).
+Link the new CSS in <head> and load map.js the same way as other pages do.
+
+output - 
+
+**Changed or rejected by hand:**
+- Output accepted after review, no manual changes.

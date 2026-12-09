@@ -1,0 +1,202 @@
+/* ==========================================================================
+   City Map Page — Base Map Frame, Category Pins, Legend & Attribution
+   Mobile-first; breakpoints strictly 768px and 1280px; tokens only.
+   ========================================================================== */
+
+.map-intro__text {
+  max-width: 46rem;
+  color: var(--color-text-muted);
+}
+
+/* Pin category legend */
+.map-legend {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  font-size: var(--fs-sm);
+  color: var(--color-text);
+}
+
+.map-legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* Scrollable viewport wrapper prevents page overflow at 320px / 125% text */
+.city-map-viewport {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface-alt);
+}
+
+/* Map frame matches the exact natural aspect ratio of kv-centre-1600.webp */
+.city-map {
+  position: relative;
+  width: 100%;
+  min-width: 40rem;
+}
+
+.city-map__img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.city-map__pins {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+}
+
+/* Pin button: 44x44 px minimum touch target centered on exact lat/lng */
+.city-map__pin {
+  position: absolute;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  transform: translate(-50%, -50%);
+}
+
+.city-map__pin:hover {
+  z-index: 2;
+}
+
+.city-map__pin:focus-visible {
+  z-index: 4;
+}
+
+.city-map__pin[aria-pressed="true"] {
+  z-index: 3;
+}
+
+/* Category-differentiated visible marker (distinct letter + shape/border) */
+.city-map__marker {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.875rem;
+  height: 1.875rem;
+  border: 0.125rem solid var(--color-bg);
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 0 0 0.0625rem var(--color-text);
+  transition: transform 0.15s ease;
+}
+
+.city-map__marker--legend {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+}
+
+.city-map__pin[data-category="parking"] .city-map__marker,
+.city-map__marker[data-category="parking"] {
+  border-radius: var(--radius-sm);
+  background-color: var(--color-footer-bg);
+  color: var(--color-footer-text);
+}
+
+.city-map__pin[data-category="viewpoints"] .city-map__marker,
+.city-map__marker[data-category="viewpoints"] {
+  border-color: var(--color-primary);
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+}
+
+.city-map__pin[data-category="tourist-info"] .city-map__marker,
+.city-map__marker[data-category="tourist-info"] {
+  border-color: var(--color-text);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.city-map__pin[data-category="museums"] .city-map__marker,
+.city-map__marker[data-category="museums"] {
+  border-radius: var(--radius-sm);
+  border-color: var(--color-primary);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+}
+
+/* Selected pin highlight + floating label pill (matches Figma City Map) */
+.city-map__pin[aria-pressed="true"] .city-map__marker {
+  transform: scale(1.2);
+  border-color: var(--color-bg);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: 0 0 0 0.1875rem var(--color-primary);
+}
+
+.city-map__tooltip {
+  display: none;
+  position: absolute;
+  bottom: calc(100% + var(--space-1));
+  left: 50%;
+  transform: translateX(-50%);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.city-map__pin[aria-pressed="true"] .city-map__tooltip {
+  display: block;
+}
+
+/* OpenStreetMap attribution badge in bottom-right corner */
+.city-map__attribution {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 2;
+  margin: 0;
+  padding: var(--space-1) var(--space-2);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  font-size: var(--fs-xs);
+  line-height: 1.2;
+}
+
+/* Tablet breakpoint (768px): map fills full container width without inner pan */
+@media (min-width: 768px) {
+  .city-map {
+    min-width: 0;
+  }
+}
+
+/* Desktop breakpoint (1280px): larger marker glyphs on wide canvas */
+@media (min-width: 1280px) {
+  .city-map__marker {
+    width: 2rem;
+    height: 2rem;
+    font-size: var(--fs-sm);
+  }
+}

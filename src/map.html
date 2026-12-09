@@ -23,10 +23,13 @@
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/components/display-settings.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/pages/map.css">
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/map.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -135,9 +138,38 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>City map</h1>
-      <!-- content in P4 -->
+    <div class="container section stack">
+      <div class="map-intro stack stack--sm">
+        <h1>City map</h1>
+        <p class="map-intro__text">Explore mineral springs, colonnades, museums, viewpoints, parking garages, and tourist information points across central Karlovy Vary. Select any pin to highlight it.</p>
+      </div>
+
+      <ul class="map-legend" aria-label="Map pin legend">
+        <li class="map-legend__item">
+          <span class="city-map__marker city-map__marker--legend" data-category="colonnades-springs" aria-hidden="true">S</span>
+          <span>Colonnades &amp; springs</span>
+        </li>
+        <li class="map-legend__item">
+          <span class="city-map__marker city-map__marker--legend" data-category="parking" aria-hidden="true">P</span>
+          <span>Parking</span>
+        </li>
+        <li class="map-legend__item">
+          <span class="city-map__marker city-map__marker--legend" data-category="viewpoints" aria-hidden="true">V</span>
+          <span>Viewpoints</span>
+        </li>
+        <li class="map-legend__item">
+          <span class="city-map__marker city-map__marker--legend" data-category="tourist-info" aria-hidden="true">i</span>
+          <span>Tourist information</span>
+        </li>
+        <li class="map-legend__item">
+          <span class="city-map__marker city-map__marker--legend" data-category="museums" aria-hidden="true">M</span>
+          <span>Museums</span>
+        </li>
+      </ul>
+
+      <p id="map-selection-status" class="visually-hidden" aria-live="polite"></p>
+
+      <div id="city-map" class="map-stage"></div>
     </div>
   </main>
 
