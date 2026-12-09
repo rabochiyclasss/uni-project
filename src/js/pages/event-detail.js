@@ -1,10 +1,11 @@
-
+﻿
 import { loadInto } from '../ui-states.js';
+import { renderCityMap } from '../components/city-map.js';
+import { EXTERNAL } from '../config.js';
 
 const container = document.getElementById('event-detail');
 
 const eventId = new URLSearchParams(window.location.search).get('id');
-
 
 function escapeICSText(value) {
   return String(value || '')
@@ -87,7 +88,6 @@ function downloadCalendarEvent(event) {
   URL.revokeObjectURL(url);
 }
 
-
 function formatEventDate(value) {
   const match = value.match(
     /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/
@@ -157,185 +157,150 @@ function initEventDetail() {
 
     container.innerHTML = '';
 
-const header = document.createElement('header');
-header.className = 'event-detail__header';
+    const header = document.createElement('header');
+    header.className = 'event-detail__header';
 
-const title = document.createElement('h1');
-title.className = 'event-detail__title';
-title.textContent = event.title;
+    const title = document.createElement('h1');
+    title.className = 'event-detail__title';
+    title.textContent = event.title;
 
-const intro = document.createElement('p');
-intro.className = 'event-detail__intro';
-intro.textContent = event.description;
+    const intro = document.createElement('p');
+    intro.className = 'event-detail__intro';
+    intro.textContent = event.description;
 
-header.append(title, intro);
+    header.append(title, intro);
 
-const image = document.createElement('img');
-image.className = 'event-detail__image';
-image.src = `${event.image}-960.webp`;
-image.alt = event.imageAlt || event.title;
-image.loading = 'eager';
+    const image = document.createElement('img');
+    image.className = 'event-detail__image';
+    image.src = `${event.image}-960.webp`;
+    image.alt = event.imageAlt || event.title;
+    image.loading = 'eager';
 
-const layout = document.createElement('div');
-layout.className = 'event-detail__layout';
+    // About this event
+    const content = document.createElement('section');
+    content.className = 'event-detail__content';
 
-const content = document.createElement('section');
-content.className = 'event-detail__content';
+    const contentTitle = document.createElement('h2');
+    contentTitle.textContent = 'About this event';
 
-const contentTitle = document.createElement('h2');
-contentTitle.textContent = 'About this event';
+    const description = document.createElement('p');
+    description.textContent = event.description;
 
-const description = document.createElement('p');
-description.textContent = event.description;
+    content.append(contentTitle, description);
 
-content.append(contentTitle, description);
+    // Bottom layout
+    const layout = document.createElement('div');
+    layout.className = 'event-detail__layout';
 
-const sidebar = document.createElement('aside');
-sidebar.className = 'event-detail__sidebar';
+    const sidebar = document.createElement('div');
+    sidebar.className = 'event-detail__sidebar';
 
-const detailsTitle = document.createElement('h2');
-detailsTitle.textContent = 'Event details';
+    // Event details card
+    const infoCard = document.createElement('section');
+    infoCard.className = 'event-detail__info';
 
+    const detailsTitle = document.createElement('h2');
+    detailsTitle.textContent = 'Event details';
 
-const details = document.createElement('dl');
-details.className = 'event-detail__facts';
+    const details = document.createElement('dl');
+    details.className = 'event-detail__facts';
 
-const detailsData = [
-  {
-    label: 'Date',
-    value: formatEventDate(event.start),
-    className: 'event-detail__fact--date',
-  },
-  {
-    label: 'Time',
-    value: `${formatEventTime(event.start)} – ${formatEventTime(event.end)}`,
-    className: 'event-detail__fact--time',
-  },
-  {
-    label: 'Venue',
-    value: event.venue,
-    className: '',
-  },
-  {
-    label: 'Category',
-    value: event.category.charAt(0).toUpperCase() + event.category.slice(1),
-    className: '',
-  },
-];
+    const detailsData = [
+      { label: 'Date', value: formatEventDate(event.start) },
+      {
+        label: 'Time',
+        value: `${formatEventTime(event.start)} â€“ ${formatEventTime(event.end)}`,
+      },
+      { label: 'Venue', value: event.venue },
+      {
+        label: 'Category',
+        value: event.category.charAt(0).toUpperCase() + event.category.slice(1),
+      },
+    ];
 
-detailsData.forEach(({ label, value, className }) => {
-  const wrapper = document.createElement('div');
-  wrapper.className = `event-detail__fact ${className}`;
+    detailsData.forEach(({ label, value }) => {
+      const wrapper = document.createElement('div');
+      wrapper.className = 'event-detail__fact';
 
-  const term = document.createElement('dt');
-  term.className = 'event-detail__label';
-  term.textContent = label;
+      const term = document.createElement('dt');
+      term.className = 'event-detail__label';
+      term.textContent = label;
 
-  const definition = document.createElement('dd');
-  definition.className = 'event-detail__value';
-  definition.textContent = value || 'Not specified';
+      const definition = document.createElement('dd');
+      definition.className = 'event-detail__value';
+      definition.textContent = value || 'Not specified';
 
-  wrapper.append(term, definition);
-  details.append(wrapper);
-});
+      wrapper.append(term, definition);
+      details.append(wrapper);
+    });
 
+    const calendarButton = document.createElement('button');
+    calendarButton.type = 'button';
+    calendarButton.className = 'event-detail__button';
+    calendarButton.textContent = 'Add to calendar';
 
+    calendarButton.addEventListener('click', () => {
+      downloadCalendarEvent(event);
+    });
 
-const actions = document.createElement('div');
-actions.className = 'event-detail__actions';
+    infoCard.append(detailsTitle, details, calendarButton);
 
-const directionsLink = document.createElement('a');
-directionsLink.className = 'event-detail__button';
-directionsLink.href =
-  `https://www.google.com/maps/dir/?api=1&destination=${event.lat},${event.lng}`;
-directionsLink.target = '_blank';
-directionsLink.rel = 'noopener noreferrer';
-directionsLink.textContent = 'Get directions';
+    // Location card
+    const locationCard = document.createElement('section');
+    locationCard.className = 'event-detail__location';
 
-const calendarButton = document.createElement('button');
-calendarButton.type = 'button';
-calendarButton.className = 'event-detail__button';
-calendarButton.textContent = 'Add to calendar';
+    const mapTitle = document.createElement('h2');
+    mapTitle.textContent = 'Location';
 
-calendarButton.addEventListener('click', () => {
-  downloadCalendarEvent(event);
-});
+    const mapContainer = document.createElement('div');
+    mapContainer.className = 'event-detail__map';
 
-actions.append(directionsLink, calendarButton);
+    const hasCoordinates =
+      event.lat != null &&
+      event.lng != null &&
+      Number.isFinite(Number(event.lat)) &&
+      Number.isFinite(Number(event.lng));
 
+    locationCard.append(mapTitle);
 
-const mapTitle = document.createElement('h2');
-mapTitle.textContent = 'Event location';
+    if (hasCoordinates) {
+      const directionsLink = document.createElement('a');
+      directionsLink.className = 'event-detail__button';
+      directionsLink.href = EXTERNAL.directions(event.lat, event.lng);
+      directionsLink.target = '_blank';
+      directionsLink.rel = 'noopener noreferrer';
+      directionsLink.textContent = 'Get directions';
 
-const mapFrame = createEventMap(event);
+      locationCard.append(mapContainer, directionsLink);
+    }
 
-if (mapFrame) {
-  const mapContainer = document.createElement('div');
-  mapContainer.className = 'event-detail__map';
+    // Assemble page
+    sidebar.append(infoCard, locationCard);
+    layout.append(sidebar);
 
-  mapContainer.append(mapFrame);
+    container.append(header, image, content, layout);
 
-  const mapAttribution = document.createElement('p');
-  mapAttribution.className = 'event-detail__map-attribution';
+    // Render map after its container is attached to the page
+    if (hasCoordinates) {
+      const mapCtrl = renderCityMap(
+        mapContainer,
+        [
+          {
+            id: event.id,
+            name: event.venue,
+            category: 'colonnades-springs',
+            lat: Number(event.lat),
+            lng: Number(event.lng),
+          },
+        ],
+        { selectedId: event.id }
+      );
 
-  const mapLink = document.createElement('a');
-  mapLink.href = 'https://www.openstreetmap.org/copyright';
-  mapLink.target = '_blank';
-  mapLink.rel = 'noopener noreferrer';
-  mapLink.textContent = '© OpenStreetMap contributors';
+      mapCtrl.centerOn(Number(event.lat), Number(event.lng));
+    }
 
-  mapAttribution.append(mapLink);
-  mapContainer.append(mapAttribution);
-
-  sidebar.append(
-    detailsTitle,
-    details,
-    mapTitle,
-    mapContainer,
-    actions
-  );
-} else {
-  sidebar.append(detailsTitle, details, actions);
-}
-
-
-layout.append(content, sidebar);
-container.append(header, image, layout);
-
-document.title = `${event.title} | Karlovy Vary`;
+    document.title = `${event.title} | Karlovy Vary`;
   });
 }
-
-
-function createEventMap(event) {
-  const lat = Number(event.lat);
-  const lng = Number(event.lng);
-
-  if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-    return null;
-  }
-
-  const delta = 0.01;
-
-  const bbox = [
-    lng - delta,
-    lat - delta,
-    lng + delta,
-    lat + delta,
-  ].join(',');
-
-  const map = document.createElement('iframe');
-
-  map.className = 'event-detail__map-frame';
-  map.title = `Map showing the location of ${event.venue}`;
-  map.loading = 'lazy';
-  map.referrerPolicy = 'no-referrer-when-downgrade';
-
-  map.src =
-    `https://www.openstreetmap.org/export/embed.html?bbox=${bbox}&layer=mapnik&marker=${lat}%2C${lng}`;
-
-  return map;
-}
-
 
 initEventDetail();

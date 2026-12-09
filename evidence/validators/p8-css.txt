@@ -1,0 +1,2 @@
+﻿=== src/css/pages/event-detail.css
+Congratulations! No Error Found.

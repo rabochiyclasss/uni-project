@@ -35,6 +35,12 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P5-AC4 | Numbered pagination on desktop, "Load more" on mobile | met | [src/js/pages/news.js](src/js/pages/news.js) — 1440 px: page numbers, current page aria-current; 390 px: "Load more" appends 6 articles |
 | P5-AC5 | No match → "No articles found" | met | [src/js/pages/news.js](src/js/pages/news.js) — search "zzzz": message is shown |
 | P5-AC6 | ?category= from the footer links preselects the filter | met | [src/js/pages/news.js](src/js/pages/news.js) — click "City news" in the footer: chip "City" is selected |
+| P6-AC1 | Article detail shows breadcrumbs, title, date, category, image and body; document title contains article title | met | [article.js](src/js/pages/article.js), [P6 manual](evidence/a11y/p6-manual.md) |
+| P6-AC2 | Up to 3 related articles from the same category appear below the article | met | [article.js](src/js/pages/article.js) |
+| P6-AC3 | Unknown article ID shows "Article not found" with a link back to News | met | [article.js](src/js/pages/article.js), [P6 manual](evidence/a11y/p6-manual.md) |
+| P8-AC1 | Event detail shows date, time, venue, description, image and location map with Get directions | met | [event-detail.js](src/js/pages/event-detail.js), [P8 manual](evidence/a11y/p8-manual.md) |
+| P8-AC2 | Add to calendar generates and downloads a valid ICS file that imports into Google Calendar and Apple Calendar | met | [event-detail.js](src/js/pages/event-detail.js), [P8 manual](evidence/a11y/p8-manual.md) |
+| P8-AC3 | Download failure shows an error and keeps the page open for retry | met | [event-detail.js](src/js/pages/event-detail.js), [P8 manual](evidence/a11y/p8-manual.md) |
 | P7-AC1 | Upcoming events by date (date badge, title, venue), past events hidden | met | [src/js/pages/events.js](src/js/pages/events.js), [src/js/components/event-item.js](src/js/components/event-item.js) — open events.html: events grouped by month; set an event's dates in the past in events.json → it disappears |
 | P7-AC2 | Date range and category filter | met | [src/js/pages/events.js](src/js/pages/events.js) — From 2027-02-01, To 2027-02-28: only February events; chip "Concerts" narrows further |
 | P7-AC3 | Empty range → "No events in the selected dates" + "Clear filter" | met | [src/js/pages/events.js](src/js/pages/events.js) — select May 2027: message and "Clear filter" button |

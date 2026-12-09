@@ -100,9 +100,9 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P3 | Sight detail | P2 | 1 | done |
 | P4 | City map | P0, P0-C | 1–2 | done |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | done |
-| P6 | Article | P5 | 1 | in progress |
+| P6 | Article | P5 | 1 | done |
 | P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
-| P8 | Event detail + .ics | P7 | 2 | planned |
+| P8 | Event detail + .ics | P7 | 2 | done |
 | P9 | Tourist info centre | P0, P0-C | 2 | done |
 | P10 | Contact form (on info centre page) | P9 | 2 | done |
 | P11 | Getting here | P0 | 3 | done |
@@ -191,7 +191,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** no article matches, **then** "No articles found" is shown.
   - **When** the page opens with `?category=<category>` (links in the footer), **then** that category chip is already selected and only its articles are shown.
 
-### P6: Article — status: in progress
+### P6: Article — status: done
 - **Depends on:** P5
 - **User story:** As a visitor, I want to read the full article so that I get all details (flow D).
 - **Acceptance criteria:**
@@ -209,7 +209,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** "to" is earlier than "from", **then** an inline error is shown and the list is not filtered.
   - **When** the page opens with `?category=<category>` (links in the footer), **then** that category is already selected and only its events are shown.
 
-### P8: Event detail + add to calendar — status: planned
+### P8: Event detail + add to calendar — status: done
 - **Depends on:** P7
 - **User story:** As a visitor, I want to save an event to my phone calendar so that I don't forget it (flow E, UC-3 steps 8–10).
 - **Acceptance criteria:**

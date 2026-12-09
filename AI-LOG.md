@@ -533,3 +533,22 @@ Rules as before; every function ≤ 40 lines.
 
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.
+
+### P6: Article detail
+**Tools:**
+1. ChatGPT
+
+**Key prompts**
+1. Implement and review the article detail page, including article content, related articles, not-found state and accessibility.
+
+---
+
+### P8: Event detail + .ics
+**Tools:**
+1. ChatGPT
+
+**Key prompts**
+1. Implement and review the event detail page, including event information, location map, Google Maps directions and ICS calendar download.
+2. Review accessibility, responsive behaviour and validation evidence.
+
+---
