@@ -422,3 +422,114 @@ manual-check list in evidence/a11y/p13-manual.md
   (`white-space: nowrap` in info-centre.css); the rule was removed and DoD item A27 added.
 - The first idea, an ES module started from main.js, was rejected: the saved high contrast would flash in the
   default colours on every page load, so the settings script runs as a classic script in <head>.
+
+
+  ## ## P4: City map
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Task: increment P4 "City map" from PRD.md §6. We build it in 4 parts; this is
+part A of 4 — base map and pins only. Follow the attached "5 City Map" designs.
+Write only inside <main> of src/map.html plus src/js/pages/map.js,
+src/css/pages/map.css and a reusable src/js/components/city-map.js (comment at the
+top: what it does + usage example; it may later be reused for small location maps).
+Link the new CSS in <head> and load map.js the same way as other pages do.
+
+2. Part B of 4 — filters, search and results list. Follow the "5 City Map" designs.
+Add to map.html / map.js (and map.css):
+a. Category filters: <fieldset> with <legend>Show on map</legend> and one labelled
+   checkbox per category — Colonnades & springs, Parking, Viewpoints, Tourist
+   information, Museums — with the number of places next to each label. All checked
+   by default.
+b. A labelled search input "Search places" (filters by name, case- and
+   diacritics-insensitive: normalize("NFD") and remove combining marks).
+c. A results list (<ul>): name, category label and distance ("350 m", "1.2 km"),
+   haversine distance from MAP.centre in config.js, sorted by distance; each item is a
+   <button type="button"> that calls the same onSelect as the pin (selection only for
+   now — the place card comes in part C).
+d. Pins and list always show exactly the same filtered set (re-render the pins with
+   renderCityMap when filters change).
+e. Result count in a live region (aria-live="polite"), e.g. "Showing 12 of 20 places".
+f. Nothing matches → "No places found" with a "Reset filters" button that checks all
+   categories, clears the search and moves focus to the search input (UC-1 4a).
+g. On load read ?category=<category> (one value; used by the Tourist info centre page:
+   map.html?category=tourist-info) → only that checkbox checked. Keep the current
+   filters in the URL with history.replaceState (no reload).
+Rules as in part A; every function ≤ 40 lines.
+
+Part C of 4 — place card. Follow the "5 City Map" designs.
+Selecting a pin or a list item opens the place card for that place:
+- content: category label, name (heading), shortText, opening hours,
+  "Get directions" — a link built with EXTERNAL.directions(lat, lng) from config.js,
+  target="_blank", rel="noopener", visually hidden "(opens in a new tab)" —
+  and "Details" → sight.html?id=<sightId>, shown only when sightId is not null;
+- desktop (≥ 768 px): a side panel next to the map; below 768 px: a bottom sheet over
+  the map;
+- a Close button (aria-label "Close place details"); Esc also closes it; after closing,
+  focus returns to the pin or list item that opened it; when it opens, focus moves to
+  the card heading (tabindex="-1");
+- the selected pin keeps aria-pressed="true"; closing the card clears the selection.
+URL: the selected place is kept as ?place=<id> (history.replaceState, together with
+the filters). On load, ?place=<id> is matched first against place.id, then against
+place.sightId (links from Sight detail use the sight id); the matching place is
+selected, its category checkbox checked if it was off, and the card opened.
+Unknown id → a polite message "This place is not on the map" and the normal map.
+Rules as before; respect prefers-reduced-motion for the bottom-sheet animation.
+
+Part D of 4 — location, map/list toggle and zoom. Follow the "5 City Map" designs.
+1. "Use my location" button: navigator.geolocation.getCurrentPosition.
+   - Success and the position is inside MAP.bounds → distances in the list are
+     recalculated from the user's position, the list is re-sorted, and a small
+     "You are here" marker is shown on the map (not focusable, aria-hidden).
+   - Permission denied, error, timeout, or position outside MAP.bounds → a polite
+     message in a live region ("Your location is not available — distances are measured
+     from the city centre" / "You are outside the map area — …"), distances stay from
+     MAP.centre (UC-1 2a).
+   - While waiting, the button shows "Locating…" and is disabled.
+2. Below 768 px: a toggle with two buttons "Map" and "List" (aria-pressed) that shows
+   one view at a time; default "Map". From 768 px both views are visible and the toggle
+   is hidden.
+3. Zoom: buttons "+" and "−" (aria-label "Zoom in" / "Zoom out") with levels 1×, 1.5×,
+   2×, implemented by changing the width of the map image inside a scrollable frame
+   (overflow: auto; the frame is focusable with tabindex="0", role="region" and
+   aria-label "City map, scrollable" so it can be scrolled with the keyboard).
+   Pins keep their % position. "−" is disabled at 1×, "+" at 2×. When zooming, keep the
+   selected place (or the centre) in view.
+4. Respect prefers-reduced-motion for any transitions.
+After all four parts: list every P4 acceptance criterion from PRD.md and how the code
+meets it, and list the new functions in map.js and city-map.js with one sentence each.
+
+
+Part E — fix the layout to match the attached "5 City Map" designs exactly.
+Keep all behaviour from parts A–D; change only layout, placement and markup order.
+
+Desktop (≥ 1280 px) and tablet (follow the tablet design):
+- The map page content is NOT inside the normal page container: full width under the
+  header. Left: a sidebar (about 420 px) with <h1>City map</h1>, the search field,
+  the category filters, the result count and the results list; the list scrolls
+  inside the sidebar (overflow: auto). Right: the map fills ALL remaining width and
+  the full height of the window below the header (height: calc(100dvh - <header
+  height>), use a CSS custom property for the header height, min-height 480px).
+- Remove the intro paragraph.
+- The map must COVER its area without distorting the pins: put the base image and the
+  pins in one inner box; size that box so it covers the map area (box width =
+  max(area width, area height × MAP.width / MAP.height)); the outer frame scrolls
+  (overflow: auto) so the user can pan; on load scroll so MAP.centre is in the middle.
+  Zoom 1× / 1.5× / 2× multiplies this cover size. Recalculate on resize.
+- Map controls ON the map, bottom-right, stacked like the design: "+" and "−" (icon
+  buttons with aria-label "Zoom in" / "Zoom out") and below them a locate button
+  (icon, aria-label "Use my location"). Remove the big "Use my location" button and
+  the "1×" label (announce the zoom level in the existing live region instead).
+  The location message stays in the live region in the sidebar.
+- Place card: an overlay ON the map next to the selected pin, inside the same inner
+  box as the pins (so it moves with zoom and scroll): by default to the right of the
+  pin and vertically centred on it; if it would overflow the right edge of the visible
+  area, show it on the left of the pin; clamp it inside the visible map area. It must
+  not change the map size. Keep focus handling, Close and Esc from part C.
+Mobile (< 768 px): keep the current behaviour (Map / List toggle, bottom sheet), the
+map area is full width and about 70vh high, controls on the map as on desktop.
+Rules as before; every function ≤ 40 lines.
+
+**Changed or rejected by hand:**
+- Output accepted after review, no manual changes.

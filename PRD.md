@@ -98,7 +98,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P1 | Home | P2, P5, P7 (cards) | 3 | done |
 | P2 | Sights list (`sight-card`) | P0, P0-C | 1 | done |
 | P3 | Sight detail | P2 | 1 | done |
-| P4 | City map | P0, P0-C | 1–2 | planned |
+| P4 | City map | P0, P0-C | 1–2 | done |
 | P5 | News list (`news-card`) | P0, P0-C | 1 | done |
 | P6 | Article | P5 | 1 | planned |
 | P7 | Event calendar (`event-item`) | P0, P0-C | 2 | done |
@@ -167,7 +167,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user selects "Show on city map", **then** `map.html?place=<id>` opens with that place selected.
   - **When** the `id` does not exist, **then** a "Sight not found" message with a link back to the Sights list is shown.
 
-### P4: City map — status: planned
+### P4: City map — status: done
 - **Depends on:** P0, P0-C
 - **User story:** As a visitor, I want to find springs, parking and viewpoints on a map and get directions so that I can reach them (flow B, UC-1).
 - **Acceptance criteria:**
@@ -351,3 +351,7 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-09 — [P13] — No Figma frame: the Accessibility page is built from the Getting here text blocks and its tinted call-out box (P11). It repeats the display-settings buttons with visible percentages ("A− 90 %"), then the statement: target WCAG 2.2 AA (partly compliant), what we have done, known limitations, how we tested, contact (e-mail, phone, contact form with the topic "Accessibility") and the review date.
 - 2026-12-09 — [P13] — Opening hours on the info centre page (P9) may now wrap — at 320 px with A+ the `nowrap` hours column made the page scroll sideways; found by checking all 12 pages at 320 / 390 / 768 / 1024 / 1280 / 1440 px with A+ and high contrast.
 - 2026-12-09 — [P13] — In the utility bar the buttons follow the Figma "Final design" header (desktop frame): plain muted text "A− A A+" and "◐ High contrast" (decorative SVG icon, `aria-hidden`); the chosen option is bold, underlined and darker, not shown by colour alone; each button stays 44 px high. The frame shows only desktop, so mobile and tablet use the same style. On the Accessibility page the buttons keep the chip style of the filters.
+- 2026-12-08 — [P4] — Base map of the city centre exported from OpenStreetMap (static image, "© OpenStreetMap contributors", ODbL, credited on the map and in design/ASSETS.md); pins, filters, list and place card are interactive on top of it — a real map API (tiles, free zoom) is third-party integration planned for the next semester.
+- 2026-12-09 — [P4] — Zoom "+ / −" enlarges the static base map inside a scrollable frame (levels 1×, 1.5×, 2×); pins are positioned in % so they stay in place — no tiles or free zoom without a map API.
+- 2026-12-09 — [P4] — Map settings (image, geographic bounds, attribution, city-centre point for distances) live in config.js (MAP) — next semester a map provider replaces them in one place (H3).
+- 2026-12-09 — [P4] — Desktop layout follows the Figma design: sidebar + map filling the rest of the window; the base map covers the area via a scrollable inner box (pins and place card positioned in the same box, so they stay exact); place card is an overlay next to the selected pin.
