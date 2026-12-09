@@ -145,6 +145,7 @@
       </div>
 
       <p id="map-selection-status" class="visually-hidden" aria-live="polite"></p>
+      <p id="map-notice" class="state state--empty map-notice" role="status" hidden></p>
 
       <div class="map-layout">
         <aside class="map-sidebar stack" aria-label="Map filters and places">
@@ -204,7 +205,10 @@
           <div id="map-results" class="map-results-wrap"></div>
         </aside>
 
-        <div id="city-map" class="map-stage"></div>
+        <div id="map-stage" class="map-stage">
+          <div id="city-map" class="map-canvas"></div>
+          <section id="place-card" class="place-card" aria-labelledby="place-card-title" hidden></section>
+        </div>
       </div>
     </div>
   </main>

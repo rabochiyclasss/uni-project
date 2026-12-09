@@ -458,5 +458,24 @@ g. On load read ?category=<category> (one value; used by the Tourist info centre
    filters in the URL with history.replaceState (no reload).
 Rules as in part A; every function ≤ 40 lines.
 
+Part C of 4 — place card. Follow the "5 City Map" designs.
+Selecting a pin or a list item opens the place card for that place:
+- content: category label, name (heading), shortText, opening hours,
+  "Get directions" — a link built with EXTERNAL.directions(lat, lng) from config.js,
+  target="_blank", rel="noopener", visually hidden "(opens in a new tab)" —
+  and "Details" → sight.html?id=<sightId>, shown only when sightId is not null;
+- desktop (≥ 768 px): a side panel next to the map; below 768 px: a bottom sheet over
+  the map;
+- a Close button (aria-label "Close place details"); Esc also closes it; after closing,
+  focus returns to the pin or list item that opened it; when it opens, focus moves to
+  the card heading (tabindex="-1");
+- the selected pin keeps aria-pressed="true"; closing the card clears the selection.
+URL: the selected place is kept as ?place=<id> (history.replaceState, together with
+the filters). On load, ?place=<id> is matched first against place.id, then against
+place.sightId (links from Sight detail use the sight id); the matching place is
+selected, its category checkbox checked if it was off, and the card opened.
+Unknown id → a polite message "This place is not on the map" and the normal map.
+Rules as before; respect prefers-reduced-motion for the bottom-sheet animation.
+
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.
