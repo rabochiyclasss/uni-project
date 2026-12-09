@@ -26,8 +26,9 @@
   <link rel="stylesheet" href="css/components/display-settings.css">
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
-
+  <link rel="stylesheet" href="css/pages/event-detail.css">
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/event-detail.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -136,11 +137,20 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>Event detail</h1>
-      <!-- content in P8 -->
+  <div class="container section">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span aria-hidden="true">/</span>
+      <a href="events.html">Events</a>
+      <span aria-hidden="true">/</span>
+      <span aria-current="page">Event detail</span>
+    </nav>
+
+    <div id="event-detail" class="event-detail" aria-live="polite">
+      <!-- Event content will be rendered here by JavaScript -->
     </div>
-  </main>
+  </div>
+</main>
 
   <footer class="site-footer">
     <div class="container footer-inner">

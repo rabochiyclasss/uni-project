@@ -42,12 +42,18 @@ button {
 /* Base document styles */
 body {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   font-family: var(--font-body);
   font-size: var(--fs-base);
   line-height: 1.6;
   color: var(--color-text);
   background-color: var(--color-bg);
   overflow-wrap: break-word;
+}
+
+main {
+  flex: 1;
 }
 
 /* Headings */
