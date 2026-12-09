@@ -394,3 +394,31 @@ manual-check list in evidence/a11y/p12-manual.md
 - Testing in the browser showed that the results and "No results" blocks stayed visible with the
   `hidden` attribute, because their `display: flex` overrides it; fixed with a `[hidden] { display: none; }`
   rule in search.css.
+
+## P13: Accessibility page, text size and high contrast
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Task: increment P13 "Accessibility page, text size, high contrast" from PRD.md Section 6 (GitHub issue #16).
+Implement exactly its acceptance criteria.
+- A− / A / A+ in the utility bar change the base font size to 90 / 100 / 125 % without horizontal scroll or
+  overlapping text; "High contrast" applies the high-contrast token set from DESIGN.md (already in tokens.css)
+  and has aria-pressed; both choices are kept across pages in localStorage.
+- Use the empty utility-bar slot P0 left for the controls on all 12 pages; own files for the component and the
+  page (no changes to tokens.css, base.css or main.js). No Figma frame for the Accessibility page: build it from
+  the components of the existing pages (PRD Section 7, 2026-12-06).
+- accessibility.html shows an accessibility statement: WCAG 2.2 AA target, known limitations, contact.
+- Tokens only, mobile-first (768 / 1280 px), Flexbox/Grid, functions ≤ 40 lines,
+  0 errors in the W3C validators.
+After the code, update PRD §6/§7, EVALUATION and AI-LOG and list how each acceptance criterion is met.
+
+output - display-settings.js and display-settings.css, controls in the utility bar of all 12 pages,
+accessibility.html <main>, css/pages/accessibility.css, PRD §6/§7, EVALUATION rows,
+manual-check list in evidence/a11y/p13-manual.md
+
+**Changed or rejected by hand:**
+- Checking all 12 pages with A+ at 320 px showed that the info centre opening hours scrolled sideways
+  (`white-space: nowrap` in info-centre.css); the rule was removed and DoD item A27 added.
+- The first idea, an ES module started from main.js, was rejected: the saved high contrast would flash in the
+  default colours on every page load, so the settings script runs as a classic script in <head>.

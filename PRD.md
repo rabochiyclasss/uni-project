@@ -107,7 +107,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P10 | Contact form (on info centre page) | P9 | 2 | done |
 | P11 | Getting here | P0 | 3 | done |
 | P12 | Site search + results page | P2, P5, P7 | 3 | done |
-| P13 | Accessibility page, text size, high contrast | P0 | 2 | planned |
+| P13 | Accessibility page, text size, high contrast | P0 | 2 | done |
 | P14 | Release quality (SEO, performance, a11y, validation) | P1–P13 | 4 | planned |
 
 ---
@@ -252,7 +252,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the term is shorter than 2 characters, **then** an inline message asks for at least 2 characters and no search runs.
   - **When** nothing matches, **then** "No results for '<term>'" with links to Sights, City map and News is shown.
 
-### P13: Accessibility page, text size and high contrast — status: planned
+### P13: Accessibility page, text size and high contrast — status: done
 - **Depends on:** P0
 - **User story:** As a visitor with low vision, I want to enlarge text and switch to high contrast so that I can read the site comfortably.
 - **Acceptance criteria:**
@@ -342,3 +342,12 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-09 — [P12] — Only upcoming events are searched (end not in the past), newest news first and events by date — same rules as the P5 and P7 lists, so search never links to an event the calendar hides.
 - 2026-12-09 — [P12] — The page has its own search form (prefilled with the term) for a new search; terms shorter than 2 characters (after trimming) show "Error: Enter at least 2 characters to search." under it with `aria-invalid` and `aria-describedby`, and nothing is searched — also when the header or hero form sent a short term, because those forms are shared P0/P1 markup and stay unchanged.
 - 2026-12-09 — [P12] — The term is shown in the `h1` and the tab title ("Results for “spa” — Search — Karlovy Vary") with `textContent` only (no HTML injection); one `role="status"` summary ("13 results for “spa”" / "No results for “zzqx”") is announced once after all groups have loaded.
+- 2026-12-09 — [P13] — The A− / A / A+ and High contrast buttons are static HTML in the utility-bar slot that P0 left for them, on all 12 pages, and are shown on every viewport (P0 hid the slot below 768 px; one rule changed in `header.css`) — low-vision visitors on phones need them most; static markup causes no layout shift.
+- 2026-12-09 — [P13] — Own files `js/components/display-settings.js` and `css/components/display-settings.css`, linked in the head of every page; `main.js`, `tokens.css` and `base.css` stay unchanged — the high-contrast colours were already in `tokens.css` (P0-D).
+- 2026-12-09 — [P13] — `display-settings.js` is a small classic script in `<head>`, not an ES module — modules run only after the page is parsed, so a saved high-contrast or A+ choice would first flash in the default look on every page; this script sets `data-text-size` and `data-contrast` on `<html>` before the first paint. One click listener on the document serves every button set, and the `storage` event keeps other open tabs in step.
+- 2026-12-09 — [P13] — Text size changes the root `font-size` (90 % / 100 % / 125 %); every size in the CSS is in rem, so all text, spacing and the 44 px buttons scale with it. Saved in `localStorage` (`kv-text-size`, `kv-contrast`); if storage is blocked the choice still applies to the current page (listed as a known limitation).
+- 2026-12-09 — [P13] — Text size uses three toggle buttons with `aria-pressed` in a `role="group"` labelled "Text size", and High contrast one toggle button with `aria-pressed` — the same chip pattern as the filters (P2); the visible "A−", "A", "A+" are part of the accessible name ("A− smaller text") so speech-input users can say what they see (WCAG 2.5.3).
+- 2026-12-09 — [P13] — High contrast also sets `color-scheme: dark`, so native controls (date pickers, select, scrollbars) are drawn light on black and stay visible.
+- 2026-12-09 — [P13] — No Figma frame: the Accessibility page is built from the Getting here text blocks and its tinted call-out box (P11). It repeats the display-settings buttons with visible percentages ("A− 90 %"), then the statement: target WCAG 2.2 AA (partly compliant), what we have done, known limitations, how we tested, contact (e-mail, phone, contact form with the topic "Accessibility") and the review date.
+- 2026-12-09 — [P13] — Opening hours on the info centre page (P9) may now wrap — at 320 px with A+ the `nowrap` hours column made the page scroll sideways; found by checking all 12 pages at 320 / 390 / 768 / 1024 / 1280 / 1440 px with A+ and high contrast.
+- 2026-12-09 — [P13] — In the utility bar the buttons follow the Figma "Final design" header (desktop frame): plain muted text "A− A A+" and "◐ High contrast" (decorative SVG icon, `aria-hidden`); the chosen option is bold, underlined and darker, not shown by colour alone; each button stays 44 px high. The frame shows only desktop, so mobile and tablet use the same style. On the Accessibility page the buttons keep the chip style of the filters.

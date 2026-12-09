@@ -22,6 +22,9 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/display-settings.css">
+  <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
+  <script src="js/components/display-settings.js"></script>
   <link rel="stylesheet" href="css/components/states.css">
   <link rel="stylesheet" href="css/components/chips.css">
   <link rel="stylesheet" href="css/components/event-item.css">
@@ -45,8 +48,14 @@
 
         <p class="utility-bar__note">Student project — for teaching purposes only</p>
 
-        <div class="utility-bar__controls">
-          <!-- Text-size (A− / A / A+) and High contrast controls will be added in P13 -->
+        <!-- Display settings (P13): js/components/display-settings.js -->
+        <div class="utility-bar__controls display-settings">
+          <div class="display-settings__group" role="group" aria-label="Text size">
+            <button type="button" class="display-settings__btn" data-text-size="small" aria-pressed="false">A−<span class="visually-hidden"> smaller text</span></button>
+            <button type="button" class="display-settings__btn" data-text-size="normal" aria-pressed="true">A<span class="visually-hidden"> normal text size</span></button>
+            <button type="button" class="display-settings__btn" data-text-size="large" aria-pressed="false">A+<span class="visually-hidden"> larger text</span></button>
+          </div>
+          <button type="button" class="display-settings__btn" data-contrast-toggle aria-pressed="false"><svg class="display-settings__icon" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13Z" fill="currentColor"/></svg>High contrast</button>
         </div>
       </div>
     </div>
