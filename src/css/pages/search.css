@@ -1,0 +1,167 @@
+/* ==========================================================================
+   Search Results Page — Search Form, Result Summary & Three Result Groups
+   No Figma frame: built from the News search bar (P5), the Sights and News
+   card grids (P2, P5) and the event rows (P7). Mobile-first; breakpoints
+   768px and 1280px; colours only via tokens.
+   ========================================================================== */
+
+/* A long search term without spaces must wrap instead of causing horizontal scroll */
+.search-intro h1,
+.search-summary {
+  overflow-wrap: anywhere;
+}
+
+.search-intro__text {
+  max-width: 44rem;
+  color: var(--color-text-muted);
+}
+
+/* Page search form: label above, field and button in one row */
+.search-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 36rem;
+}
+
+.search-form__label {
+  font-weight: 600;
+}
+
+.search-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.search-form__input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+/* Error state: thicker error border plus the "Error:" text (never colour alone) */
+.search-form__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 0.0625rem var(--color-error);
+}
+
+.search-form__submit {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-4);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
+}
+
+.search-form__submit:hover {
+  text-decoration: underline;
+}
+
+.search-form__error {
+  color: var(--color-error);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+/* Result summary (live region) */
+.search-summary {
+  font-size: var(--fs-lg);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.search-summary:empty {
+  display: none;
+}
+
+/* "No results" box with links to Sights, City map and News */
+.search-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.search-empty[hidden],
+.search-results[hidden] {
+  display: none;
+}
+
+.search-empty__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-empty__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 600;
+}
+
+/* Result groups: heading with count, underlined like the event-calendar months */
+.search-group__heading {
+  font-size: var(--fs-xl);
+  color: var(--color-text);
+  padding-bottom: var(--space-2);
+  border-bottom: 0.125rem solid var(--color-primary);
+}
+
+.search-group__count {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* Card grids: 1 column on mobile */
+.search-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+/* Event rows */
+.search-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+/* Tablet breakpoint (768px): 2-column card grids */
+@media (min-width: 768px) {
+  .search-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+  }
+}
+
+/* Desktop breakpoint (1280px): 4 sights or 3 news cards per row, as on their list pages */
+@media (min-width: 1280px) {
+  .search-grid--sights {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .search-grid--news {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

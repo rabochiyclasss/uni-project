@@ -23,8 +23,14 @@
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/sight-card.css">
+  <link rel="stylesheet" href="css/components/news-card.css">
+  <link rel="stylesheet" href="css/components/event-item.css">
+  <link rel="stylesheet" href="css/pages/search.css">
 
   <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/search.js"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -127,9 +133,56 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
-      <h1>Search results</h1>
-      <!-- content in P12 -->
+    <div class="container section stack">
+      <div class="search-intro stack stack--sm">
+        <h1 id="search-title">Search results</h1>
+        <p class="search-intro__text">Find sights, news and events in Karlovy Vary.</p>
+      </div>
+
+      <form id="search-form" class="search-form" role="search" aria-label="Search the site" action="search.html" method="get" novalidate>
+        <label class="search-form__label" for="search-input">Search sights, news and events</label>
+        <div class="search-form__row">
+          <input
+            id="search-input"
+            class="search-form__input"
+            type="search"
+            name="q"
+            autocomplete="off"
+            required
+            minlength="2"
+          >
+          <button class="search-form__submit" type="submit">Search</button>
+        </div>
+        <p id="search-error" class="search-form__error" hidden></p>
+      </form>
+
+      <p id="search-summary" class="search-summary" role="status"></p>
+
+      <div id="search-empty" class="search-empty" hidden>
+        <p>Try a different word, or browse:</p>
+        <ul class="search-empty__links">
+          <li><a href="sights.html">Sights</a></li>
+          <li><a href="map.html">City map</a></li>
+          <li><a href="news.html">News</a></li>
+        </ul>
+      </div>
+
+      <div id="search-results" class="search-results stack stack--lg" hidden>
+        <section class="search-group stack stack--sm" aria-labelledby="search-sights-heading">
+          <h2 id="search-sights-heading" class="search-group__heading">Sights <span id="search-sights-count" class="search-group__count"></span></h2>
+          <div id="search-sights"></div>
+        </section>
+
+        <section class="search-group stack stack--sm" aria-labelledby="search-news-heading">
+          <h2 id="search-news-heading" class="search-group__heading">News <span id="search-news-count" class="search-group__count"></span></h2>
+          <div id="search-news"></div>
+        </section>
+
+        <section class="search-group stack stack--sm" aria-labelledby="search-events-heading">
+          <h2 id="search-events-heading" class="search-group__heading">Events <span id="search-events-count" class="search-group__count"></span></h2>
+          <div id="search-events"></div>
+        </section>
+      </div>
     </div>
   </main>
 
