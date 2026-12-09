@@ -1,4 +1,4 @@
-﻿
+
 import { loadInto } from '../ui-states.js';
 import { renderCityMap } from '../components/city-map.js';
 import { EXTERNAL } from '../config.js';
@@ -209,7 +209,7 @@ function initEventDetail() {
       { label: 'Date', value: formatEventDate(event.start) },
       {
         label: 'Time',
-        value: `${formatEventTime(event.start)} â€“ ${formatEventTime(event.end)}`,
+        value: `${formatEventTime(event.start)} – ${formatEventTime(event.end)}`,
       },
       { label: 'Venue', value: event.venue },
       {
