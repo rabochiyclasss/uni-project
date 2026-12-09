@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="css/components/header.css">
   <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/components/display-settings.css">
+  <link rel="stylesheet" href="css/pages/accessibility.css">
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
 
@@ -135,9 +136,93 @@
   </header>
 
   <main id="main" tabindex="-1">
-    <div class="container section">
+    <div class="container section accessibility">
       <h1>Accessibility</h1>
-      <!-- content in P13 -->
+      <p class="accessibility__intro">
+        We want everyone to be able to plan a visit to Karlovy Vary on this website, also with low vision,
+        with the keyboard only or with a screen reader. On this page you can change the text size and colours,
+        and read what we have done, what does not work well yet and how to tell us about a problem.
+      </p>
+
+      <!-- Display settings: the same buttons as in the utility bar, kept in sync by display-settings.js -->
+      <section class="accessibility__settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Display settings</h2>
+        <p>
+          These buttons are also at the top of every page. Your choice is saved in this browser
+          and stays on when you open other pages of the site.
+        </p>
+        <div class="accessibility__controls display-settings">
+          <div class="accessibility__control">
+            <h3 id="text-size-title">Text size</h3>
+            <div class="display-settings__group" role="group" aria-labelledby="text-size-title">
+              <button type="button" class="display-settings__btn" data-text-size="small" aria-pressed="false">A&minus; 90&nbsp;%<span class="visually-hidden"> smaller text</span></button>
+              <button type="button" class="display-settings__btn" data-text-size="normal" aria-pressed="true">A 100&nbsp;%<span class="visually-hidden"> normal text size</span></button>
+              <button type="button" class="display-settings__btn" data-text-size="large" aria-pressed="false">A+ 125&nbsp;%<span class="visually-hidden"> larger text</span></button>
+            </div>
+          </div>
+          <div class="accessibility__control">
+            <h3 id="contrast-title">Colours</h3>
+            <button type="button" class="display-settings__btn" data-contrast-toggle aria-pressed="false" aria-describedby="contrast-hint">High contrast</button>
+            <p id="contrast-hint" class="accessibility__hint">White and yellow text on a black background.</p>
+          </div>
+        </div>
+        <p>
+          For text larger than 125&nbsp;%, use the zoom of your browser (Ctrl and + on Windows,
+          Cmd and + on a Mac). The site works up to 200&nbsp;% zoom without scrolling sideways.
+        </p>
+      </section>
+
+      <section class="accessibility__statement" aria-labelledby="statement-title">
+        <h2 id="statement-title">Accessibility statement</h2>
+        <p>
+          This statement covers the website karlovyvary-guide.example. It is a student project of the
+          Czech University of Life Sciences Prague, made for teaching purposes only.
+        </p>
+
+        <h3>Our target</h3>
+        <p>
+          We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at level AA.
+          The site is partly compliant: the known limitations are listed below.
+        </p>
+
+        <h3>What we have done</h3>
+        <ul class="accessibility__list">
+          <li>Every page has a "Skip to main content" link, one main heading and headings in a logical order.</li>
+          <li>All menus, filters, accordions and forms work with the keyboard and show a clearly visible focus ring.</li>
+          <li>All text and background colours have a contrast of at least 4.5&nbsp;:&nbsp;1, and at least 3&nbsp;:&nbsp;1 for buttons and form borders.</li>
+          <li>Photos have a text alternative; form errors are written in text next to the field, not shown by colour alone.</li>
+          <li>Results of filters, searches and forms are announced to screen readers.</li>
+          <li>Animations are turned off when your device asks for reduced motion.</li>
+        </ul>
+
+        <h3>Known limitations</h3>
+        <ul class="accessibility__list">
+          <li>The location maps are simplified drawings, not exact maps. Their text alternative names the place and its address, and "Get directions" opens the exact location.</li>
+          <li>Google Maps and IDOS (train and bus timetables) are external websites. We cannot control how accessible they are.</li>
+          <li>Text size and contrast are saved in your browser. If your browser blocks saving (for example in some private windows), the choice is kept only on the current page.</li>
+          <li>The high-contrast mode of this site has not been tested together with the contrast themes of Windows.</li>
+          <li>We have tested the site with the keyboard, axe DevTools and the NVDA screen reader on Windows. It has not yet been tested with VoiceOver on a Mac, iPhone or iPad.</li>
+        </ul>
+
+        <h3>How we tested</h3>
+        <p>
+          Each page is checked with the W3C HTML and CSS validators and axe DevTools, and by hand with the
+          keyboard only and the NVDA screen reader, at screen widths from 320 to 1440 pixels.
+        </p>
+
+        <h3>Contact and feedback</h3>
+        <p>
+          If something on this site is hard to use, or you need information in another format, please tell us.
+          We will try to fix it or send you the information another way.
+        </p>
+        <ul class="accessibility__list">
+          <li>E-mail: <a href="mailto:info@karlovyvary-guide.example">info@karlovyvary-guide.example</a></li>
+          <li>Phone: <a href="tel:+420000000000">+420 000 000 000</a></li>
+          <li>Or use the <a href="info-centre.html#contact-title">contact form of the Tourist info centre</a> (topic "Accessibility").</li>
+        </ul>
+
+        <p class="accessibility__date">This statement was last reviewed on <time datetime="2026-12-09">9 December 2026</time>.</p>
+      </section>
     </div>
   </main>
 
