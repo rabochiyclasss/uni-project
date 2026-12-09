@@ -1,0 +1,171 @@
+/* ==========================================================================
+   P10 Contact form (on info-centre.html) — no Figma frame; built from the
+   form-field and button rules in design/DESIGN.md §5 and the P9 card style.
+   Mobile-first; colours, sizes and spacing only through tokens (DoD A13).
+   Breakpoints 768px and 1280px; layout with Flexbox and Grid only.
+   ========================================================================== */
+
+.contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-5);
+  margin-top: var(--space-6);
+}
+
+.contact__intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.contact__title {
+  font-size: var(--fs-2xl);
+}
+
+.contact__lead {
+  max-width: 60ch;
+  font-size: var(--fs-lg);
+  color: var(--color-text-muted);
+}
+
+.contact__note {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* The form card: same surface and border as the P9 main centre card */
+.contact__form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+  min-width: 0;
+  padding: var(--space-5);
+  border: 0.0625rem solid var(--color-surface-alt);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+/* One field: label, optional hint, control, error text below */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.field__label {
+  font-weight: 600;
+}
+
+.field__hint {
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+/* Form fields from DESIGN.md: bg background, 1px border, at least 44 px high */
+.field__input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: var(--space-2) var(--space-3);
+  border: 0.0625rem solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+
+.field__input--area {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+/* Error state: error-coloured, thicker border plus the message text (never colour alone) */
+.field__input[aria-invalid="true"] {
+  border-color: var(--color-error);
+  box-shadow: inset 0 0 0 0.0625rem var(--color-error);
+}
+
+.field__error {
+  color: var(--color-error);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+}
+
+.field__error:empty {
+  display: none;
+}
+
+/* "Error: " prefix so the message is clear also without colour */
+.field__error::before {
+  content: "Error: ";
+}
+
+/* Primary button from DESIGN.md, min. 44 x 44 px */
+.contact__button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 3rem;
+  padding: var(--space-2) var(--space-5);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 500;
+}
+
+.contact__button:hover {
+  text-decoration: underline;
+}
+
+/* "Sending…": disabled look by text and cursor, colours stay an allowed pair */
+.contact__button:disabled {
+  cursor: progress;
+  text-decoration: none;
+}
+
+/* Result messages: hidden while empty, shown in the shared state box when filled */
+.contact__result:empty {
+  display: none;
+}
+
+.contact__result--success:not(:empty) {
+  padding: var(--space-4);
+  border: 0.0625rem solid var(--color-success);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg);
+  color: var(--color-success);
+  font-weight: 600;
+}
+
+/* Tablet: name and e-mail side by side, topic, message and button full width */
+@media (min-width: 768px) {
+  .contact__form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4) var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .field--wide,
+  .contact__submit,
+  .contact__result {
+    grid-column: 1 / -1;
+  }
+
+  .contact__button {
+    width: auto;
+  }
+}
+
+/* Desktop: introduction on the left, form on the right */
+@media (min-width: 1280px) {
+  .contact {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .contact__title {
+    font-size: var(--fs-3xl);
+  }
+}
