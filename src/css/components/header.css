@@ -7,7 +7,7 @@
   background-color: var(--color-bg);
 }
 
-/* Utility bar (teaching note visible everywhere; links shown from 768px) */
+/* Utility bar (teaching note and display settings visible everywhere; links shown from 768px) */
 .utility-bar {
   background-color: var(--color-surface);
   border-bottom: 0.0625rem solid var(--color-surface-alt);
@@ -65,7 +65,7 @@
 }
 
 .utility-bar__controls {
-  display: none;
+  display: flex;
   align-items: center;
   gap: var(--space-3);
 }
@@ -242,11 +242,6 @@
 @media (min-width: 768px) {
   .utility-bar__links {
     display: flex;
-  }
-
-  .utility-bar__controls {
-    display: flex;
-    min-width: 8rem;
   }
 
   .site-logo {

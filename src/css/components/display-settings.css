@@ -1,0 +1,65 @@
+/* ==========================================================================
+   Display settings — text size (A− / A / A+) and high contrast (P13)
+   Used in the utility bar of every page and on accessibility.html.
+   js/components/display-settings.js sets data-text-size and data-contrast
+   on <html>; the colours of the high-contrast mode are in tokens.css.
+   Tokens only (DoD A13); buttons follow the chip style from DESIGN.md §5.
+   ========================================================================== */
+
+/* Text size: every size in the site is in rem, so the root size scales all text */
+html[data-text-size="small"] {
+  font-size: 90%;
+}
+
+html[data-text-size="large"] {
+  font-size: 125%;
+}
+
+/* High contrast: native controls (date picker, select, scrollbars) also turn dark */
+html[data-contrast="high"] {
+  color-scheme: dark;
+}
+
+/* Button set: text-size group and contrast toggle side by side, wrapping if needed */
+.display-settings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-3);
+}
+
+.display-settings__group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+/* Chip-style toggle button, min. 44 x 44 px (DESIGN.md §5) */
+.display-settings__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: var(--space-1) var(--space-3);
+  border: 0.0625rem solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg);
+  color: var(--color-primary);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.display-settings__btn:hover {
+  background-color: var(--color-surface-alt);
+  text-decoration: underline;
+}
+
+/* Selected state looks like the primary button; aria-pressed carries the meaning */
+.display-settings__btn[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
