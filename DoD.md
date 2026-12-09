@@ -34,6 +34,7 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 | A23 | **Detail pages:** Do template pages (`sight.html`, `article.html`, `event.html`) set a unique `document.title`, meta description and canonical for the loaded item, and show a "not found" message for an unknown `id`? | Open two different `?id=` values and one invalid id; check the tab title and DevTools → Elements → `<head>`. |
 | A24 | **External hand-offs:** Do links to Google Maps, IDOS, `tel:` and `mailto:` work, and do links opening a new tab say so (visible icon + text for screen readers) and use `rel="noopener"`? | Manual click on each link; VoiceOver/NVDA reads "opens in a new tab". |
 | A26 | **Hidden states:** Is every element that JS shows or hides with the `hidden` attribute really hidden (no `display` rule in the CSS overrides it)? | Trigger each state of the page (loading, empty, error, no results, inline message) in Chrome and check that only that state is visible; every class with a `display` value that is toggled with `hidden` has a `[hidden] { display: none; }` rule. |
+| A27 | **Text size:** With A+ (125 %) and high contrast on, is there still no horizontal scroll at 320 px and no overlapping or unreadable text? | Click A+ and High contrast in the utility bar, then DevTools device mode at 320 / 768 / 1440 px. |
 
 
 ## Part B — Release (checked once in P9, before creating the ZIP)
@@ -57,3 +58,4 @@ _Append-only. Format: `YYYY-MM-DD — new item # — bug that caused it`._
 - 2026-12-05 — removed A25 (mandatory PR review) — not enough time left in the semester; team merges its own PRs.
 - 2026-12-06 — A8 changed: pages without Figma frames are compared with the wireframed page they are built from — no time to design the 7 remaining pages.
 - 2026-12-09 — new item A26 — P12: the search results and the "No results" box stayed visible with `hidden`, because their `display: flex` (`.stack`) overrides the attribute; found while testing the short-term and no-results states.
+- 2026-12-09 — new item A27 — P13: at 320 px with A+ (125 %) the opening-hours table of the info centre page (P9) scrolled sideways, because its hours column did not wrap; A8 only checked 320 px at the default text size.
