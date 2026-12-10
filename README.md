@@ -49,6 +49,7 @@ See [PRD.md — Section 3.1](PRD.md#31-stack-and-justification) for the full sta
 ├── DoD.md                    # Definition of Done checklists and verification commands
 ├── AI-LOG.md                 # Record of AI tools and key prompts used per increment
 ├── EVALUATION.md             # Final evaluation against acceptance criteria and DoD
+├── DOCUMENTATION.md          # Part 3: procedures, AI agents, orchestration, standards
 ├── design/                   # Visual design documentation and source files
 │   ├── DESIGN.md             # Colour contrast table, typography, and component specs
 │   ├── ASSETS.md             # Origin and licence log for images and rewritten texts
@@ -58,6 +59,7 @@ See [PRD.md — Section 3.1](PRD.md#31-stack-and-justification) for the full sta
 │   ├── lighthouse/           # Mobile Lighthouse HTML reports
 │   ├── screenshots/          # Cross-browser verification screenshots
 │   └── validators/           # W3C HTML/CSS and Schema.org validation screenshots
+├── scripts/                  # Development scripts (data check, images, sitemap)
 └── src/                      # Application root served by the local HTTP server
     ├── index.html            # Home page and shared page template
     ├── sights.html           # Sights list page
@@ -104,6 +106,7 @@ See [PRD.md — Section 3.1](PRD.md#31-stack-and-justification) for the full sta
 - [DoD.md](DoD.md) — per-increment and release Definition of Done checklists
 - [AI-LOG.md](AI-LOG.md) — log of AI tools and key prompts
 - [EVALUATION.md](EVALUATION.md) — final quality verification and reflection
+- [DOCUMENTATION.md](DOCUMENTATION.md) — how we worked: procedures, AI agents, orchestration and standards
 - [design/DESIGN.md](design/DESIGN.md) — visual design tokens and WCAG contrast ratios
 - [design/ASSETS.md](design/ASSETS.md) — asset origins, licences, and citations
 - [evidence/](evidence/) — Lighthouse reports, validator proofs, accessibility notes, and screenshots

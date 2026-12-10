@@ -33,7 +33,8 @@ Current Chrome, Firefox, Safari, Edge (J1). Mobile-first; breakpoints `min-width
 
 ### 3.3 Folder structure
 ```
-README.md  PRD.md  DoD.md  AI-LOG.md  EVALUATION.md
+README.md  PRD.md  DoD.md  AI-LOG.md  EVALUATION.md  DOCUMENTATION.md
+scripts/   check-data.py  make-images.py  make-sitemap.py
 design/    DESIGN.md  ASSETS.md  source/
 evidence/  lighthouse/  validators/  a11y/  screenshots/
 src/
@@ -372,3 +373,5 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-10 — [P14] — Sights: on the first load the other cards are added after the first photo has loaded (`components/after-image.js`) — the first photo is the LCP element and does not share the connection with the other photos.
 - 2026-12-10 — [P14] — On mobile the last breadcrumb stays on one line and is shortened with "…", and the article title keeps the height of two lines while it loads — the content below moved when the real title arrived; the full title is the h1 directly below.
 - 2026-12-10 — [P14] — The location map of the Tourist info centre is now the saved city map of P4 with one pin, not the schematic drawing (replaces the P9 decision of 2026-12-07) — P4 did not exist when P9 was built; the real map shows where the centre is. Still no API: the image is in src/assets/map/. Event detail and Tourist info centre share `components/location-map.js`; the pin is not a button there, because it has no action, and the map keeps the pin in view when the window changes its size. The map image makes the LCP of the info centre 2.46 s (1.70 s before), still within the limit. The map is zoomed in 1.6 times, so the streets around the centre can be read; a bigger zoom would be blurred (the image is 1600 px wide) and it only scrolls sideways, so the mouse wheel still scrolls the page.
+- 2026-12-10 — [submission] — Two ZIP files, as the assignment asks: the website (src/, scripts/, all documents, design/, evidence/) and the documentation (DOCUMENTATION.md, AI-LOG.md, design/) — AI-LOG.md and design/ are in both, so each ZIP can be read alone.
+- 2026-12-10 — [submission] — The accessibility statement describes the current state: location maps are images with one pin (not drawings since P14), and it says where VoiceOver was used.

@@ -4,13 +4,11 @@ How AI was used in this project (requirement A5): the tools used and the key pro
 Only key prompts are logged (the one that generated the main code, prompts that changed the approach, and bug-fix prompts), not every small follow-up.
 
 ## Tools used in the project
-- Claude (claude.ai / Claude Code), GitHub Copilot, Gemini
+- Claude (claude.ai / Claude Code), GitHub Copilot, Gemini, ChatGPT
 
 ---
 
-## Template (copy for every increment)
-
-### P0: Foundation
+## P0: Foundation
 **Tools:**
 1. Claude, Gemini
 
@@ -424,7 +422,7 @@ manual-check list in evidence/a11y/p13-manual.md
   default colours on every page load, so the settings script runs as a classic script in <head>.
 
 
-  ## ## P4: City map
+## P4: City map
 **Tools:**
 1. Claude (Claude Code, working in the local repository)
 
@@ -534,7 +532,7 @@ Rules as before; every function ≤ 40 lines.
 **Changed or rejected by hand:**
 - Output accepted after review, no manual changes.
 
-### P6: Article detail
+## P6: Article detail
 **Tools:**
 1. ChatGPT
 
@@ -543,7 +541,7 @@ Rules as before; every function ≤ 40 lines.
 
 ---
 
-### P8: Event detail + .ics
+## P8: Event detail + .ics
 **Tools:**
 1. ChatGPT
 
