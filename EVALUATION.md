@@ -118,25 +118,21 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | B6 | Authors on the home page | met | [src/index.html](src/index.html), section "About this project": Samuel Brabec, Ivan Budko, Büşra Tarhan |
 | B7 | Run from ZIP on a fresh machine | partly met | unzipped into a new folder and started with the README commands, on the same computer: 0 problems. Still to do: a team member who did not make the ZIP repeats it on another computer |
 | B8 | ZIP contents | met | the web ZIP was listed after it was made: README, PRD, DoD, AI-LOG, EVALUATION, DOCUMENTATION, `design/`, `evidence/`, `scripts/`, `src/`; no `node_modules`, `.git` or `.DS_Store` |
-| B9 | This evaluation is complete | partly met | sections 1 and 2 are filled in and the note on lab data is at the top; the reflection (section 3) and the read-through by all three members are still missing |
+| B9 | This evaluation is complete | partly met | all sections are filled in and the note on lab data is at the top; the read-through by all three members is still missing |
 
 ## 3. Reflection (about half a page)
-- Which acceptance criteria or DoD items caught real problems: 
-- The DoD caught a few issues, including lighthouse limits in P14, where 7 of the 12 pages scored below 90, mainly because of the footer behaviour - we can't see this in localhost.
-- The detail page and the external link checks (A23 and A24) showed that Event detail had no title of its own and also didn't say "Get directions" opens a new tab (even if P8 was)
-- already marked as done. Lastly, in P12, the hidden results were still visible on the page. We would've never noticed it without the check.
 
+**Which acceptance criteria or DoD items caught real problems:**
+- The Lighthouse limits in P14: 7 of the 12 pages scored below 90, mainly because the footer moved when the data loaded. On localhost the pages load too fast to see this.
+- The checks for detail pages and external links (A23 and A24) showed that Event detail had no title of its own and did not say that "Get directions" opens a new tab, even though P8 was already marked as done.
+- While testing the acceptance criteria of P12, we saw that hidden results were still visible on the page. We would never have noticed it without the check.
 
-- What was added to the DoD during the semester and why:
-- After some bugs, A26 was added to adress hidden elements, A27 was added after a bug at 125% text at 320 px, A28 was added because of a layout shift and lastly A29 adressed missing files
-- and styles. A25 was removed (mandatory check by teammate before PR), as most of the checking was done by others throughout the project anyway.
+**What was added to the DoD during the semester and why:**
+- Four items were added after bugs: A26 for hidden elements, A27 for 125 % text at 320 px, A28 for layout shift, and A29 for missing files and styles.
+- A25 (a mandatory check by a teammate before merging) was removed, because we did not have enough time.
 
-
-- What we would specify differently next time:
-- Lighthouse tests took a lot of P14's runtime, so maybe building them with each page would have been more preferable
-- It would have been nice to create wireframes for every page, as making designs out of just the template later took a lot of our time
-- The AI-LOG notes and PR descriptions were a little too much work without AI, but we made a template and stuck to it, maybe something more concise next time
-- In general, AI helped a lot in this project. Claude and Gemini were used for both part of the documentation and building the website, especially for the parts where
-- we had to implement complex features that none of us have experience in. Because of AI, our workflow was optimized and we could focus on the stuff that mattered (it all matters in the end).
-
-
+**What we would specify differently next time:**
+- Lighthouse tests took a lot of time in P14, so it would be better to run them when each page is built.
+- We would create wireframes for every page, because designing the other pages from the template took a lot of our time.
+- The AI-LOG notes and PR descriptions would have been too much work without AI. We made a template and kept to it, but next time we would use something shorter.
+- In general, AI helped us a lot. We used Claude, Gemini and ChatGPT for the website and for part of the documentation, especially for complex features that none of us had experience with. This let us focus on the parts that mattered most.
