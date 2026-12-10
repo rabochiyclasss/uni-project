@@ -59,7 +59,7 @@ Every file is `{ "items": [ ... ] }`.
 | `events.json` | `{ id, title, start (ISO), end (ISO), venue, lat, lng, category ("concerts" \| "festivals" \| "exhibitions" \| "spa"), description, image, imageAlt }` |
 | `info-points.json` | `{ id, name, isMain (bool), address, phone, email, lat, lng, hours: [{ day, open, close } \| { day, closed: true }] }` |
 | `POST contact` | request `{ name, email, topic, message }` → response `{ ok: true, id }` or `{ ok: false, error }` |
-"image" is a base path without width and extension (e.g. "assets/img/mill-colonnade"); pages build srcset from "-480.webp", "-960.webp", "-1440.webp".
+"image" is a base path without width and extension (e.g. "assets/img/mill-colonnade"); pages build srcset from "-240.webp", "-480.webp", "-720.webp", "-960.webp", "-1440.webp".
 
 ## 4. Out of scope
 - Registration, login, user accounts
@@ -108,7 +108,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P11 | Getting here | P0 | 3 | done |
 | P12 | Site search + results page | P2, P5, P7 | 3 | done |
 | P13 | Accessibility page, text size, high contrast | P0 | 2 | done |
-| P14 | Release quality (SEO, performance, a11y, validation) | P1–P13 | 4 | planned |
+| P14 | Release quality (SEO, performance, a11y, validation) | P1–P13 | 4 | in progress |
 
 ---
 
@@ -260,7 +260,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user toggles "High contrast", **then** the high-contrast token set from `DESIGN.md` is applied, the toggle has `aria-pressed`, and the setting is kept across pages.
   - **When** `accessibility.html` opens, **then** an accessibility statement (WCAG 2.2 AA target, known limitations, contact) is shown.
 
-### P14: Release quality — status: planned
+### P14: Release quality — status: in progress
 - src/dev/ is removed before the ZIP is created
 - **Done by:** whole team, split into SEO + performance, validators + browsers, accessibility
 - **User story:** As the evaluator, I want proof that every page meets the quality requirements so that I can verify every claim.
@@ -355,3 +355,20 @@ _Append-only. Format: `YYYY-MM-DD — [increment] — decision — reason`._
 - 2026-12-09 — [P4] — Zoom "+ / −" enlarges the static base map inside a scrollable frame (levels 1×, 1.5×, 2×); pins are positioned in % so they stay in place — no tiles or free zoom without a map API.
 - 2026-12-09 — [P4] — Map settings (image, geographic bounds, attribution, city-centre point for distances) live in config.js (MAP) — next semester a map provider replaces them in one place (H3).
 - 2026-12-09 — [P4] — Desktop layout follows the Figma design: sidebar + map filling the rest of the window; the base map covers the area via a scrollable inner box (pins and place card positioned in the same box, so they stay exact); place card is an overlay next to the selected pin.
+- 2026-12-10 — [P14] — Head tags of the detail pages, "noindex" and JSON-LD moved to shared components (`page-meta.js`, `json-ld.js`), the production domain to `SITE` in config.js — Sight and Article had their own copies and Event detail had none (DoD A17, A23).
+- 2026-12-10 — [P14] — JSON-LD: City is static HTML on the home page; TouristAttraction, Event, NewsArticle and TouristInformationCenter are built from the same JSON data as the page — one source, so the structured data cannot differ from the visible text.
+- 2026-12-10 — [P14] — `sitemap.xml` lists 40 URLs: 8 static pages and every sight, event and article with its `?id=`, written by `scripts/make-sitemap.py`. search.html is left out (noindex, decision of 2026-12-05) and so are the detail templates without `?id=`, because they show "not found". Run the script again after a change of the data files.
+- 2026-12-10 — [P14] — search.html is not blocked in robots.txt — a crawler must be able to read the page to see its "noindex". For this reason Lighthouse gives search.html a lower SEO score ("Page is blocked from indexing"); this is intended.
+- 2026-12-10 — [P14] — Layout shift: a page section is at least as high as the window and the info centre keeps its space while data loads, and the three search groups appear together when all have loaded — before, the footer and the contact form jumped when the data arrived (CLS up to 0.75, limit 0.1).
+- 2026-12-10 — [P14] — LCP: page data is preloaded and imported modules use `modulepreload`, the first card image is not lazy-loaded, and photos also exist in 240 and 720 px (PRD §3.4 and scripts/make-images.py updated). The new sizes were made with the WebP encoder of Microsoft Edge from the originals with the same 3:2 crop and quality 75, because Pillow was not installed.
+- 2026-12-10 — [P14] — The `<link rel="preload">` of a data file repeats a URL from config.js in the HTML. It only speeds up loading: the request is still made by api.js. With a real backend these lines are removed (README, "Switching to a real backend").
+- 2026-12-10 — [P14] — Home: the sections below the hero load their styles after the hero and their data after the window load event — the hero image is the LCP element and must not wait for them.
+- 2026-12-10 — [P14] — Event detail rebuilt in functions of at most 40 lines: shared breadcrumbs, head tags, photo with srcset, "Add event to my calendar" with an error message (P8-AC3), start and end day for events over several days, "opens in a new tab" text (DoD A24). The .ics file is in `components/calendar-file.js`; the UID is now the same on every download, so a second import does not create a duplicate, and long lines are folded (RFC 5545, 3.1).
+- 2026-12-10 — [P14] — Styles of the map component moved from map.css to `css/components/city-map.css` — Event detail uses the map component but did not load its styles, so the pin was drawn in the top-left corner instead of at the venue.
+- 2026-12-10 — [P14] — Open Graph image is the Mill Colonnade photo — `og-home.webp`, used by all pages, never existed.
+- 2026-12-10 — [P14] — Pins of near places overlap on small screens (Lighthouse "target size" on map.html) — the pins stay at their real position; the list of places and the zoom give the same function (WCAG 2.5.8, exception "Equivalent"). Added to the known limitations in the accessibility statement.
+- 2026-12-10 — [P14] — src/dev/ removed (P0 test page); the states it tested are used on all data pages.
+- 2026-12-10 — [P14] — News and Search load the CSS of the footer (Search also of the cards and states) in the body, directly before the first element that uses it — fewer files block the first paint on a slow connection (LCP of Search is close to the limit).
+- 2026-12-10 — [P14] — Sights: on the first load the other cards are added after the first photo has loaded (`components/after-image.js`) — the first photo is the LCP element and does not share the connection with the other photos.
+- 2026-12-10 — [P14] — On mobile the last breadcrumb stays on one line and is shortened with "…", and the article title keeps the height of two lines while it loads — the content below moved when the real title arrived; the full title is the h1 directly below.
+- 2026-12-10 — [P14] — The location map of the Tourist info centre is now the saved city map of P4 with one pin, not the schematic drawing (replaces the P9 decision of 2026-12-07) — P4 did not exist when P9 was built; the real map shows where the centre is. Still no API: the image is in src/assets/map/. Event detail and Tourist info centre share `components/location-map.js`; the pin is not a button there, because it has no action, and the map keeps the pin in view when the window changes its size. The map image makes the LCP of the info centre 2.46 s (1.70 s before), still within the limit. The map is zoomed in 1.6 times, so the streets around the centre can be read; a bigger zoom would be blurred (the image is 1600 px wide) and it only scrolls sideways, so the mouse wheel still scrolls the page.

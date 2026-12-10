@@ -552,3 +552,25 @@ Rules as before; every function ≤ 40 lines.
 2. Review accessibility, responsive behaviour and validation evidence.
 
 ---
+
+## P14: Release quality
+**Tools:**
+1. Claude (Claude Code, working in the local repository)
+
+**Key prompts**
+1. Pull the repository so that everything is up to date, then start increment P14 "Release quality" from PRD.md
+Section 6 (GitHub issue #17): Lighthouse on every page, W3C validators, sitemap.xml, robots.txt, JSON-LD,
+removal of src/dev/, and a list of the checks to do by hand (axe, keyboard, NVDA, browsers).
+
+output - page-meta.js, json-ld.js, calendar-file.js, after-image.js, city-map.css, sitemap.xml, robots.txt, make-sitemap.py,
+rebuilt event-detail.js, fixes of layout shift and image loading on all pages, Lighthouse reports and
+validator results in evidence/, PRD §6/§7, DoD A28/A29/B5, EVALUATION rows
+
+2. Is the tourist info centre supposed to have a placeholder map? Replace it with the saved city map (no API).
+
+output - location-map.js (used by Event detail and Tourist info centre), changes in info-centre.js and info-centre.css
+
+**Changed or rejected by hand:**
+- The first Lighthouse run was the test of the old code: 7 of 12 pages were below 90 because of layout shift.
+- A preload of the hero image on the home page was tried and removed: it did not make the page faster. Loading
+  the styles of the lower sections later did.

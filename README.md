@@ -71,6 +71,8 @@ See [PRD.md — Section 3.1](PRD.md#31-stack-and-justification) for the full sta
     ├── info-centre.html      # Tourist info centre details and contact form
     ├── search.html           # Site search results page (?q=, noindex)
     ├── accessibility.html    # Accessibility statement and display settings
+    ├── robots.txt            # Crawler rules and sitemap address
+    ├── sitemap.xml           # All indexable URLs (written by scripts/make-sitemap.py)
     ├── assets/               # Static media assets
     │   ├── icons/            # UI icons and favicon.svg
     │   ├── img/              # Responsive page and card images
@@ -82,7 +84,6 @@ See [PRD.md — Section 3.1](PRD.md#31-stack-and-justification) for the full sta
     │   ├── components/       # Shared UI component styles (header, footer, states)
     │   └── pages/            # Page-specific stylesheets
     ├── data/                 # Local mock JSON datasets
-    ├── dev/                  # Non-indexed developer test page and sample fixtures
     └── js/                   # Vanilla ES modules
         ├── config.js         # Single place for API base URL, endpoints, and flags
         ├── api.js            # Only module calling fetch() (get, getUrl, post)
@@ -94,6 +95,7 @@ See [PRD.md — Section 3.1](PRD.md#31-stack-and-justification) for the full sta
 
 ### Development scripts (not needed to run the website)
 - `scripts/check-data.py` — checks all JSON files in `src/data/` (Python 3, no dependencies).
+- `scripts/make-sitemap.py` — writes `src/sitemap.xml`; run it after every change of `src/data/` (Python 3, no dependencies).
 - `scripts/make-images.py` — creates WebP images from `design/source/photos/` (Python 3 + Pillow: `pip install Pillow`).
 
 ## Documentation
@@ -108,7 +110,7 @@ See [PRD.md — Section 3.1](PRD.md#31-stack-and-justification) for the full sta
 
 ## Switching to a real backend (next semester)
 
-All data requests go through `src/js/api.js` and read their target URLs from a single file, `src/js/config.js`. To connect a real backend next semester, only `src/js/config.js` needs to be edited: set `API_BASE_URL` to the backend origin, update any relative paths in `ENDPOINTS` if the REST routes differ, and change `USE_MOCK` from `true` to `false` so form submissions send real HTTP `POST` requests. As long as the backend returns the same JSON shapes documented in `PRD.md` Section 3.4, no page scripts or UI components need to change.
+All data requests go through `src/js/api.js` and read their target URLs from a single file, `src/js/config.js`. To connect a real backend next semester, only `src/js/config.js` needs to be edited: set `API_BASE_URL` to the backend origin, update any relative paths in `ENDPOINTS` if the REST routes differ, and change `USE_MOCK` from `true` to `false` so form submissions send real HTTP `POST` requests. As long as the backend returns the same JSON shapes documented in `PRD.md` Section 3.4, no page scripts or UI components need to change. The pages also preload their local data file with `<link rel="preload" href="data/….json">`; remove these lines from the HTML when the backend is used (they only speed up loading).
 
 ## Links
 
