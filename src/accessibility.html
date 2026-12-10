@@ -12,7 +12,7 @@
   <meta property="og:description" content="Accessibility statement and display settings of the Karlovy Vary website.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karlovyvary-guide.example/accessibility.html">
-  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -27,7 +27,7 @@
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" fetchpriority="low"></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -198,6 +198,7 @@
         <h3>Known limitations</h3>
         <ul class="accessibility__list">
           <li>The location maps are simplified drawings, not exact maps. Their text alternative names the place and its address, and "Get directions" opens the exact location.</li>
+          <li>On the city map, pins of places that are close to each other overlap on small screens. Zoom in, or use the list of places: it opens the same information.</li>
           <li>Google Maps and IDOS (train and bus timetables) are external websites. We cannot control how accessible they are.</li>
           <li>Text size and contrast are saved in your browser. If your browser blocks saving (for example in some private windows), the choice is kept only on the current page.</li>
           <li>The high-contrast mode of this site has not been tested together with the contrast themes of Windows.</li>

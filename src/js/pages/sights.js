@@ -1,6 +1,7 @@
 import { loadInto, showEmpty } from '../ui-states.js';
 import { renderSightCard } from '../components/sight-card.js';
 import { renderChips } from '../components/chips.js';
+import { afterImage } from '../components/after-image.js';
 
 const CATEGORIES = [
   { value: 'all', label: 'All' },
@@ -35,8 +36,21 @@ function updateCount(countEl, shown, total) {
   countEl.textContent = `Showing ${shown} of ${total} ${noun}`;
 }
 
+// Fill the grid; on the first load the other cards wait for the first photo (LCP image).
+function fillGrid(grid, sights, isFirstLoad) {
+  const cards = sights.map((sight, index) => (
+    renderSightCard(sight, { headingLevel: 2, priority: index === 0 })
+  ));
+  if (!isFirstLoad) {
+    grid.append(...cards);
+    return;
+  }
+  grid.append(cards[0]);
+  afterImage(cards[0].querySelector('img'), () => grid.append(...cards.slice(1)));
+}
+
 // Filter sights by category and render the <ul> card grid or empty state.
-function renderFilteredSights(listContainer, countEl, allSights, category) {
+function renderFilteredSights(listContainer, countEl, allSights, category, isFirstLoad = false) {
   const filtered = category === 'all'
     ? allSights
     : allSights.filter((sight) => sight.category === category);
@@ -50,10 +64,8 @@ function renderFilteredSights(listContainer, countEl, allSights, category) {
 
   const grid = document.createElement('ul');
   grid.className = 'sights-grid';
-  filtered.forEach((sight) => {
-    grid.append(renderSightCard(sight, { headingLevel: 2 }));
-  });
   listContainer.replaceChildren(grid);
+  fillGrid(grid, filtered, isFirstLoad);
 }
 
 // Initialise the Sights list page: category chips, URL sync, and data loading.
@@ -81,7 +93,7 @@ function initSightsPage() {
     'sights',
     (items) => {
       allSights = items;
-      renderFilteredSights(listContainer, countEl, allSights, activeCategory);
+      renderFilteredSights(listContainer, countEl, allSights, activeCategory, true);
     },
     { emptyMessage: 'No sights to show' }
   );

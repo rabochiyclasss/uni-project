@@ -41,3 +41,17 @@
 .breadcrumbs [aria-current="page"] {
   color: var(--color-text);
 }
+
+/* Mobile: the current page stays on one line and is cut with "…" (the h1 below shows it in full),
+   so the page does not jump when JS fills in a long name (CLS) */
+@media (max-width: 47.9375rem) {
+  .breadcrumbs li:last-child {
+    flex: 1 1 0;
+  }
+
+  .breadcrumbs [aria-current="page"] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}

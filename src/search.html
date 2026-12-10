@@ -13,7 +13,7 @@
   <meta property="og:description" content="Search sights, news and events in Karlovy Vary.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karlovyvary-guide.example/search.html">
-  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -22,17 +22,22 @@
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/layout.css">
   <link rel="stylesheet" href="css/components/header.css">
-  <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/components/display-settings.css">
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
-  <link rel="stylesheet" href="css/components/states.css">
-  <link rel="stylesheet" href="css/components/sight-card.css">
-  <link rel="stylesheet" href="css/components/news-card.css">
-  <link rel="stylesheet" href="css/components/event-item.css">
   <link rel="stylesheet" href="css/pages/search.css">
 
-  <script type="module" src="js/main.js"></script>
+  <!-- Load the page data early; the request itself is made by js/api.js (URL as in js/config.js) -->
+  <link rel="preload" href="data/sights.json" as="fetch" crossorigin>
+
+  <!-- Load imported modules in parallel, not one after another -->
+  <link rel="modulepreload" href="js/ui-states.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/components/sight-card.js">
+  <link rel="modulepreload" href="js/components/news-card.js">
+  <link rel="modulepreload" href="js/components/event-item.js">
+  <script type="module" src="js/main.js" fetchpriority="low"></script>
   <script type="module" src="js/pages/search.js"></script>
 </head>
 <body>
@@ -176,6 +181,11 @@
         </ul>
       </div>
 
+      <!-- Card styles of the result groups: loaded here, so they do not delay the first paint -->
+      <link rel="stylesheet" href="css/components/states.css">
+      <link rel="stylesheet" href="css/components/sight-card.css">
+      <link rel="stylesheet" href="css/components/news-card.css">
+      <link rel="stylesheet" href="css/components/event-item.css">
       <div id="search-results" class="search-results stack stack--lg" hidden>
         <section class="search-group stack stack--sm" aria-labelledby="search-sights-heading">
           <h2 id="search-sights-heading" class="search-group__heading">Sights <span id="search-sights-count" class="search-group__count"></span></h2>
@@ -195,6 +205,8 @@
     </div>
   </main>
 
+  <!-- Loaded here, so it does not delay the first paint -->
+  <link rel="stylesheet" href="css/components/footer.css">
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="footer-columns">

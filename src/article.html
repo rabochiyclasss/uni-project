@@ -13,7 +13,7 @@
   <meta property="og:description" content="City news article from Karlovy Vary.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karlovyvary-guide.example/article.html">
-  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -32,7 +32,17 @@
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
 
-  <script type="module" src="js/main.js"></script>
+  <!-- Load the page data early; the request itself is made by js/api.js (URL as in js/config.js) -->
+  <link rel="preload" href="data/news.json" as="fetch" crossorigin>
+
+  <!-- Load imported modules in parallel, not one after another -->
+  <link rel="modulepreload" href="js/ui-states.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/components/news-card.js">
+  <link rel="modulepreload" href="js/components/page-meta.js">
+  <link rel="modulepreload" href="js/components/json-ld.js">
+  <script type="module" src="js/main.js" fetchpriority="low"></script>
   <script type="module" src="js/pages/article.js"></script>
 </head>
 <body>

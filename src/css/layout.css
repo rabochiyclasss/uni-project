@@ -19,6 +19,11 @@
   padding-bottom: var(--space-6);
 }
 
+/* A page section fills at least the window, so the footer does not jump when data loads (CLS) */
+main > .section {
+  min-height: 100vh;
+}
+
 /* Auto-fit responsive grid: min(100%, ...) prevents overflow at 320px / 125% text */
 .grid {
   display: grid;

@@ -12,7 +12,7 @@
   <meta property="og:description" content="Concerts, festivals and exhibitions in Karlovy Vary by date.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karlovyvary-guide.example/events.html">
-  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -30,7 +30,16 @@
   <link rel="stylesheet" href="css/components/event-item.css">
   <link rel="stylesheet" href="css/pages/events.css">
 
-  <script type="module" src="js/main.js"></script>
+  <!-- Load the page data early; the request itself is made by js/api.js (URL as in js/config.js) -->
+  <link rel="preload" href="data/events.json" as="fetch" crossorigin>
+
+  <!-- Load imported modules in parallel, not one after another -->
+  <link rel="modulepreload" href="js/ui-states.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/components/chips.js">
+  <link rel="modulepreload" href="js/components/event-item.js">
+  <script type="module" src="js/main.js" fetchpriority="low"></script>
   <script type="module" src="js/pages/events.js"></script>
 </head>
 <body>

@@ -14,8 +14,20 @@
 }
 
 .article-detail__meta {
+  min-height: 1.6em;
   color: var(--color-text-muted);
   font-size: var(--fs-sm);
+}
+
+/* Keeps two lines for the title, so the article does not jump when its data arrives (CLS) */
+.article-detail__intro h1 {
+  min-height: 2.4em;
+}
+
+@media (min-width: 768px) {
+  .article-detail__intro h1 {
+    min-height: 0;
+  }
 }
 
 .article-detail__card {
