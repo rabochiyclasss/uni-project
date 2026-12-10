@@ -108,7 +108,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
 | P11 | Getting here | P0 | 3 | done |
 | P12 | Site search + results page | P2, P5, P7 | 3 | done |
 | P13 | Accessibility page, text size, high contrast | P0 | 2 | done |
-| P14 | Release quality (SEO, performance, a11y, validation) | P1–P13 | 4 | in progress |
+| P14 | Release quality (SEO, performance, a11y, validation) | P1–P13 | 4 | done |
 
 ---
 
@@ -260,7 +260,7 @@ Header "Plan your trip" CTA → `getting-here.html`. Planned production domain (
   - **When** the user toggles "High contrast", **then** the high-contrast token set from `DESIGN.md` is applied, the toggle has `aria-pressed`, and the setting is kept across pages.
   - **When** `accessibility.html` opens, **then** an accessibility statement (WCAG 2.2 AA target, known limitations, contact) is shown.
 
-### P14: Release quality — status: in progress
+### P14: Release quality — status: done
 - src/dev/ is removed before the ZIP is created
 - **Done by:** whole team, split into SEO + performance, validators + browsers, accessibility
 - **User story:** As the evaluator, I want proof that every page meets the quality requirements so that I can verify every claim.

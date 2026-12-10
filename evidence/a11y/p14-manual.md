@@ -46,4 +46,4 @@ To be done by hand:
 - [x] Chrome
 - [x] Firefox
 - [x] Edge
-- [x] Safari (needs a Mac, an iPhone or an iPad)
+- [x] Safari (on a remote Mac, BrowserStack)

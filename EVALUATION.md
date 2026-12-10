@@ -77,7 +77,7 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 | P14-AC2 | All HTML and CSS files: 0 errors in the W3C validators | met | [p14-html.txt](evidence/validators/p14-html.txt) (12 files), [p14-css.txt](evidence/validators/p14-css.txt) (27 files) |
 | P14-AC3 | Each page tested with axe, keyboard and NVDA: 0 errors, notes in evidence/a11y/ | met | all 12 pages checked by hand with axe, keyboard and NVDA: [p14-manual.md](evidence/a11y/p14-manual.md); axe screenshot of the info centre with the new map: [p14-axe.png](evidence/a11y/p14-axe.png); the notes of P1–P13 are in `evidence/a11y/` |
 | P14-AC4 | sitemap.xml, robots.txt and JSON-LD: no errors on validator.schema.org | met | [p14-schema.txt](evidence/validators/p14-schema.txt) — 34 pages with JSON-LD, 0 errors, 0 warnings; [src/sitemap.xml](src/sitemap.xml) (40 URLs), [src/robots.txt](src/robots.txt) |
-| P14-AC5 | All pages work in Chrome, Firefox, Safari and Edge | partly met | all four browsers checked by hand ([p14-manual.md](evidence/a11y/p14-manual.md)); Firefox 162 and Edge 158 also by a script (screenshots `evidence/screenshots/p14-firefox-*.png`, `p14-edge-*.png`); the screenshots of Chrome and Safari are still missing |
+| P14-AC5 | All pages work in Chrome, Firefox, Safari and Edge | met | all four browsers checked by hand ([p14-manual.md](evidence/a11y/p14-manual.md)), Firefox and Edge also by a script; screenshots: [Chrome](evidence/screenshots/p14-chrome.png), [Safari](evidence/screenshots/p14-safari.png) (on a remote Mac, BrowserStack), [Firefox](evidence/screenshots/p14-firefox-index-1280.png), [Edge](evidence/screenshots/p14-edge-index-1280.png) |
 
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |
