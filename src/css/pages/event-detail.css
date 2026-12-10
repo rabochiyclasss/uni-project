@@ -1,18 +1,14 @@
 
+.event-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
 .event-detail {
   display: flex;
   flex-direction: column;
   gap: var(--space-5);
-}
-
-.event-detail__header {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-2);
-}
-
-.event-detail__title {
-  margin: 0;
 }
 
 .event-detail__image {
@@ -43,14 +39,8 @@
   line-height: 1.7;
 }
 
-/* Bottom section */
-.event-detail__layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: var(--space-4);
-}
-
-.event-detail__sidebar {
+/* Bottom section: details card and location card */
+.event-detail__cards {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
@@ -120,43 +110,6 @@
   background-color: var(--color-surface-alt);
 }
 
-.event-detail__map .city-map-viewport {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: auto;
-  background-color: var(--color-surface-alt);
-}
-
-.event-detail__map .city-map {
-  position: relative;
-}
-
-.event-detail__map .city-map__img {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.event-detail__map .city-map__pins {
-  position: absolute;
-  inset: 0;
-}
-
-.event-detail__map .city-map__attribution {
-  position: absolute;
-  left: var(--space-2);
-  bottom: var(--space-2);
-  z-index: 15;
-  margin: 0;
-  padding: var(--space-1) var(--space-2);
-  border: 0.0625rem solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-size: var(--fs-xs);
-}
-
 /* Buttons */
 .event-detail__button {
   display: inline-flex;
@@ -165,7 +118,6 @@
   gap: var(--space-2);
   width: 100%;
   min-height: 3rem;
-  margin-top: auto;
   padding: var(--space-2) var(--space-4);
   border: 0.0625rem solid var(--color-primary);
   border-radius: var(--radius-sm);
@@ -183,9 +135,24 @@
   text-decoration: underline;
 }
 
+/* The button block sits at the bottom of both cards */
+.event-detail__action,
+.event-detail__location > .event-detail__button {
+  margin-top: auto;
+}
+
+.event-detail__error {
+  color: var(--color-error);
+  font-weight: 600;
+}
+
+.event-detail__error:not(:empty) {
+  margin-top: var(--space-2);
+}
+
 /* Tablet and desktop */
 @media (min-width: 768px) {
-  .event-detail__sidebar {
+  .event-detail__cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     align-items: stretch;
     gap: var(--space-5);

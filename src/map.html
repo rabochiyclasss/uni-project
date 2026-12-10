@@ -12,7 +12,7 @@
   <meta property="og:description" content="Find springs, colonnades, parking and viewpoints on the city map and get directions.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karlovyvary-guide.example/map.html">
-  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -24,11 +24,20 @@
   <link rel="stylesheet" href="css/components/footer.css">
   <link rel="stylesheet" href="css/components/display-settings.css">
   <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/city-map.css">
   <link rel="stylesheet" href="css/pages/map.css">
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
 
-  <script type="module" src="js/main.js"></script>
+  <!-- Load the base map early; same files as MAP.image in js/config.js and sizes in js/components/city-map.js -->
+  <link rel="preload" as="image" type="image/webp" href="assets/map/kv-centre-1600.webp" imagesrcset="assets/map/kv-centre-800.webp 800w, assets/map/kv-centre-1600.webp 1600w" imagesizes="(min-width: 1280px) 75vw, 100vw" fetchpriority="high">
+
+  <!-- Load imported modules in parallel, not one after another -->
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/ui-states.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/components/city-map.js">
+  <script type="module" src="js/main.js" fetchpriority="low"></script>
   <script type="module" src="js/pages/map.js"></script>
 </head>
 <body>

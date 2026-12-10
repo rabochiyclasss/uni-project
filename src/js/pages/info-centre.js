@@ -1,17 +1,16 @@
 import { EXTERNAL } from '../config.js';
 import { loadInto } from '../ui-states.js';
 import { renderAccordion } from '../components/accordion.js';
+import { renderLocationMap } from '../components/location-map.js';
+import { addJsonLd } from '../components/page-meta.js';
+import { infoPointsJsonLd } from '../components/json-ld.js';
 
 // Below 768 px the other info points are an accordion, from 768 px cards (PRD P9-AC1).
 const CARDS_QUERY = '(min-width: 768px)';
 // From 1280 px the location map sits beside the main card, below it sits inside the card.
 const WIDE_QUERY = '(min-width: 1280px)';
-const SVG_NS = 'http://www.w3.org/2000/svg';
-// Schematic streets of the location map (x1 y1 x2 y2 in a 600 × 600 box), drawn like the Figma frame.
-const STREETS = [
-  [0, 120, 600, 170], [0, 335, 600, 300], [0, 540, 600, 570],
-  [150, 0, 215, 600], [290, 0, 310, 160], [470, 0, 430, 600], [520, 340, 600, 450],
-];
+// Zoom of the location map (1 = the whole map height is visible).
+const MAP_ZOOM = 1.6;
 
 // Small helper: create an element with an optional class name and text.
 function el(tag, className, text) {
@@ -99,30 +98,13 @@ function createActions(point) {
   return actions;
 }
 
-// Create an SVG element with attributes.
-function svgEl(tag, attributes) {
-  const node = document.createElementNS(SVG_NS, tag);
-  Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
-  return node;
-}
-
-// Build the schematic location map with one pin; it is an image with a text alternative.
+// Build the location map: the saved city map with one pin at the main centre.
 function createLocationMap(point) {
-  const svg = svgEl('svg', {
-    class: 'info-map', viewBox: '0 0 600 600', preserveAspectRatio: 'xMidYMid slice',
-    role: 'img', 'aria-label': `Schematic map (not to scale) with a pin at ${point.name}, ${point.address}`,
-  });
-  svg.append(svgEl('rect', { class: 'info-map__bg', width: 600, height: 600 }));
-  STREETS.forEach(([x1, y1, x2, y2]) => {
-    svg.append(svgEl('line', { class: 'info-map__street', x1, y1, x2, y2 }));
-  });
-  const pin = svgEl('g', { class: 'info-map__pin', transform: 'translate(300 300)' });
-  pin.append(
-    svgEl('path', { d: 'M0 34 C-10 22 -24 8 -24 -6 A24 24 0 0 1 24 -6 C24 8 10 22 0 34 Z' }),
-    svgEl('circle', { class: 'info-map__dot', cx: 0, cy: -6, r: 8 }),
-  );
-  svg.append(pin);
-  return svg;
+  const slot = el('div', 'info-map');
+  renderLocationMap(slot, {
+    id: point.id, name: 'Tourist info centre', category: 'tourist-info', lat: point.lat, lng: point.lng,
+  }, `Map with a pin at ${point.name}, ${point.address}`, MAP_ZOOM);
+  return slot;
 }
 
 // Build the main centre card: label, name, contacts, map slot, opening hours and buttons.
@@ -144,8 +126,7 @@ function createMainCard(point, map) {
 function createMainSection(point) {
   const section = el('section', 'info-hero');
   section.setAttribute('aria-labelledby', 'info-main-title');
-  const map = el('div', 'info-map-slot');
-  map.append(createLocationMap(point));
+  const map = createLocationMap(point);
   const card = createMainCard(point, map);
   section.append(card);
 
@@ -233,7 +214,10 @@ function renderInfoCentre(container, points) {
 function initInfoCentrePage() {
   const container = document.getElementById('info-content');
   if (!container) return;
-  loadInto(container, 'infoPoints', (points) => renderInfoCentre(container, points), {
+  loadInto(container, 'infoPoints', (points) => {
+    renderInfoCentre(container, points);
+    addJsonLd(infoPointsJsonLd(points));
+  }, {
     emptyMessage: 'No tourist info centre to show',
     loadingText: 'Loading info centre…',
   });
