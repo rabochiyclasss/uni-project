@@ -1,0 +1,6 @@
+# Karlovy Vary visitor guide (student project)
+# search.html is not blocked here: crawlers must read its "noindex" tag
+User-agent: *
+Allow: /
+
+Sitemap: https://karlovyvary-guide.example/sitemap.xml

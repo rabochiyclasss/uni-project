@@ -9,7 +9,7 @@
    3. Set USE_MOCK = false so api.post() sends real HTTP POST requests.
    ========================================================================== */
 
-// Resolves to the site root from any page or subfolder (e.g. src/dev/).
+// Resolves to the site root from any page or subfolder.
 export const API_BASE_URL = new URL('../', import.meta.url).href;
 
 export const ENDPOINTS = {
@@ -25,6 +25,12 @@ export const USE_MOCK = true;
 export const MOCK_FAIL = false;
 export const MOCK_DELAY_MS = 600;
 export const REQUEST_TIMEOUT_MS = 8000;
+
+// Planned production domain and site name (canonical, Open Graph, JSON-LD).
+export const SITE = {
+  url: 'https://karlovyvary-guide.example/',
+  name: 'Karlovy Vary',
+};
 
 // External services (hand-off links, not data APIs). Change here to switch provider.
 export const EXTERNAL = {

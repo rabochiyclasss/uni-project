@@ -2,9 +2,8 @@ import { EXTERNAL } from '../config.js';
 import { loadInto } from '../ui-states.js';
 import { renderAccordion } from '../components/accordion.js';
 import { renderSightCard } from '../components/sight-card.js';
-
-const SITE_URL = 'https://karlovyvary-guide.example/';
-const SITE_NAME = 'Karlovy Vary';
+import { setPageMeta, markNotFound, addJsonLd } from '../components/page-meta.js';
+import { sightJsonLd } from '../components/json-ld.js';
 
 // Order and visible titles of the accordion sections (keys of sight.sections).
 const SECTIONS = [
@@ -46,27 +45,6 @@ function getSightId() {
   return (new URLSearchParams(window.location.search).get('id') || '').trim();
 }
 
-// Set an attribute of a <meta>/<link> in the head found by selector, if it exists.
-function setHeadValue(selector, attribute, value) {
-  const node = document.head.querySelector(selector);
-  if (node) node.setAttribute(attribute, value);
-}
-
-// Write a unique title, meta description, canonical and Open Graph tags for this sight (DoD A23).
-function setPageMeta(sight) {
-  const title = `${sight.name} — ${SITE_NAME}`;
-  const description = `${sight.name}: ${sight.shortText} Opening hours, entry, springs and directions.`;
-  const url = `${SITE_URL}sight.html?id=${encodeURIComponent(sight.id)}`;
-
-  document.title = title;
-  setHeadValue('meta[name="description"]', 'content', description);
-  setHeadValue('link[rel="canonical"]', 'href', url);
-  setHeadValue('meta[property="og:title"]', 'content', title);
-  setHeadValue('meta[property="og:description"]', 'content', description);
-  setHeadValue('meta[property="og:url"]', 'content', url);
-  setHeadValue('meta[property="og:image"]', 'content', `${SITE_URL}${sight.image}-1440.webp`);
-}
-
 // Show a text in the h1 and as the current breadcrumb item.
 function setHeading(text) {
   document.getElementById('sight-title').textContent = text;
@@ -77,7 +55,7 @@ function setHeading(text) {
 function createHeroImage(sight) {
   const img = el('img', 'sight-detail__img');
   img.src = `${sight.image}-960.webp`;
-  img.srcset = [480, 960, 1440].map((w) => `${sight.image}-${w}.webp ${w}w`).join(', ');
+  img.srcset = [480, 720, 960, 1440].map((w) => `${sight.image}-${w}.webp ${w}w`).join(', ');
   img.sizes = '(min-width: 1280px) 1136px, (min-width: 768px) calc(100vw - 3rem), calc(100vw - 2rem)';
   img.width = 1440;
   img.height = 960;
@@ -206,7 +184,13 @@ function createInfoSection(sight) {
 
 // Render the whole detail view: image, key facts + actions, accordion, info centre, nearby sights.
 function renderSight(container, sight, allSights) {
-  setPageMeta(sight);
+  setPageMeta({
+    name: sight.name,
+    description: `${sight.name}: ${sight.shortText} Opening hours, entry, springs and directions.`,
+    path: `sight.html?id=${encodeURIComponent(sight.id)}`,
+    image: sight.image,
+  });
+  addJsonLd(sightJsonLd(sight));
   setHeading(sight.name);
   document.getElementById('sight-lead').textContent = sight.shortText;
 
@@ -222,13 +206,8 @@ function renderSight(container, sight, allSights) {
 
 // Show "Sight not found" with a link back to the Sights list; the page is marked noindex.
 function renderNotFound(container) {
-  document.title = `Sight not found — ${SITE_NAME}`;
+  markNotFound('Sight not found');
   setHeading('Sight not found');
-
-  const robots = el('meta');
-  robots.name = 'robots';
-  robots.content = 'noindex';
-  document.head.append(robots);
 
   const box = el('div', 'state sight-detail__not-found');
   box.append(
