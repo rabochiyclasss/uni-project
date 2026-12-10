@@ -7,7 +7,7 @@
 | src/assets/icons/favicon.svg | own work, generated with Gemini (P0-D) | own work |
 
 ## Photos
-Originals in `design/source/photos/`. Website versions in `src/assets/img/<name>-480|960|1440.webp`
+Originals in `design/source/photos/`. Website versions in `src/assets/img/<name>-240|480|720|960|1440.webp`
 were created with `scripts/make-images.py`: cropped to 3:2, resized, converted to WebP, metadata removed.
 For CC BY-SA photos our modified versions are shared under the same licence.
 

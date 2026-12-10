@@ -13,7 +13,7 @@
   <meta property="og:description" content="Date, venue and details of an event in Karlovy Vary; add it to your calendar.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karlovyvary-guide.example/event.html">
-  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -26,8 +26,23 @@
   <link rel="stylesheet" href="css/components/display-settings.css">
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
+  <link rel="stylesheet" href="css/components/states.css">
+  <link rel="stylesheet" href="css/components/breadcrumbs.css">
+  <link rel="stylesheet" href="css/components/city-map.css">
   <link rel="stylesheet" href="css/pages/event-detail.css">
-  <script type="module" src="js/main.js"></script>
+  <!-- Load the page data early; the request itself is made by js/api.js (URL as in js/config.js) -->
+  <link rel="preload" href="data/events.json" as="fetch" crossorigin>
+
+  <!-- Load imported modules in parallel, not one after another -->
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/ui-states.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/components/location-map.js">
+  <link rel="modulepreload" href="js/components/city-map.js">
+  <link rel="modulepreload" href="js/components/calendar-file.js">
+  <link rel="modulepreload" href="js/components/page-meta.js">
+  <link rel="modulepreload" href="js/components/json-ld.js">
+  <script type="module" src="js/main.js" fetchpriority="low"></script>
   <script type="module" src="js/pages/event-detail.js"></script>
 </head>
 <body>
@@ -137,20 +152,21 @@
   </header>
 
   <main id="main" tabindex="-1">
-  <div class="container section">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href="index.html">Home</a>
-      <span aria-hidden="true">/</span>
-      <a href="events.html">Events</a>
-      <span aria-hidden="true">/</span>
-      <span aria-current="page">Event detail</span>
-    </nav>
+    <div class="container section event-page">
+      <nav aria-label="Breadcrumb">
+        <ol class="breadcrumbs">
+          <li><a href="index.html">Home</a><span class="breadcrumbs__sep" aria-hidden="true">/</span></li>
+          <li><a href="events.html">Events</a><span class="breadcrumbs__sep" aria-hidden="true">/</span></li>
+          <li><span id="event-crumb" aria-current="page">Event detail</span></li>
+        </ol>
+      </nav>
 
-    <div id="event-detail" class="event-detail" aria-live="polite">
-      <!-- Event content will be rendered here by JavaScript -->
+      <!-- h1, title, description, canonical and JSON-LD are filled from ?id= by js/pages/event-detail.js -->
+      <h1 id="event-title">Event detail</h1>
+
+      <div id="event-detail" class="event-detail"></div>
     </div>
-  </div>
-</main>
+  </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">

@@ -53,7 +53,7 @@ async function parseJsonResponse(response) {
   }
 }
 
-// Fetch and parse JSON directly from a given URL (helper for dev/tests).
+// Fetch and parse JSON directly from a given URL (used by get()).
 export async function getUrl(url) {
   const response = await fetchWithTimeout(url, {
     headers: { Accept: 'application/json' },

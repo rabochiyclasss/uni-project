@@ -1,306 +1,176 @@
-
-import { loadInto } from '../ui-states.js';
-import { renderCityMap } from '../components/city-map.js';
 import { EXTERNAL } from '../config.js';
+import { loadInto } from '../ui-states.js';
+import { renderLocationMap } from '../components/location-map.js';
+import { downloadCalendarFile } from '../components/calendar-file.js';
+import { setPageMeta, markNotFound, addJsonLd } from '../components/page-meta.js';
+import { eventJsonLd } from '../components/json-ld.js';
 
-const container = document.getElementById('event-detail');
+const CALENDAR_ERROR = 'The calendar file could not be created. Please try again.';
 
-const eventId = new URLSearchParams(window.location.search).get('id');
+const DATE_FORMATTER = new Intl.DateTimeFormat('en-GB', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
 
-function escapeICSText(value) {
-  return String(value || '')
-    .replace(/\\/g, '\\\\')
-    .replace(/;/g, '\\;')
-    .replace(/,/g, '\\,')
-    .replace(/\r?\n/g, '\\n');
+// Small helper: create an element with an optional class name and text.
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
 }
 
-function formatICSDate(value) {
-  const match = value.match(
-    /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2}):?(\d{2})?/
-  );
+// Show a text in the h1 and as the current breadcrumb item.
+function setHeading(text) {
+  document.getElementById('event-title').textContent = text;
+  document.getElementById('event-crumb').textContent = text;
+}
 
-  if (!match) {
-    throw new Error('Invalid event date');
+// Format the day of an ISO date-time as "Sunday 17 January 2027".
+function formatDay(value) {
+  const parsed = new Date(`${value.slice(0, 10)}T00:00:00Z`);
+  return Number.isNaN(parsed.getTime()) ? value : DATE_FORMATTER.format(parsed);
+}
+
+// Rows with the date and time; an event over several days shows when it starts and ends.
+function createDateRows(event) {
+  const startTime = event.start.slice(11, 16);
+  const endTime = event.end.slice(11, 16);
+  if (event.start.slice(0, 10) === event.end.slice(0, 10)) {
+    return [['Date', formatDay(event.start)], ['Time', `${startTime} – ${endTime}`]];
   }
-
-  const [, year, month, day, hour, minute, second = '00'] = match;
-
-  return `${year}${month}${day}T${hour}${minute}${second}`;
+  return [
+    ['Starts', `${formatDay(event.start)}, ${startTime}`],
+    ['Ends', `${formatDay(event.end)}, ${endTime}`],
+  ];
 }
 
-function downloadCalendarEvent(event) {
-  const now = new Date()
-    .toISOString()
-    .replace(/[-:]/g, '')
-    .replace(/\.\d{3}/, '');
+// Build the event photo; it is the LCP element, so it is not lazy-loaded.
+function createImage(event) {
+  const img = el('img', 'event-detail__image');
+  img.src = `${event.image}-960.webp`;
+  img.srcset = [480, 720, 960, 1440].map((w) => `${event.image}-${w}.webp ${w}w`).join(', ');
+  img.sizes = '(min-width: 1280px) 1136px, (min-width: 768px) calc(100vw - 3rem), calc(100vw - 2rem)';
+  img.width = 1440;
+  img.height = 960;
+  img.alt = event.imageAlt;
+  img.setAttribute('fetchpriority', 'high');
+  return img;
+}
 
-  const icsContent = [
-    'BEGIN:VCALENDAR',
-    'VERSION:2.0',
-    'PRODID:-//Karlovy Vary Guide//Event Calendar//EN',
-    'CALSCALE:GREGORIAN',
-    'METHOD:PUBLISH',
-    'BEGIN:VTIMEZONE',
-    'TZID:Europe/Prague',
-    'X-LIC-LOCATION:Europe/Prague',
-    'BEGIN:DAYLIGHT',
-    'TZOFFSETFROM:+0100',
-    'TZOFFSETTO:+0200',
-    'TZNAME:CEST',
-    'DTSTART:19700329T020000',
-    'RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU',
-    'END:DAYLIGHT',
-    'BEGIN:STANDARD',
-    'TZOFFSETFROM:+0200',
-    'TZOFFSETTO:+0100',
-    'TZNAME:CET',
-    'DTSTART:19701025T030000',
-    'RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU',
-    'END:STANDARD',
-    'END:VTIMEZONE',
-    'BEGIN:VEVENT',
-    `UID:${event.id}-${Date.now()}@karlovyvary-guide.example`,
-    `DTSTAMP:${now}`,
-    `DTSTART;TZID=Europe/Prague:${formatICSDate(event.start)}`,
-    `DTEND;TZID=Europe/Prague:${formatICSDate(event.end)}`,
-    `SUMMARY:${escapeICSText(event.title)}`,
-    `DESCRIPTION:${escapeICSText(event.description)}`,
-    `LOCATION:${escapeICSText(event.venue)}`,
-    'END:VEVENT',
-    'END:VCALENDAR',
-  ].join('\r\n') + '\r\n';
+// Build the "About this event" section with the description.
+function createAbout(event) {
+  const section = el('section', 'event-detail__content');
+  section.append(el('h2', '', 'About this event'), el('p', '', event.description));
+  return section;
+}
 
-  const blob = new Blob([icsContent], {
-    type: 'text/calendar;charset=utf-8',
+// Build "Add event to my calendar" with its error message (UC-3 9a: the user can try again).
+function createCalendarAction(event) {
+  const box = el('div', 'event-detail__action');
+  const button = el('button', 'event-detail__button', 'Add event to my calendar');
+  button.type = 'button';
+  const error = el('p', 'event-detail__error');
+  error.setAttribute('role', 'alert');
+
+  button.addEventListener('click', () => {
+    error.textContent = '';
+    try {
+      downloadCalendarFile(event);
+    } catch {
+      error.textContent = CALENDAR_ERROR;
+    }
+  });
+  box.append(button, error);
+  return box;
+}
+
+// Build the "Event details" card: date, time, venue, category and the calendar button.
+function createDetails(event) {
+  const category = event.category.charAt(0).toUpperCase() + event.category.slice(1);
+  const rows = [...createDateRows(event), ['Venue', event.venue], ['Category', category]];
+  const list = el('dl', 'event-detail__facts');
+  rows.forEach(([label, value]) => {
+    const row = el('div', 'event-detail__fact');
+    row.append(el('dt', 'event-detail__label', label), el('dd', 'event-detail__value', value));
+    list.append(row);
   });
 
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-
-  link.href = url;
-  link.download = `${event.id}.ics`;
-
-  document.body.append(link);
-  link.click();
-  link.remove();
-
-  URL.revokeObjectURL(url);
+  const card = el('section', 'event-detail__info');
+  card.append(el('h2', '', 'Event details'), list, createCalendarAction(event));
+  return card;
 }
 
-function formatEventDate(value) {
-  const match = value.match(
-    /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/
-  );
-
-  if (!match) return value;
-
-  const [, year, month, day] = match;
-
-  const date = new Date(
-    Date.UTC(Number(year), Number(month) - 1, Number(day))
-  );
-
-  return new Intl.DateTimeFormat('en-GB', {
-    weekday: 'long',
-    day: 'numeric',
-    month: 'long',
-    year: 'numeric',
-    timeZone: 'UTC',
-  }).format(date);
+// Build "Get directions" (Google Maps, new tab): visible ↗ and text for screen readers (DoD A24).
+function createDirections(event) {
+  const link = el('a', 'event-detail__button', 'Get directions');
+  link.href = EXTERNAL.directions(event.lat, event.lng);
+  link.target = '_blank';
+  link.rel = 'noopener';
+  const arrow = el('span', '', '↗');
+  arrow.setAttribute('aria-hidden', 'true');
+  link.append(el('span', 'visually-hidden', ' (Google Maps, opens in a new tab)'), arrow);
+  return link;
 }
 
-function formatEventTime(value) {
-  const match = value.match(/T(\d{2}):(\d{2})/);
-
-  if (!match) return value;
-
-  return `${match[1]}:${match[2]}`;
+// Build the "Location" card; returns the card and the empty map slot.
+function createLocation(event) {
+  const card = el('section', 'event-detail__location');
+  const slot = el('div', 'event-detail__map');
+  card.append(el('h2', '', 'Location'), slot, createDirections(event));
+  return { card, slot };
 }
 
-function renderNotFound() {
-  container.innerHTML = '';
-
-  const message = document.createElement('div');
-  message.className = 'event-detail__card';
-
-  const title = document.createElement('h1');
-  title.textContent = 'Event not found';
-
-  const description = document.createElement('p');
-  description.textContent =
-    'Sorry, we could not find the event you are looking for.';
-
-  const backLink = document.createElement('a');
-  backLink.href = 'events.html';
-  backLink.textContent = 'Back to events';
-
-  message.append(title, description, backLink);
-  container.append(message);
-
-  document.title = 'Event not found | Karlovy Vary';
+// Draw the location map with a pin at the venue.
+function drawMap(slot, event) {
+  renderLocationMap(slot, {
+    id: event.id, name: event.venue, category: 'colonnades-springs', lat: event.lat, lng: event.lng,
+  }, `Map with a pin at ${event.venue}`);
 }
 
-function initEventDetail() {
-  if (!eventId) {
-    renderNotFound();
-    return;
-  }
-
-  loadInto(container, 'events', (events) => {
-    const event = events.find((item) => item.id === eventId);
-
-    if (!event) {
-      renderNotFound();
-      return;
-    }
-
-    container.innerHTML = '';
-
-    const header = document.createElement('header');
-    header.className = 'event-detail__header';
-
-    const title = document.createElement('h1');
-    title.className = 'event-detail__title';
-    title.textContent = event.title;
-
-    const intro = document.createElement('p');
-    intro.className = 'event-detail__intro';
-    intro.textContent = event.description;
-
-    header.append(title, intro);
-
-    const image = document.createElement('img');
-    image.className = 'event-detail__image';
-    image.src = `${event.image}-960.webp`;
-    image.alt = event.imageAlt || event.title;
-    image.loading = 'eager';
-
-    // About this event
-    const content = document.createElement('section');
-    content.className = 'event-detail__content';
-
-    const contentTitle = document.createElement('h2');
-    contentTitle.textContent = 'About this event';
-
-    const description = document.createElement('p');
-    description.textContent = event.description;
-
-    content.append(contentTitle, description);
-
-    // Bottom layout
-    const layout = document.createElement('div');
-    layout.className = 'event-detail__layout';
-
-    const sidebar = document.createElement('div');
-    sidebar.className = 'event-detail__sidebar';
-
-    // Event details card
-    const infoCard = document.createElement('section');
-    infoCard.className = 'event-detail__info';
-
-    const detailsTitle = document.createElement('h2');
-    detailsTitle.textContent = 'Event details';
-
-    const details = document.createElement('dl');
-    details.className = 'event-detail__facts';
-
-    const detailsData = [
-      { label: 'Date', value: formatEventDate(event.start) },
-      {
-        label: 'Time',
-        value: `${formatEventTime(event.start)} – ${formatEventTime(event.end)}`,
-      },
-      { label: 'Venue', value: event.venue },
-      {
-        label: 'Category',
-        value: event.category.charAt(0).toUpperCase() + event.category.slice(1),
-      },
-    ];
-
-    detailsData.forEach(({ label, value }) => {
-      const wrapper = document.createElement('div');
-      wrapper.className = 'event-detail__fact';
-
-      const term = document.createElement('dt');
-      term.className = 'event-detail__label';
-      term.textContent = label;
-
-      const definition = document.createElement('dd');
-      definition.className = 'event-detail__value';
-      definition.textContent = value || 'Not specified';
-
-      wrapper.append(term, definition);
-      details.append(wrapper);
-    });
-
-    const calendarButton = document.createElement('button');
-    calendarButton.type = 'button';
-    calendarButton.className = 'event-detail__button';
-    calendarButton.textContent = 'Add to calendar';
-
-    calendarButton.addEventListener('click', () => {
-      downloadCalendarEvent(event);
-    });
-
-    infoCard.append(detailsTitle, details, calendarButton);
-
-    // Location card
-    const locationCard = document.createElement('section');
-    locationCard.className = 'event-detail__location';
-
-    const mapTitle = document.createElement('h2');
-    mapTitle.textContent = 'Location';
-
-    const mapContainer = document.createElement('div');
-    mapContainer.className = 'event-detail__map';
-
-    const hasCoordinates =
-      event.lat != null &&
-      event.lng != null &&
-      Number.isFinite(Number(event.lat)) &&
-      Number.isFinite(Number(event.lng));
-
-    locationCard.append(mapTitle);
-
-    if (hasCoordinates) {
-      const directionsLink = document.createElement('a');
-      directionsLink.className = 'event-detail__button';
-      directionsLink.href = EXTERNAL.directions(event.lat, event.lng);
-      directionsLink.target = '_blank';
-      directionsLink.rel = 'noopener noreferrer';
-      directionsLink.textContent = 'Get directions';
-
-      locationCard.append(mapContainer, directionsLink);
-    }
-
-    // Assemble page
-    sidebar.append(infoCard, locationCard);
-    layout.append(sidebar);
-
-    container.append(header, image, content, layout);
-
-    // Render map after its container is attached to the page
-    if (hasCoordinates) {
-      const mapCtrl = renderCityMap(
-        mapContainer,
-        [
-          {
-            id: event.id,
-            name: event.venue,
-            category: 'colonnades-springs',
-            lat: Number(event.lat),
-            lng: Number(event.lng),
-          },
-        ],
-        { selectedId: event.id }
-      );
-
-      mapCtrl.centerOn(Number(event.lat), Number(event.lng));
-    }
-
-    document.title = `${event.title} | Karlovy Vary`;
+// Render the whole detail view: photo, description, details card and location card.
+function renderEvent(container, event) {
+  setPageMeta({
+    name: event.title,
+    description: event.description,
+    path: `event.html?id=${encodeURIComponent(event.id)}`,
+    image: event.image,
   });
+  addJsonLd(eventJsonLd(event));
+  setHeading(event.title);
+
+  const location = createLocation(event);
+  const cards = el('div', 'event-detail__cards');
+  cards.append(createDetails(event), location.card);
+  container.append(createImage(event), createAbout(event), cards);
+  drawMap(location.slot, event);
 }
 
-initEventDetail();
+// Show "Event not found" with a link back to the calendar; the page is marked noindex.
+function renderNotFound(container) {
+  markNotFound('Event not found');
+  setHeading('Event not found');
+  const back = el('a', '', 'Back to the Event calendar');
+  back.href = 'events.html';
+  const box = el('div', 'state');
+  box.append(el('p', '', 'We could not find this event. It may have been moved or the link is wrong.'), back);
+  container.replaceChildren(box);
+}
+
+// Initialise the Event detail page: load events.json and render the item from ?id=.
+function initEventPage() {
+  const container = document.getElementById('event-detail');
+  if (!container) return;
+  const id = (new URLSearchParams(window.location.search).get('id') || '').trim();
+
+  loadInto(container, 'events', (items) => {
+    const event = items.find((item) => item.id === id);
+    if (event) renderEvent(container, event);
+    else renderNotFound(container);
+  }, { emptyMessage: 'No events to show', loadingText: 'Loading event…' });
+}
+
+initEventPage();

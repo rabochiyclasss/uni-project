@@ -12,7 +12,22 @@
   <meta property="og:description" content="Explore Karlovy Vary: sights, mineral springs, city map, upcoming events and practical travel tips.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karlovyvary-guide.example/">
-  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp">
+
+  <!-- Structured data (schema.org): the city; the detail pages add their own with js/components/json-ld.js -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "City",
+    "name": "Karlovy Vary",
+    "description": "Spa city in the west of the Czech Republic, part of the UNESCO World Heritage site Great Spa Towns of Europe.",
+    "url": "https://karlovyvary-guide.example/",
+    "image": "https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp",
+    "address": { "@type": "PostalAddress", "addressLocality": "Karlovy Vary", "postalCode": "360 01", "addressCountry": "CZ" },
+    "geo": { "@type": "GeoCoordinates", "latitude": 50.22284, "longitude": 12.88396 },
+    "sameAs": "https://en.wikipedia.org/wiki/Karlovy_Vary"
+  }
+  </script>
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -25,13 +40,9 @@
   <link rel="stylesheet" href="css/components/display-settings.css">
   <!-- Classic (blocking) script: applies the saved text size and contrast before the first paint -->
   <script src="js/components/display-settings.js"></script>
-  <link rel="stylesheet" href="css/components/states.css">
-  <link rel="stylesheet" href="css/components/sight-card.css">
-  <link rel="stylesheet" href="css/components/news-card.css">
-  <link rel="stylesheet" href="css/components/event-item.css">
   <link rel="stylesheet" href="css/pages/home.css">
 
-  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/main.js" fetchpriority="low"></script>
   <script type="module" src="js/pages/home.js"></script>
 </head>
 <body>
@@ -184,8 +195,8 @@
           <img
             class="hero-media__img"
             src="assets/img/mill-colonnade-960.webp"
-            srcset="assets/img/mill-colonnade-480.webp 480w, assets/img/mill-colonnade-960.webp 960w, assets/img/mill-colonnade-1440.webp 1440w"
-            sizes="(min-width: 1280px) 50vw, 100vw"
+            srcset="assets/img/mill-colonnade-480.webp 480w, assets/img/mill-colonnade-720.webp 720w, assets/img/mill-colonnade-960.webp 960w, assets/img/mill-colonnade-1440.webp 1440w"
+            sizes="(min-width: 1280px) 50vw, calc(100vw - 2rem)"
             width="1440"
             height="960"
             alt="Long stone facade of the Mill Colonnade with Corinthian columns overlooking the riverside promenade"
@@ -195,6 +206,12 @@
         </div>
       </div>
     </section>
+
+    <!-- Styles of the sections below the hero: loaded here, so they do not delay the first paint -->
+    <link rel="stylesheet" href="css/components/states.css">
+    <link rel="stylesheet" href="css/components/sight-card.css">
+    <link rel="stylesheet" href="css/components/news-card.css">
+    <link rel="stylesheet" href="css/components/event-item.css">
 
     <!-- 2. Top sights -->
     <section class="home-section home-section--surface" aria-labelledby="home-sights-heading">
@@ -262,8 +279,8 @@
           <img
             class="plan-collage__img plan-collage__img--wide"
             src="assets/img/old-town-960.webp"
-            srcset="assets/img/old-town-480.webp 480w, assets/img/old-town-960.webp 960w, assets/img/old-town-1440.webp 1440w"
-            sizes="(min-width: 1280px) 45vw, 100vw"
+            srcset="assets/img/old-town-480.webp 480w, assets/img/old-town-720.webp 720w, assets/img/old-town-960.webp 960w, assets/img/old-town-1440.webp 1440w"
+            sizes="(min-width: 1280px) 45vw, calc(100vw - 2rem)"
             width="1440"
             height="960"
             alt="Pastel historic spa facades curving along the pedestrian promenade beside the Teplá River"
@@ -273,7 +290,7 @@
           <img
             class="plan-collage__img"
             src="assets/img/hot-spring-960.webp"
-            srcset="assets/img/hot-spring-480.webp 480w, assets/img/hot-spring-960.webp 960w, assets/img/hot-spring-1440.webp 1440w"
+            srcset="assets/img/hot-spring-480.webp 480w, assets/img/hot-spring-720.webp 720w, assets/img/hot-spring-960.webp 960w, assets/img/hot-spring-1440.webp 1440w"
             sizes="(min-width: 1280px) 22vw, 50vw"
             width="1440"
             height="960"
@@ -284,7 +301,7 @@
           <img
             class="plan-collage__img"
             src="assets/img/spa-hotel-960.webp"
-            srcset="assets/img/spa-hotel-480.webp 480w, assets/img/spa-hotel-960.webp 960w, assets/img/spa-hotel-1440.webp 1440w"
+            srcset="assets/img/spa-hotel-480.webp 480w, assets/img/spa-hotel-720.webp 720w, assets/img/spa-hotel-960.webp 960w, assets/img/spa-hotel-1440.webp 1440w"
             sizes="(min-width: 1280px) 22vw, 50vw"
             width="1440"
             height="960"

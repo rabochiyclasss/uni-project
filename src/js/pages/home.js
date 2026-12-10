@@ -116,4 +116,11 @@ function initHomePage() {
   }
 }
 
-initHomePage();
+// Start the sections one frame after the window load event, when the hero image is already
+// painted, so that their data and photos do not slow it down (LCP).
+function startAfterHero() {
+  requestAnimationFrame(() => setTimeout(initHomePage));
+}
+
+if (document.readyState === 'complete') startAfterHero();
+else window.addEventListener('load', startAfterHero, { once: true });

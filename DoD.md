@@ -35,6 +35,8 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 | A24 | **External hand-offs:** Do links to Google Maps, IDOS, `tel:` and `mailto:` work, and do links opening a new tab say so (visible icon + text for screen readers) and use `rel="noopener"`? | Manual click on each link; VoiceOver/NVDA reads "opens in a new tab". |
 | A26 | **Hidden states:** Is every element that JS shows or hides with the `hidden` attribute really hidden (no `display` rule in the CSS overrides it)? | Trigger each state of the page (loading, empty, error, no results, inline message) in Chrome and check that only that state is visible; every class with a `display` value that is toggled with `hidden` has a `[hidden] { display: none; }` rule. |
 | A27 | **Text size:** With A+ (125 %) and high contrast on, is there still no horizontal scroll at 320 px and no overlapping or unreadable text? | Click A+ and High contrast in the utility bar, then DevTools device mode at 320 / 768 / 1440 px. |
+| A28 | **Layout shift:** Does the page not jump when its data arrives, also on a slow connection? | Lighthouse (mobile): CLS ≤ 0.1; or DevTools → Network → "Slow 4G", reload, watch the footer and the blocks below the loading text. |
+| A29 | **Files in the head and shared components:** Do all URLs in the `<head>` (also `og:image`) exist, and does a page that uses a shared component also load its CSS file? | Open the `og:image` path on localhost; compare the page with the first page that used the component. |
 
 
 ## Part B — Release (checked once in P9, before creating the ZIP)
@@ -45,7 +47,7 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 | B2 | **Validators for all pages:** Do all 12 HTML files and all CSS files pass the W3C validators with 0 errors? | Screenshots saved in `evidence/validators/`. |
 | B3 | **Screen reader:** Do the mobile menu, accordions, filter chips, map pins and bottom sheet, text-size/contrast toggles and the contact form work with VoiceOver (macOS) or NVDA (Windows)? | Manual test; notes per component in `evidence/a11y/screen-reader.md`. |
 | B4 | **Cross-browser:** Do all pages work in current Chrome, Firefox, Safari and Edge? | Manual check; one screenshot per browser in `evidence/screenshots/`. |
-| B5 | **Technical SEO:** Do `sitemap.xml` (all 12 pages, production domain) and `robots.txt` exist, and does the JSON-LD of every page have 0 errors? | validator.schema.org (code snippet mode); screenshots in `evidence/validators/`. |
+| B5 | **Technical SEO:** Do `sitemap.xml` (every indexable page including each `?id=` detail page, production domain; not search.html) and `robots.txt` exist, and does the JSON-LD of every page have 0 errors? | validator.schema.org (code snippet mode); screenshots in `evidence/validators/`. |
 | B6 | **Authors:** Does the home page list the names of all authors who collaborated on the project? | Visual check of `index.html`. |
 | B7 | **Run from ZIP:** Does the site run on a fresh machine by following only the README, after unzipping? | One team member who did not prepare the ZIP unzips it into a new folder and follows the README word for word. |
 | B8 | **ZIP contents:** Does the ZIP contain README, PRD, DoD, AI-LOG, EVALUATION, `design/` (DESIGN, ASSETS, source), `evidence/` and `src/`, and no `node_modules`, `.git` or `.DS_Store`? | `unzip -l project.zip` checked against the submission checklist. |
@@ -59,3 +61,6 @@ _Append-only. Format: `YYYY-MM-DD — new item # — bug that caused it`._
 - 2026-12-06 — A8 changed: pages without Figma frames are compared with the wireframed page they are built from — no time to design the 7 remaining pages.
 - 2026-12-09 — new item A26 — P12: the search results and the "No results" box stayed visible with `hidden`, because their `display: flex` (`.stack`) overrides the attribute; found while testing the short-term and no-results states.
 - 2026-12-09 — new item A27 — P13: at 320 px with A+ (125 %) the opening-hours table of the info centre page (P9) scrolled sideways, because its hours column did not wrap; A8 only checked 320 px at the default text size.
+- 2026-12-10 — B5 changed: the sitemap lists every indexable URL instead of "all 12 pages" — search.html is noindex and the detail templates are only useful with an `?id=`.
+- 2026-12-10 — new item A28 — P14: the first Lighthouse run showed CLS 0.38–0.75 on 7 pages, because the footer moved down when the data arrived; on localhost this is too fast to see.
+- 2026-12-10 — new item A29 — P14: the pin on the Event detail map was in the wrong place, because the page did not load the map styles, and `og:image` pointed to a file that did not exist.

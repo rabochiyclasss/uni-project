@@ -1,0 +1,26 @@
+=== src/accessibility.html
+The document validates according to the specified schema(s).
+=== src/article.html
+The document validates according to the specified schema(s).
+=== src/event.html
+The document validates according to the specified schema(s).
+=== src/events.html
+The document validates according to the specified schema(s).
+=== src/getting-here.html
+The document validates according to the specified schema(s).
+=== src/index.html
+The document validates according to the specified schema(s).
+=== src/info-centre.html
+The document validates according to the specified schema(s).
+=== src/map.html
+Warning: Section lacks heading. Consider using “h2”-“h6” elements to add identifying headings to all sections, or else use a “div” element instead for any cases where no heading is needed.
+From line 251, column 9; to line 251, column 94
+The document validates according to the specified schema(s).
+=== src/news.html
+The document validates according to the specified schema(s).
+=== src/search.html
+The document validates according to the specified schema(s).
+=== src/sight.html
+The document validates according to the specified schema(s).
+=== src/sights.html
+The document validates according to the specified schema(s).

@@ -123,7 +123,10 @@ function renderNewsLists(resultsEl, featured, visibleList) {
 
   const gridUl = document.createElement('ul');
   gridUl.className = 'news-grid';
-  visibleList.forEach((article) => gridUl.append(renderNewsCard(article, { headingLevel: 3 })));
+  visibleList.forEach((article, index) => {
+    const priority = !featured && index === 0;
+    gridUl.append(renderNewsCard(article, { headingLevel: 3, priority }));
+  });
   fragment.append(gridUl);
   resultsEl.replaceChildren(fragment);
 }

@@ -13,7 +13,7 @@
   <meta property="og:description" content="Opening hours, springs, history and directions for a sight in Karlovy Vary.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://karlovyvary-guide.example/sight.html">
-  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/og-home.webp">
+  <meta property="og:image" content="https://karlovyvary-guide.example/assets/img/mill-colonnade-1440.webp">
 
   <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
 
@@ -32,7 +32,18 @@
   <link rel="stylesheet" href="css/components/sight-card.css">
   <link rel="stylesheet" href="css/pages/sight.css">
 
-  <script type="module" src="js/main.js"></script>
+  <!-- Load the page data early; the request itself is made by js/api.js (URL as in js/config.js) -->
+  <link rel="preload" href="data/sights.json" as="fetch" crossorigin>
+
+  <!-- Load imported modules in parallel, not one after another -->
+  <link rel="modulepreload" href="js/config.js">
+  <link rel="modulepreload" href="js/ui-states.js">
+  <link rel="modulepreload" href="js/api.js">
+  <link rel="modulepreload" href="js/components/accordion.js">
+  <link rel="modulepreload" href="js/components/sight-card.js">
+  <link rel="modulepreload" href="js/components/page-meta.js">
+  <link rel="modulepreload" href="js/components/json-ld.js">
+  <script type="module" src="js/main.js" fetchpriority="low"></script>
   <script type="module" src="js/pages/sight.js"></script>
 </head>
 <body>

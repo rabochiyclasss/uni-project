@@ -14,7 +14,7 @@ const GROUPS = [
     listClass: 'search-grid search-grid--sights',
     emptyMessage: 'No matching sights.',
     prepare: (items) => items,
-    renderItem: (item) => renderSightCard(item, { headingLevel: 3 }),
+    renderItem: (item, index) => renderSightCard(item, { headingLevel: 3, priority: index === 0 }),
   },
   {
     key: 'news',
@@ -75,7 +75,7 @@ function renderGroup(group, matches, container) {
   }
   const list = document.createElement('ul');
   list.className = group.listClass;
-  matches.forEach((item) => list.append(group.renderItem(item)));
+  matches.forEach((item, index) => list.append(group.renderItem(item, index)));
   container.replaceChildren(list);
 }
 
@@ -90,7 +90,9 @@ function updateSummary(state, els) {
   els.empty.hidden = !noResults;
   if (noResults) {
     els.summary.textContent = `No results for “${state.display}”`;
-  } else if (loaded.length > 0) {
+  } else if (loaded.length === 0) {
+    els.summary.textContent = '';
+  } else {
     const noun = total === 1 ? 'result' : 'results';
     els.summary.textContent = `${total} ${noun} for “${state.display}”`;
   }
@@ -116,10 +118,11 @@ async function searchGroup(group, state, els) {
 }
 
 // Show the term in the h1 and the tab title, then search all three groups in parallel.
+// The groups appear together when all have settled, so they do not push each other down (CLS).
 async function runSearch(state, els) {
   els.title.textContent = `Search results for “${state.display}”`;
   document.title = `Results for “${state.display}” — Search — Karlovy Vary`;
-  els.results.hidden = false;
+  els.summary.textContent = 'Searching…';
   await Promise.all(GROUPS.map((group) => searchGroup(group, state, els)));
   state.settled = true;
   updateSummary(state, els);

@@ -1,8 +1,7 @@
 import { loadInto } from '../ui-states.js';
 import { renderNewsCard } from '../components/news-card.js';
-
-const SITE_NAME = 'Karlovy Vary';
-const SITE_URL = 'https://karlovyvary-guide.example/';
+import { setPageMeta, markNotFound, addJsonLd } from '../components/page-meta.js';
+import { articleJsonLd } from '../components/json-ld.js';
 
 const CATEGORY_LABELS = {
   city: 'City',
@@ -31,31 +30,10 @@ function formatDate(date) {
   return Number.isNaN(parsed.getTime()) ? date : DATE_FORMATTER.format(parsed);
 }
 
-function setPageMeta(article) {
-  const title = `${article.title} — ${SITE_NAME}`;
-  const url = `${SITE_URL}article.html?id=${encodeURIComponent(article.id)}`;
-
-  document.title = title;
-
-  const values = [
-    ['meta[name="description"]', 'content', article.excerpt],
-    ['link[rel="canonical"]', 'href', url],
-    ['meta[property="og:title"]', 'content', title],
-    ['meta[property="og:description"]', 'content', article.excerpt],
-    ['meta[property="og:url"]', 'content', url],
-    ['meta[property="og:image"]', 'content', `${SITE_URL}${article.image}-1440.webp`],
-  ];
-
-  values.forEach(([selector, attribute, value]) => {
-    const node = document.head.querySelector(selector);
-    if (node) node.setAttribute(attribute, value);
-  });
-}
-
 function createHeroImage(article) {
   const img = el('img', 'article-detail__img');
   img.src = `${article.image}-960.webp`;
-  img.srcset = [480, 960, 1440]
+  img.srcset = [480, 720, 960, 1440]
     .map((width) => `${article.image}-${width}.webp ${width}w`)
     .join(', ');
   img.sizes = '(min-width: 1280px) 1136px, (min-width: 768px) calc(100vw - 3rem), calc(100vw - 2rem)';
@@ -85,17 +63,22 @@ function renderRelated(container, article, allArticles) {
 }
 
 function renderArticle(container, article, allArticles) {
-  setPageMeta(article);
+  const category = CATEGORY_LABELS[article.category] || article.category;
+  setPageMeta({
+    name: article.title,
+    description: article.excerpt,
+    path: `article.html?id=${encodeURIComponent(article.id)}`,
+    image: article.image,
+  });
+  addJsonLd(articleJsonLd(article, category));
 
   document.getElementById('article-title').textContent = article.title;
   document.getElementById('article-crumb').textContent = article.title;
 
-  const category = CATEGORY_LABELS[article.category] || article.category;
   const meta = document.getElementById('article-meta');
   const time = el('time', '', formatDate(article.date));
   time.dateTime = article.date;
   meta.replaceChildren(time, ' · ', category);
-
 
   const card = el('article', 'article-detail__card');
   const content = el('div', 'article-detail__body');
@@ -111,14 +94,9 @@ function renderArticle(container, article, allArticles) {
 }
 
 function renderNotFound(container) {
-  document.title = `Article not found — ${SITE_NAME}`;
+  markNotFound('Article not found');
   document.getElementById('article-title').textContent = 'Article not found';
   document.getElementById('article-crumb').textContent = 'Article not found';
-
-  const robots = el('meta');
-  robots.name = 'robots';
-  robots.content = 'noindex';
-  document.head.append(robots);
 
   const message = el('p', '', 'We could not find this article. It may have been moved or the link is incorrect.');
   const backLink = el('a', '', 'Back to News');
