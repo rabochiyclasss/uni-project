@@ -82,7 +82,43 @@ Status values: **met**, **partly met**, **not met**. Every row links to evidence
 ## 2. Definition of Done
 | ID | DoD item (short) | Status | Evidence |
 |---|---|---|---|
-| A1 | | | |
+| A1 | Acceptance criteria met | met | all rows of section 1 are met |
+| A2 | Finished pages still work | met | [p14-manual.md](evidence/a11y/p14-manual.md) (all 12 pages after the last change), [final-check.txt](evidence/validators/final-check.txt) (45 addresses, 0 problems) |
+| A3 | Zero console errors | met | [final-check.txt](evidence/validators/final-check.txt) |
+| A4 | Runs locally, no 404 | met | [final-check.txt](evidence/validators/final-check.txt) |
+| A5 | Only HTML, CSS and vanilla JS | met | [final-check.txt](evidence/validators/final-check.txt) — no external .js or .css URL, no package.json |
+| A6 | Functions ≤ 40 lines, each explained | partly met | [final-check.txt](evidence/validators/final-check.txt) — 0 of 244 functions are longer than 40 lines. Not met: some pull requests do not explain every new function in one sentence (P0 #19, P0-C #21, P2 #22, P5 #23, P7 #24, P1 #28, P6 and P8 #35) |
+| A7 | Valid HTML and CSS | met | [p14-html.txt](evidence/validators/p14-html.txt), [p14-css.txt](evidence/validators/p14-css.txt) — 0 errors |
+| A8 | Responsive from 320 px, as in Figma | met | [final-check.txt](evidence/validators/final-check.txt) — no horizontal scroll at 320 / 390 / 768 / 1440 px; comparison with the frames in [p3](evidence/a11y/p3-manual.md) and [p9](evidence/a11y/p9-manual.md) notes; pages without frames follow PRD §7, 2026-12-06 |
+| A9 | Flexbox and Grid for layout | met | [src/css/layout.css](src/css/layout.css), [src/css/pages/](src/css/pages/) — no `float`; `position: absolute` only for overlays, map pins and hidden text |
+| A10 | Keyboard | met | [p14-manual.md](evidence/a11y/p14-manual.md), part "Keyboard only" |
+| A11 | axe DevTools: 0 issues | met | [p14-manual.md](evidence/a11y/p14-manual.md), all 12 pages; screenshots `evidence/a11y/p*-axe*.png` |
+| A12 | Semantic HTML first, ARIA by APG | met | [accordion.js](src/js/components/accordion.js), [chips.js](src/js/components/chips.js), [nav.js](src/js/components/nav.js); patterns listed in DOCUMENTATION.md, section 4 |
+| A13 | Only colour pairs of DESIGN.md | met | [design/DESIGN.md](design/DESIGN.md) §3, [final-check.txt](evidence/validators/final-check.txt) — no colour outside tokens.css |
+| A14 | Reduced motion | met | [src/css/base.css](src/css/base.css) (`prefers-reduced-motion`), [final-check.txt](evidence/validators/final-check.txt) — 0 animated elements |
+| A15 | Images: WebP, srcset, size, alt, lazy | met | [sight-card.js](src/js/components/sight-card.js), `src/assets/img/` (12 photos in 5 widths), [Lighthouse reports](evidence/lighthouse/README.md) |
+| A16 | Assets documented | met | [design/ASSETS.md](design/ASSETS.md), `design/source/` |
+| A17 | SEO basics | met | [final-check.txt](evidence/validators/final-check.txt) — unique title, description and canonical; Lighthouse SEO 100 on 11 pages. search.html has 69 because it is noindex on purpose (PRD §7, 2026-12-10) |
+| A18 | Data layer and states | met | [src/js/api.js](src/js/api.js), [src/js/config.js](src/js/config.js), [final-check.txt](evidence/validators/final-check.txt) — error with "Try again" on 8 pages; empty states in section 1 (P2-AC3, P5-AC5, P7-AC3, P12-AC3) |
+| A19 | No secrets or personal data | met | search for key, password, secret and token in `src/` finds no credentials; contacts are placeholders ([design/ASSETS.md](design/ASSETS.md)) |
+| A20 | Teaching note in the header | met | [final-check.txt](evidence/validators/final-check.txt) — visible on all pages at 320–1440 px |
+| A21 | Documentation sync | partly met | [PRD.md](PRD.md) §6 and §7 are complete, [AI-LOG.md](AI-LOG.md) has every increment. Not met: "Changed or rejected by hand" still has the template text in P0, P0-D, P0-C, P2, P5 and P7, and is missing in P6 and P8 |
+| A22 | A bug adds a DoD item | met | [DoD.md](DoD.md) Part C: A26 (P12), A27 (P13), A28 and A29 (P14) |
+| A23 | Detail pages: title, canonical, not found | met | [page-meta.js](src/js/components/page-meta.js), [final-check.txt](evidence/validators/final-check.txt) — 32 items and 3 unknown ids |
+| A24 | External links say so | met | [p3](evidence/a11y/p3-manual.md), [p9](evidence/a11y/p9-manual.md), [p11](evidence/a11y/p11-manual.md) notes, [p14-manual.md](evidence/a11y/p14-manual.md) |
+| A26 | Hidden elements are hidden | met | [search.css](src/css/pages/search.css), [p12 notes](evidence/a11y/p12-manual.md) |
+| A27 | A+ and high contrast at 320 px | met | [p13 notes](evidence/a11y/p13-manual.md), [final-check.txt](evidence/validators/final-check.txt) |
+| A28 | No layout shift | met | [evidence/lighthouse/](evidence/lighthouse/README.md) — CLS ≤ 0.049 |
+| A29 | Files in the head and component CSS | met | [final-check.txt](evidence/validators/final-check.txt) — no 404; `og:image` is the Mill Colonnade photo in `src/assets/img/` |
+| B1 | Lighthouse limits | met | [evidence/lighthouse/](evidence/lighthouse/README.md) — Performance 97–100, medians within all limits; two single runs were over the LCP limit (see P14-AC1). Measured in Edge, not in Chrome |
+| B2 | All files pass the validators | met | [p14-html.txt](evidence/validators/p14-html.txt) (12 files), [p14-css.txt](evidence/validators/p14-css.txt) (27 files) — saved as text, not as screenshots |
+| B3 | Screen reader | met | [screen-reader.md](evidence/a11y/screen-reader.md) |
+| B4 | Four browsers | met | [p14-manual.md](evidence/a11y/p14-manual.md); `evidence/screenshots/p14-*.png` (Safari on a remote Mac, BrowserStack) |
+| B5 | sitemap, robots.txt, JSON-LD | met | [src/sitemap.xml](src/sitemap.xml), [src/robots.txt](src/robots.txt), [p14-schema.txt](evidence/validators/p14-schema.txt) — 0 errors |
+| B6 | Authors on the home page | met | [src/index.html](src/index.html), section "About this project": Samuel Brabec, Ivan Budko, Büşra Tarhan |
+| B7 | Run from ZIP on a fresh machine | partly met | unzipped into a new folder and started with the README commands, on the same computer: 0 problems. Still to do: a team member who did not make the ZIP repeats it on another computer |
+| B8 | ZIP contents | met | the web ZIP was listed after it was made: README, PRD, DoD, AI-LOG, EVALUATION, DOCUMENTATION, `design/`, `evidence/`, `scripts/`, `src/`; no `node_modules`, `.git` or `.DS_Store` |
+| B9 | This evaluation is complete | partly met | sections 1 and 2 are filled in and the note on lab data is at the top; the reflection (section 3) and the read-through by all three members are still missing |
 
 ## 3. Reflection (about half a page)
 - Which acceptance criteria or DoD items caught real problems:
