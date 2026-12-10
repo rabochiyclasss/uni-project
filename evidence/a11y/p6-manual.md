@@ -1,4 +1,4 @@
-﻿# P6 â€” manual checks (2026-12-09, Chrome)
+# P6 — manual checks (2026-12-09, Chrome)
 
 - [x] Keyboard only: article page links reachable using Tab; focus order is logical; links activate with Enter.
 - [x] Article content: title, date, category, image, body and breadcrumbs displayed correctly.

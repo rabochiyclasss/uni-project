@@ -14,7 +14,7 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 | A3 | **Zero console errors:** Does the changed page load and run its interactions with 0 red errors? | Chrome DevTools → Console, page reloaded with cache disabled, every interaction tried once. |
 | A4 | **Runs locally:** Does the page work when served by the command in README, with no missing files (no 404s)? | DevTools → Network tab filtered by status 404 → empty. |
 | A5 | **Stack compliance:** Is the code only HTML5, CSS3 and vanilla JS, with no external library, framework, CDN or remote font? | `grep -rnE "https?://[^\"']*\.(js|css)" src/` returns nothing; no `package.json` dependencies. |
-| A6 | **Readable code:** IAuthor checks that every function in the diff is ≤ 40 lines and writes one sentence per new function in the PR description explaining what it does. |
+| A6 | **Readable code:** Is every function in the diff ≤ 40 lines, and is every new function explained in one sentence? | The author checks the diff and writes one sentence per new function in the PR description. |
 | A7 | **Valid HTML and CSS:** Do the changed HTML and CSS files have 0 errors? | W3C Nu HTML Checker (validator.w3.org/nu) and W3C CSS Validator (jigsaw.w3.org/css-validator), file upload. |
 | A8 | **Responsive:** Is there no horizontal scroll and no cut-off content at 320 px, and does the layout match the Figma frames (mobile 390, tablet 768, desktop 1440 px)? | Chrome DevTools device mode at 320 / 390 / 768 / 1440 px, compared side by side with the Figma frames; pages without frames are compared with the wireframed page they are built from (PRD Section 7, 2026-12-06). |
 | A9 | **Layout technique:** Is the layout built with Flexbox and/or Grid (no floats or absolute positioning for page layout)? | Code review of the diff. |
@@ -39,7 +39,7 @@ All checks run on the site served locally: `cd src && python3 -m http.server 800
 | A29 | **Files in the head and shared components:** Do all URLs in the `<head>` (also `og:image`) exist, and does a page that uses a shared component also load its CSS file? | Open the `og:image` path on localhost; compare the page with the first page that used the component. |
 
 
-## Part B — Release (checked once in P9, before creating the ZIP)
+## Part B — Release (checked once in P14, before creating the ZIP)
 
 | # | Question (Yes / No) | How to verify |
 |---|---|---|
@@ -64,3 +64,4 @@ _Append-only. Format: `YYYY-MM-DD — new item # — bug that caused it`._
 - 2026-12-10 — B5 changed: the sitemap lists every indexable URL instead of "all 12 pages" — search.html is noindex and the detail templates are only useful with an `?id=`.
 - 2026-12-10 — new item A28 — P14: the first Lighthouse run showed CLS 0.38–0.75 on 7 pages, because the footer moved down when the data arrived; on localhost this is too fast to see.
 - 2026-12-10 — new item A29 — P14: the pin on the Event detail map was in the wrong place, because the page did not load the map styles, and `og:image` pointed to a file that did not exist.
+- 2026-12-10 — A6 and the Part B heading: wording repaired (a missing table column and a wrong increment number); the requirements did not change.

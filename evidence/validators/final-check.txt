@@ -1,0 +1,23 @@
+Final check of the finished site, 2026-12-10
+Script in Microsoft Edge (headless, cache off), site served by "python -m http.server" from src/.
+
+45 addresses: 10 pages and states without an id, 3 unknown ids, 8 sights, 14 articles, 10 events
+  at 1280 px: one h1, no skipped heading level, every img has alt, no broken image, no 404,
+              no request to another domain, no console error, unique title / description / canonical
+  at 320, 390, 768 and 1440 px: no horizontal scroll, teaching note visible
+  -> 0 problems
+12 pages with A+ (125 % text) at 320, 390, 768 and 1440 px: no horizontal scroll -> 0 problems
+Mobile menu: aria-expanded true, Esc -> false, focus back on the button
+Sights, chip "Museums": aria-pressed true, "Showing 2 of 8 sights"
+Contact form sent empty: 4 invalid fields, focus on the first one (name)
+City map: "Showing 20 of 20 places"
+prefers-reduced-motion: reduce: 0 elements with a running transition or animation
+Blocked data file on 8 pages (sights, news, events, info centre, map, 3 detail pages): error + "Try again" on each
+Home page, authors: Samuel Brabec, Ivan Budko, Büşra Tarhan
+
+Source files
+  functions longer than 40 lines in src/js: 0 of 244
+  external .js / .css URLs in src/: 0
+  colours outside tokens.css: 0
+  fetch() outside js/api.js: 0
+  scripts/check-data.py: 40 passed, 0 failed

@@ -1,4 +1,4 @@
-﻿# P8 — manual checks (2026-12-10, Chrome)
+# P8 — manual checks (2026-12-10, Chrome)
 
 - [x] Event details: title, date, time, venue, description and image displayed correctly.
 - [x] Location: static map displayed and "Get directions" link visible.
