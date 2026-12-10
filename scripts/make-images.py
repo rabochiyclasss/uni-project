@@ -3,7 +3,7 @@
 Development tool, not part of the website; requires Pillow (pip install Pillow).
 
 Converts source photos in design/source/photos/ (jpg, jpeg, png) into
-3:2 center-cropped, metadata-stripped WebP variants (480, 960, 1440 px wide)
+3:2 center-cropped, metadata-stripped WebP variants (240, 480, 720, 960, 1440 px wide)
 in src/assets/img/.
 """
 
@@ -21,7 +21,7 @@ SRC_DIR = ROOT_DIR / "design" / "source" / "photos"
 OUT_DIR = ROOT_DIR / "src" / "assets" / "img"
 
 EXTENSIONS = {".jpg", ".jpeg", ".png"}
-TARGETS = ((480, 320), (960, 640), (1440, 960))
+TARGETS = ((240, 160), (480, 320), (720, 480), (960, 640), (1440, 960))
 WEBP_QUALITY = 75
 WEBP_METHOD = 6
 
@@ -67,7 +67,7 @@ def save_variant(cropped, stem, target_w, target_h):
 
 
 def process_photo(path):
-    """Generate 480, 960, and 1440 WebP files for one source photo."""
+    """Generate 240, 480, 720, 960, and 1440 WebP files for one source photo."""
     too_small = False
     with Image.open(path) as raw:
         clean = strip_metadata(raw)

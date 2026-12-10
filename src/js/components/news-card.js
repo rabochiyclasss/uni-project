@@ -5,6 +5,7 @@
    Usage example (e.g. Home P1, News P5, Article P6, Search P12):
      import { renderNewsCard } from '../components/news-card.js';
      listEl.append(renderNewsCard(article, { headingLevel: 3, featured: false }));
+   priority: true = first card of a page (LCP image): loaded at once, not lazy.
    ========================================================================== */
 
 const DATE_FORMATTER = new Intl.DateTimeFormat('en-GB', {
@@ -30,24 +31,26 @@ function formatArticleDate(isoDate) {
 }
 
 // Build the responsive 3:2 <img> element (LCP-optimised when featured).
-function createNewsImage(article, featured) {
+function createNewsImage(article, featured, priority) {
   const img = document.createElement('img');
   img.className = 'news-card__img';
   img.src = `${article.image}-960.webp`;
   img.srcset = [
+    `${article.image}-240.webp 240w`,
     `${article.image}-480.webp 480w`,
+    `${article.image}-720.webp 720w`,
     `${article.image}-960.webp 960w`,
     `${article.image}-1440.webp 1440w`,
   ].join(', ');
   img.sizes = featured
-    ? '(min-width: 1280px) 60vw, 100vw'
-    : '(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw';
+    ? '(min-width: 1280px) 60vw, (min-width: 768px) 50vw, calc(100vw - 2rem)'
+    : '(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 8rem';
   img.width = 1440;
   img.height = 960;
   img.alt = article.imageAlt;
-  img.decoding = 'async';
+  img.decoding = featured || priority ? 'sync' : 'async';
 
-  if (featured) {
+  if (featured || priority) {
     img.setAttribute('fetchpriority', 'high');
   } else {
     img.loading = 'lazy';
@@ -98,7 +101,10 @@ function createReadMoreLink(article) {
 }
 
 // Render one news article as an <li> containing a semantic <article> card.
-export function renderNewsCard(article, { headingLevel = 2, featured = false } = {}) {
+export function renderNewsCard(
+  article,
+  { headingLevel = 2, featured = false, priority = false } = {},
+) {
   const level = Math.min(6, Math.max(2, Number(headingLevel) || 2));
 
   const item = document.createElement('li');
@@ -119,7 +125,7 @@ export function renderNewsCard(article, { headingLevel = 2, featured = false } =
   excerpt.textContent = article.excerpt;
 
   body.append(createNewsMeta(article, featured), heading, excerpt, createReadMoreLink(article));
-  card.append(createNewsImage(article, featured), body);
+  card.append(createNewsImage(article, featured, priority), body);
   item.append(card);
   return item;
 }
