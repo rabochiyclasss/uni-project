@@ -1,0 +1,37 @@
+P14 — JSON-LD of every page checked with validator.schema.org (2026-12-10)
+The JSON-LD was read from the page after the data had loaded and sent as a code snippet.
+
+article.html?id=autumn-wellness-open-days                      objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=bohemian-glass-retrospective-opens             objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=chamber-music-sundays-announced                objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=getting-around-without-a-car                   objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=harvest-tasting-weekend-recap                  objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=herbal-botany-display-becher                   objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=new-wayfinding-signs-forest-trails             objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=spring-choir-and-film-days-teaser              objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=step-free-valley-walk-guide                    objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=tepla-footbridges-restoration-complete         objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=thermal-drinking-cure-etiquette                objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=winter-lantern-festival-preview                objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=winter-lighting-along-colonnades               objects 1 errors 0 warnings 0 NewsArticle
+article.html?id=winter-timetable-diana-funicular               objects 1 errors 0 warnings 0 NewsArticle
+event.html?id=botanical-apothecary-evening                     objects 1 errors 0 warnings 0 Event
+event.html?id=colonnade-brass-afternoon                        objects 1 errors 0 warnings 0 Event
+event.html?id=dvorak-park-lantern-weekend                      objects 1 errors 0 warnings 0 Event
+event.html?id=historic-postcards-spa-architecture              objects 1 errors 0 warnings 0 Event
+event.html?id=mineral-light-glass-exhibition                   objects 1 errors 0 warnings 0 Event
+event.html?id=new-year-chamber-gala                            objects 1 errors 0 warnings 0 Event
+event.html?id=spring-colonnade-craft-market                    objects 1 errors 0 warnings 0 Event
+event.html?id=spring-piano-wind-evening                        objects 1 errors 0 warnings 0 Event
+event.html?id=spring-spa-open-house                            objects 1 errors 0 warnings 0 Event
+event.html?id=winter-breathing-forest-walk                     objects 1 errors 0 warnings 0 Event
+index.html                                                     objects 1 errors 0 warnings 0 City
+info-centre.html                                               objects 3 errors 0 warnings 0 TouristInformationCenter
+sight.html?id=deer-jump-lookout                                objects 1 errors 0 warnings 0 TouristAttraction
+sight.html?id=diana-lookout-tower                              objects 1 errors 0 warnings 0 TouristAttraction
+sight.html?id=hot-spring-colonnade                             objects 1 errors 0 warnings 0 TouristAttraction
+sight.html?id=jan-becher-museum                                objects 1 errors 0 warnings 0 TouristAttraction
+sight.html?id=market-colonnade                                 objects 1 errors 0 warnings 0 TouristAttraction
+sight.html?id=mill-colonnade                                   objects 1 errors 0 warnings 0 TouristAttraction
+sight.html?id=moser-glass-museum                               objects 1 errors 0 warnings 0 TouristAttraction
+sight.html?id=park-colonnade                                   objects 1 errors 0 warnings 0 TouristAttraction
